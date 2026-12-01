@@ -1,0 +1,2790 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="tool">
+  <meta name="design-style" content="sticker">
+  <title>第四課 玉山之歌｜超級臺灣隊・樂高互動學習手冊</title>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700;800;900&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page & eye-friendly picture-book cream surfaces */
+      --background: #fcf7eb;
+      --surface-container-low: #ffffff;
+      --surface-container: #f3ecda;
+      --surface-container-high: #e8dec5;
+
+      /* Ink (high-contrast >= 7:1) */
+      --on-surface: #25221e;
+      --on-surface-variant: #595247;
+
+      /* Outlines */
+      --outline: #8a7f6d;
+      --outline-variant: #dfd4be;
+
+      /* Lego Brick & Yushan Accents */
+      --primary: #c83e2b;
+      --primary-shadow: #94291b;
+      --on-primary: #ffffff;
+      --primary-container: #ffe4de;
+      --on-primary-container: #7c1f13;
+
+      --secondary: #1e6b52;
+      --secondary-shadow: #134736;
+      --on-secondary: #ffffff;
+      --secondary-container: #ddf3ea;
+      --on-secondary-container: #114433;
+
+      --tertiary: #16689a;
+      --tertiary-shadow: #0e476b;
+      --on-tertiary: #ffffff;
+      --tertiary-container: #dff1fc;
+      --on-tertiary-container: #0c4569;
+
+      --lego-yellow: #f5b700;
+      --lego-yellow-shadow: #c28e00;
+      --lego-yellow-ink: #25221e;
+      --lego-yellow-container: #fff4cc;
+
+      --lego-purple: #6b469e;
+      --lego-purple-shadow: #492d70;
+      --lego-purple-container: #efe6fc;
+      --on-lego-purple-container: #452870;
+
+      /* Semantic */
+      --positive: #1b7a4b;
+      --positive-bg: #e2f6eb;
+      --positive-border: #8ad3ad;
+      --warning: #9a5b00;
+      --warning-bg: #fff4d6;
+      --error: #c22b2b;
+      --error-bg: #fde8e8;
+      --error-border: #f5a9a9;
+
+      /* Focus */
+      --focus: #16689a;
+
+      /* Data series */
+      --data-1: #c83e2b;
+      --data-2: #1e6b52;
+      --data-3: #16689a;
+      --data-4: #6b469e;
+      --data-context: #c9bfa9;
+
+      /* Fonts */
+      --font-headline: 'Noto Sans TC', 'DM Sans', sans-serif;
+      --font-body: 'Noto Sans TC', 'DM Sans', sans-serif;
+      --font-label: 'Noto Sans TC', 'DM Sans', sans-serif;
+
+      /* Type scale (Tool / Child-friendly readable scale) */
+      --display-size: clamp(1.85rem, 1.45rem + 1.4vw, 2.5rem);
+      --headline-size: clamp(1.3rem, 1.15rem + 0.6vw, 1.625rem);
+      --subhead-size: clamp(1.0625rem, 1rem + 0.35vw, 1.25rem);
+      --body-size: clamp(1rem, 0.96rem + 0.22vw, 1.125rem);
+      --label-size: clamp(0.8125rem, 0.78rem + 0.15vw, 0.9rem);
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.25rem;
+      --space-2xl: 3.5rem;
+      --space-3xl: 5rem;
+
+      /* Shape */
+      --rounded: 1rem;
+      --rounded-lg: 1.75rem;
+      --rounded-full: 9999px;
+
+      /* 3D Lego & Sticker Tinted Shadows */
+      --shadow-warm: 0 6px 20px rgb(105 82 48 / 0.10);
+      --shadow-red: 0 6px 20px rgb(200 62 43 / 0.16);
+      --shadow-green: 0 6px 20px rgb(30 107 82 / 0.16);
+      --shadow-blue: 0 6px 20px rgb(22 104 154 / 0.16);
+      --shadow-yellow: 0 6px 20px rgb(194 142 0 / 0.24);
+      --shadow-purple: 0 6px 20px rgb(107 70 158 / 0.16);
+      --brick-depth: 0 5px 0;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --ease-bounce: cubic-bezier(0.34, 1.56, 0.64, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 400ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+    button, input, select, textarea { font-family: inherit; }
+
+    .page-grid {
+      display: grid;
+      gap: var(--space-lg);
+      padding: var(--space-lg);
+      max-width: 1180px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Top utility bar with prominent 3D back button on top-left */
+    .top-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+
+    .lego-brick-btn {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      min-height: 48px;
+      padding: 0.7rem 1.35rem;
+      border: 2px solid transparent;
+      border-radius: var(--rounded);
+      font-size: var(--body-size);
+      font-weight: 800;
+      cursor: pointer;
+      text-decoration: none;
+      transition: transform var(--dur-short) var(--ease-bounce), box-shadow var(--dur-short) var(--ease-out), background-color var(--dur-micro) var(--ease-out);
+      user-select: none;
+    }
+
+    .btn-catalog-hero {
+      min-height: 54px;
+      padding: 0.8rem 1.6rem;
+      font-size: clamp(1.05rem, 1rem + 0.25vw, 1.18rem);
+      background-color: var(--lego-yellow);
+      color: var(--lego-yellow-ink);
+      border-radius: var(--rounded-lg);
+      box-shadow: 0 6px 0 var(--lego-yellow-shadow), var(--shadow-yellow);
+    }
+    .btn-catalog-hero::before,
+    .btn-catalog-hero::after {
+      content: '';
+      position: absolute;
+      top: -6px;
+      width: 18px;
+      height: 6px;
+      border-radius: 5px 5px 0 0;
+      background-color: var(--lego-yellow);
+      border-top: 2px solid var(--lego-yellow-container);
+    }
+    .btn-catalog-hero::before { left: 22px; }
+    .btn-catalog-hero::after { right: 22px; }
+
+    .btn-catalog-hero:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 0 var(--lego-yellow-shadow), var(--shadow-yellow);
+    }
+    .btn-catalog-hero:active {
+      transform: translateY(4px);
+      box-shadow: 0 2px 0 var(--lego-yellow-shadow);
+    }
+
+    .btn-primary-3d {
+      background-color: var(--primary);
+      color: var(--on-primary);
+      border-radius: var(--rounded-full);
+      box-shadow: 0 5px 0 var(--primary-shadow), var(--shadow-red);
+    }
+    .btn-primary-3d:hover {
+      transform: translateY(-2px) scale(1.02);
+      box-shadow: 0 7px 0 var(--primary-shadow), var(--shadow-red);
+    }
+    .btn-primary-3d:active {
+      transform: translateY(3px);
+      box-shadow: 0 2px 0 var(--primary-shadow);
+    }
+
+    .btn-secondary-3d {
+      background-color: var(--secondary);
+      color: var(--on-secondary);
+      border-radius: var(--rounded-full);
+      box-shadow: 0 5px 0 var(--secondary-shadow), var(--shadow-green);
+    }
+    .btn-secondary-3d:hover {
+      transform: translateY(-2px) scale(1.02);
+      box-shadow: 0 7px 0 var(--secondary-shadow), var(--shadow-green);
+    }
+    .btn-secondary-3d:active {
+      transform: translateY(3px);
+      box-shadow: 0 2px 0 var(--secondary-shadow);
+    }
+
+    .btn-tertiary-3d {
+      background-color: var(--tertiary);
+      color: var(--on-tertiary);
+      border-radius: var(--rounded-full);
+      box-shadow: 0 5px 0 var(--tertiary-shadow), var(--shadow-blue);
+    }
+    .btn-tertiary-3d:hover {
+      transform: translateY(-2px) scale(1.02);
+      box-shadow: 0 7px 0 var(--tertiary-shadow), var(--shadow-blue);
+    }
+    .btn-tertiary-3d:active {
+      transform: translateY(3px);
+      box-shadow: 0 2px 0 var(--tertiary-shadow);
+    }
+
+    .btn-soft-pill {
+      background-color: var(--surface-container-low);
+      color: var(--on-surface);
+      border: 2px solid var(--outline-variant);
+      border-radius: var(--rounded-full);
+      min-height: 44px;
+      padding: 0.5rem 1.15rem;
+      font-weight: 700;
+      font-size: var(--label-size);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      box-shadow: 0 3px 0 var(--outline-variant);
+      transition: transform var(--dur-short) var(--ease-bounce), background-color var(--dur-micro) var(--ease-out);
+    }
+    .btn-soft-pill:hover {
+      background-color: var(--surface-container);
+      transform: translateY(-1px);
+    }
+    .btn-soft-pill:active {
+      transform: translateY(2px);
+      box-shadow: 0 1px 0 var(--outline-variant);
+    }
+
+    .top-status-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    .progress-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-sm);
+      background-color: var(--surface-container-low);
+      border: 2px solid var(--outline-variant);
+      border-radius: var(--rounded-full);
+      padding: 0.45rem 1rem;
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--on-surface);
+      box-shadow: var(--shadow-warm);
+    }
+    .progress-track {
+      width: 90px;
+      height: 10px;
+      background-color: var(--surface-container-high);
+      border-radius: var(--rounded-full);
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background-color: var(--secondary);
+      border-radius: var(--rounded-full);
+      transition: width var(--dur-long) var(--ease-out);
+    }
+
+    /* Collapsible Unit Catalog Panel */
+    .catalog-drawer {
+      background-color: var(--surface-container-low);
+      border: 3px solid var(--lego-yellow);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      box-shadow: var(--shadow-yellow);
+      display: grid;
+      gap: var(--space-md);
+    }
+    .catalog-drawer.is-hidden {
+      display: none;
+    }
+    .catalog-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+    .catalog-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .catalog-item {
+      background-color: var(--surface-container);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      border: 2px solid var(--outline-variant);
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .catalog-item.is-current {
+      background-color: var(--secondary-container);
+      border-color: var(--secondary);
+    }
+    .catalog-badge {
+      display: inline-block;
+      width: fit-content;
+      padding: 0.15rem 0.65rem;
+      border-radius: var(--rounded-full);
+      font-size: 0.78rem;
+      font-weight: 800;
+      background-color: var(--surface-container-high);
+      color: var(--on-surface);
+    }
+    .catalog-item.is-current .catalog-badge {
+      background-color: var(--secondary);
+      color: var(--on-secondary);
+    }
+
+    /* Hero Banner */
+    .hero-card {
+      background-color: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-xl);
+      box-shadow: var(--shadow-green);
+      display: grid;
+      grid-template-columns: minmax(0, 1.4fr) minmax(240px, 0.9fr);
+      gap: var(--space-lg);
+      align-items: center;
+      position: relative;
+    }
+    .hero-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      background-color: var(--secondary-container);
+      color: var(--on-secondary-container);
+      padding: 0.3rem 0.95rem;
+      border-radius: var(--rounded-full);
+      font-size: var(--label-size);
+      font-weight: 800;
+      margin-bottom: var(--space-sm);
+    }
+    .hero-title {
+      font-family: var(--font-headline);
+      font-size: var(--display-size);
+      font-weight: 900;
+      line-height: 1.15;
+      margin: 0 0 var(--space-sm) 0;
+      color: var(--on-surface);
+    }
+    .hero-title em {
+      font-style: normal;
+      color: var(--primary);
+    }
+    .hero-meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      margin-top: var(--space-md);
+    }
+    .meta-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      padding: 0.35rem 0.85rem;
+      border-radius: var(--rounded-full);
+      background-color: var(--surface-container);
+      color: var(--on-surface);
+      font-size: var(--label-size);
+      font-weight: 700;
+    }
+    .hero-mascot-wrap {
+      background-color: var(--tertiary-container);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      gap: var(--space-xs);
+    }
+    .mascot-caption {
+      font-size: var(--label-size);
+      font-weight: 800;
+      color: var(--on-tertiary-container);
+      margin: 0;
+    }
+
+    /* Main 3-Tab Switcher */
+    .tabs-bar {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-md);
+    }
+    .tab-brick-btn {
+      min-height: 58px;
+      padding: 0.85rem 1rem;
+      border-radius: var(--rounded-lg);
+      border: 2px solid var(--outline-variant);
+      background-color: var(--surface-container-low);
+      color: var(--on-surface);
+      font-size: clamp(0.95rem, 0.9rem + 0.25vw, 1.08rem);
+      font-weight: 800;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      text-align: center;
+      box-shadow: 0 5px 0 var(--outline-variant), var(--shadow-warm);
+      transition: transform var(--dur-short) var(--ease-bounce), box-shadow var(--dur-short) var(--ease-out), background-color var(--dur-short) var(--ease-out);
+    }
+    .tab-brick-btn:hover {
+      transform: translateY(-2px);
+      background-color: var(--surface-container);
+    }
+    .tab-brick-btn[aria-selected="true"] {
+      background-color: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary-shadow);
+      box-shadow: 0 6px 0 var(--primary-shadow), var(--shadow-red);
+      transform: translateY(-2px);
+    }
+    .tab-brick-btn[data-tab="mod2"][aria-selected="true"] {
+      background-color: var(--tertiary);
+      border-color: var(--tertiary-shadow);
+      box-shadow: 0 6px 0 var(--tertiary-shadow), var(--shadow-blue);
+    }
+    .tab-brick-btn[data-tab="mod3"][aria-selected="true"] {
+      background-color: var(--secondary);
+      border-color: var(--secondary-shadow);
+      box-shadow: 0 6px 0 var(--secondary-shadow), var(--shadow-green);
+    }
+
+    .tab-panel {
+      display: grid;
+      gap: var(--space-xl);
+    }
+    .tab-panel.is-hidden {
+      display: none;
+    }
+
+    /* Section Headings */
+    .section-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+    .section-title {
+      font-family: var(--font-headline);
+      font-size: var(--headline-size);
+      font-weight: 900;
+      margin: 0;
+      color: var(--on-surface);
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .section-subtitle {
+      margin: var(--space-xs) 0 0 0;
+      color: var(--on-surface-variant);
+      max-width: 65ch;
+    }
+
+    /* Module 1: Stanza Cards (Flip/Expand) */
+    .stanza-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-lg);
+    }
+    .stanza-card {
+      background-color: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      box-shadow: var(--shadow-blue);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: var(--space-md);
+      border-top: 8px solid var(--tertiary);
+      transition: transform var(--dur-short) var(--ease-bounce), box-shadow var(--dur-short) var(--ease-out);
+    }
+    .stanza-card:nth-child(2) {
+      border-top-color: var(--secondary);
+      box-shadow: var(--shadow-green);
+    }
+    .stanza-card:nth-child(3) {
+      border-top-color: var(--primary);
+      box-shadow: var(--shadow-red);
+    }
+    .stanza-card:nth-child(4) {
+      border-top-color: var(--lego-purple);
+      box-shadow: var(--shadow-purple);
+    }
+    .stanza-card.is-flipped {
+      background-color: var(--lego-yellow-container);
+    }
+
+    .stanza-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+    .stanza-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      padding: 0.3rem 0.9rem;
+      border-radius: var(--rounded-full);
+      font-size: var(--label-size);
+      font-weight: 800;
+      background-color: var(--tertiary-container);
+      color: var(--on-tertiary-container);
+    }
+    .stanza-card:nth-child(2) .stanza-badge {
+      background-color: var(--secondary-container);
+      color: var(--on-secondary-container);
+    }
+    .stanza-card:nth-child(3) .stanza-badge {
+      background-color: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+    .stanza-card:nth-child(4) .stanza-badge {
+      background-color: var(--lego-purple-container);
+      color: var(--on-lego-purple-container);
+    }
+
+    .stanza-face {
+      display: grid;
+      gap: var(--space-md);
+    }
+    .stanza-face.is-hidden {
+      display: none;
+    }
+
+    .poem-box {
+      background-color: var(--surface-container);
+      border-radius: var(--rounded);
+      padding: var(--space-lg);
+      font-size: clamp(1.1rem, 1.04rem + 0.3vw, 1.25rem);
+      font-weight: 700;
+      line-height: 1.85;
+      color: var(--on-surface);
+    }
+    .poem-line {
+      margin: 0;
+    }
+    .poem-indent-1 { padding-left: 1.5rem; }
+    .poem-indent-2 { padding-left: 3rem; }
+    .poem-indent-3 { padding-left: 4.5rem; }
+
+    .stanza-back-box {
+      background-color: var(--surface-container-low);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      border: 2px solid var(--lego-yellow);
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .stanza-back-label {
+      font-size: var(--label-size);
+      font-weight: 800;
+      color: var(--primary);
+      margin: 0;
+    }
+    .stanza-back-main {
+      font-size: clamp(1.05rem, 1rem + 0.2vw, 1.15rem);
+      font-weight: 800;
+      color: var(--on-surface);
+      margin: 0;
+    }
+    .stanza-back-note {
+      font-size: 0.96rem;
+      color: var(--on-surface-variant);
+      margin: 0;
+    }
+
+    .stanza-flip-btn {
+      width: 100%;
+      min-height: 48px;
+    }
+
+    /* Module 1B: Meaning Section Matching */
+    .surface-card {
+      background-color: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-xl);
+      box-shadow: var(--shadow-warm);
+      display: grid;
+      gap: var(--space-lg);
+    }
+    .flow-bridge {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+      background-color: var(--surface-container);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+    }
+    .flow-pill {
+      padding: 0.35rem 0.9rem;
+      border-radius: var(--rounded-full);
+      background-color: var(--surface-container-low);
+      font-weight: 800;
+      font-size: var(--label-size);
+      color: var(--on-surface);
+    }
+    .flow-pill.is-accent {
+      background-color: var(--secondary);
+      color: var(--on-secondary);
+    }
+
+    .matching-list {
+      display: grid;
+      gap: var(--space-md);
+    }
+    .match-row {
+      background-color: var(--surface-container);
+      border-radius: var(--rounded);
+      padding: var(--space-lg);
+      display: grid;
+      grid-template-columns: minmax(210px, 0.9fr) minmax(0, 1.4fr);
+      gap: var(--space-md);
+      align-items: end;
+      border: 2px solid transparent;
+    }
+    .match-row.is-correct {
+      background-color: var(--positive-bg);
+      border-color: var(--positive-border);
+    }
+    .match-row.is-wrong {
+      background-color: var(--error-bg);
+      border-color: var(--error-border);
+    }
+    .match-source {
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .match-group-tag {
+      display: inline-block;
+      width: fit-content;
+      padding: 0.25rem 0.85rem;
+      border-radius: var(--rounded-full);
+      background-color: var(--tertiary);
+      color: var(--on-tertiary);
+      font-size: var(--label-size);
+      font-weight: 800;
+    }
+    .match-cue {
+      margin: 0;
+      font-weight: 700;
+      color: var(--on-surface);
+    }
+
+    .select-group {
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .select-label {
+      font-size: var(--label-size);
+      font-weight: 800;
+      color: var(--on-surface-variant);
+    }
+    .lego-select {
+      width: 100%;
+      min-height: 48px;
+      padding: 0.65rem 2.5rem 0.65rem 1rem;
+      border-radius: var(--rounded);
+      border: 2px solid var(--outline);
+      background-color: var(--surface-container-low);
+      color: var(--on-surface);
+      font-size: var(--body-size);
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .match-feedback {
+      grid-column: 1 / -1;
+      font-size: 0.96rem;
+      font-weight: 700;
+      padding-top: var(--space-xs);
+      display: none;
+    }
+    .match-feedback.is-visible {
+      display: block;
+    }
+    .match-feedback.is-ok { color: var(--positive); }
+    .match-feedback.is-err { color: var(--error); }
+
+    .action-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-md);
+    }
+
+    .inline-banner {
+      border-radius: var(--rounded);
+      padding: var(--space-md) var(--space-lg);
+      font-weight: 700;
+      display: none;
+    }
+    .inline-banner.is-visible { display: block; }
+    .inline-banner.is-success { background-color: var(--positive-bg); color: var(--positive); border: 2px solid var(--positive-border); }
+    .inline-banner.is-warn { background-color: var(--warning-bg); color: var(--warning); border: 2px solid var(--lego-yellow); }
+
+    /* Module 2: PIRLS 16-Question Quiz */
+    .quiz-dashboard {
+      background-color: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      box-shadow: var(--shadow-blue);
+      display: grid;
+      gap: var(--space-md);
+    }
+    .quiz-stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(150px, 100%), 1fr));
+      gap: var(--space-sm);
+    }
+    .stat-tile {
+      background-color: var(--surface-container);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      display: grid;
+      gap: 0.15rem;
+    }
+    .stat-tile-label {
+      font-size: 0.8rem;
+      font-weight: 800;
+      color: var(--on-surface-variant);
+    }
+    .stat-tile-val {
+      font-size: 1.3rem;
+      font-weight: 900;
+      color: var(--on-surface);
+      font-variant-numeric: tabular-nums;
+    }
+    .filter-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+    .filter-chip {
+      min-height: 44px;
+      padding: 0.45rem 1rem;
+      border-radius: var(--rounded-full);
+      border: 2px solid var(--outline-variant);
+      background-color: var(--surface-container-low);
+      color: var(--on-surface);
+      font-weight: 800;
+      font-size: var(--label-size);
+      cursor: pointer;
+      transition: transform var(--dur-micro) var(--ease-bounce), background-color var(--dur-micro) var(--ease-out);
+    }
+    .filter-chip:hover {
+      background-color: var(--surface-container);
+      transform: translateY(-1px);
+    }
+    .filter-chip.is-active {
+      background-color: var(--tertiary);
+      color: var(--on-tertiary);
+      border-color: var(--tertiary-shadow);
+    }
+
+    .quiz-list {
+      display: grid;
+      gap: var(--space-lg);
+    }
+    .quiz-card {
+      background-color: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-xl);
+      box-shadow: var(--shadow-warm);
+      display: grid;
+      gap: var(--space-md);
+      border-left: 8px solid var(--tertiary);
+    }
+    .quiz-card[data-level="L2"] { border-left-color: var(--secondary); }
+    .quiz-card[data-level="L3"] { border-left-color: var(--lego-purple); }
+    .quiz-card[data-level="L4"] { border-left-color: var(--primary); }
+    .quiz-card.is-filtered-out { display: none; }
+
+    .quiz-card-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+    .quiz-qnum {
+      font-weight: 900;
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+    }
+    .level-pill {
+      padding: 0.25rem 0.85rem;
+      border-radius: var(--rounded-full);
+      font-size: 0.82rem;
+      font-weight: 800;
+    }
+    .level-L1 { background-color: var(--tertiary-container); color: var(--on-tertiary-container); }
+    .level-L2 { background-color: var(--secondary-container); color: var(--on-secondary-container); }
+    .level-L3 { background-color: var(--lego-purple-container); color: var(--on-lego-purple-container); }
+    .level-L4 { background-color: var(--primary-container); color: var(--on-primary-container); }
+
+    .quiz-prompt {
+      margin: 0;
+      font-size: clamp(1.0625rem, 1rem + 0.28vw, 1.2rem);
+      font-weight: 800;
+      color: var(--on-surface);
+      line-height: 1.55;
+    }
+
+    .options-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-sm);
+    }
+    .option-btn {
+      min-height: 52px;
+      padding: 0.75rem 1rem;
+      border-radius: var(--rounded);
+      border: 2px solid var(--outline-variant);
+      background-color: var(--surface-container);
+      color: var(--on-surface);
+      font-size: var(--body-size);
+      font-weight: 700;
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-sm);
+      box-shadow: 0 3px 0 var(--outline-variant);
+      transition: transform var(--dur-micro) var(--ease-bounce), background-color var(--dur-micro) var(--ease-out);
+    }
+    .option-btn:hover:not(:disabled) {
+      transform: translateY(-2px);
+      background-color: var(--surface-container-high);
+    }
+    .option-btn:disabled {
+      cursor: default;
+    }
+    .option-key {
+      flex-shrink: 0;
+      width: 28px;
+      height: 28px;
+      border-radius: var(--rounded-full);
+      background-color: var(--surface-container-low);
+      color: var(--on-surface);
+      font-weight: 900;
+      font-size: 0.9rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .option-btn.is-correct {
+      background-color: var(--positive-bg);
+      border-color: var(--positive);
+      box-shadow: 0 3px 0 var(--positive-border);
+      color: var(--on-secondary-container);
+    }
+    .option-btn.is-correct .option-key {
+      background-color: var(--positive);
+      color: var(--on-primary);
+    }
+    .option-btn.is-wrong {
+      background-color: var(--error-bg);
+      border-color: var(--error);
+      box-shadow: 0 3px 0 var(--error-border);
+      color: var(--on-primary-container);
+    }
+    .option-btn.is-wrong .option-key {
+      background-color: var(--error);
+      color: var(--on-primary);
+    }
+
+    .quiz-explain {
+      display: none;
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      background-color: var(--surface-container);
+      border: 2px solid var(--outline-variant);
+      gap: var(--space-xs);
+    }
+    .quiz-explain.is-visible {
+      display: grid;
+    }
+    .quiz-explain.is-ok {
+      background-color: var(--positive-bg);
+      border-color: var(--positive-border);
+    }
+    .quiz-explain.is-err {
+      background-color: var(--warning-bg);
+      border-color: var(--lego-yellow);
+    }
+    .explain-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-xs);
+      font-weight: 900;
+    }
+    .source-tag {
+      padding: 0.2rem 0.7rem;
+      border-radius: var(--rounded-full);
+      background-color: var(--surface-container-low);
+      color: var(--tertiary);
+      font-size: 0.82rem;
+      font-weight: 800;
+    }
+    .explain-text {
+      margin: 0;
+      color: var(--on-surface);
+      font-size: 0.98rem;
+    }
+
+    /* Quiz Result Card */
+    .result-card {
+      display: none;
+      background-color: var(--surface-container-low);
+      border: 4px solid var(--lego-yellow);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-xl);
+      box-shadow: var(--shadow-yellow);
+      gap: var(--space-lg);
+    }
+    .result-card.is-visible {
+      display: grid;
+    }
+    .result-hero {
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: center;
+    }
+    .score-circle {
+      width: 120px;
+      height: 120px;
+      border-radius: var(--rounded-full);
+      background-color: var(--lego-yellow-container);
+      border: 6px solid var(--lego-yellow);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+    }
+    .score-num {
+      font-size: 2.2rem;
+      font-weight: 900;
+      line-height: 1;
+      color: var(--primary);
+      font-variant-numeric: tabular-nums;
+    }
+    .score-unit {
+      font-size: 0.85rem;
+      font-weight: 800;
+      color: var(--on-surface);
+    }
+    .level-bars-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .lvl-bar-card {
+      background-color: var(--surface-container);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .lvl-bar-track {
+      height: 12px;
+      background-color: var(--surface-container-high);
+      border-radius: var(--rounded-full);
+      overflow: hidden;
+    }
+    .lvl-bar-fill {
+      height: 100%;
+      border-radius: var(--rounded-full);
+      background-color: var(--secondary);
+      transition: width var(--dur-long) var(--ease-out);
+    }
+
+    /* Module 3: Mind Map & Elevation Staircase & Deep Analysis */
+    .mindmap-root-wrap {
+      display: grid;
+      gap: var(--space-lg);
+    }
+    .mindmap-root {
+      background-color: var(--primary);
+      color: var(--on-primary);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg) var(--space-xl);
+      box-shadow: 0 6px 0 var(--primary-shadow), var(--shadow-red);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+    .mindmap-branches {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(290px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+    .branch-card {
+      background-color: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      box-shadow: var(--shadow-green);
+      display: grid;
+      gap: var(--space-md);
+      align-content: start;
+      border-top: 8px solid var(--secondary);
+    }
+    .branch-card.is-blue {
+      border-top-color: var(--tertiary);
+      box-shadow: var(--shadow-blue);
+    }
+    .branch-card.is-purple {
+      border-top-color: var(--lego-purple);
+      box-shadow: var(--shadow-purple);
+    }
+    .branch-title {
+      margin: 0;
+      font-size: var(--subhead-size);
+      font-weight: 900;
+      color: var(--on-surface);
+    }
+    .technique-btn {
+      width: 100%;
+      text-align: left;
+      padding: 0.7rem 0.95rem;
+      border-radius: var(--rounded);
+      border: 2px solid var(--outline-variant);
+      background-color: var(--surface-container);
+      color: var(--on-surface);
+      font-weight: 800;
+      cursor: pointer;
+      display: grid;
+      gap: 0.25rem;
+      transition: transform var(--dur-micro) var(--ease-bounce), background-color var(--dur-micro) var(--ease-out);
+    }
+    .technique-btn:hover {
+      background-color: var(--surface-container-high);
+      transform: translateX(3px);
+    }
+    .technique-btn.is-open {
+      background-color: var(--lego-yellow-container);
+      border-color: var(--lego-yellow);
+    }
+    .technique-detail {
+      display: none;
+      font-weight: 500;
+      font-size: 0.94rem;
+      color: var(--on-surface-variant);
+      padding-top: 0.25rem;
+    }
+    .technique-btn.is-open .technique-detail {
+      display: block;
+    }
+
+    /* Interactive Elevation Staircase */
+    .staircase-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .stair-steps {
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .stair-btn {
+      min-height: 52px;
+      padding: 0.75rem 1rem;
+      border-radius: var(--rounded);
+      border: 2px solid var(--outline-variant);
+      background-color: var(--surface-container);
+      color: var(--on-surface);
+      font-weight: 800;
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      box-shadow: 0 4px 0 var(--outline-variant);
+      transition: transform var(--dur-short) var(--ease-bounce), background-color var(--dur-micro) var(--ease-out);
+    }
+    .stair-btn:hover {
+      transform: translateY(-2px);
+    }
+    .stair-btn.is-active {
+      background-color: var(--secondary);
+      color: var(--on-secondary);
+      border-color: var(--secondary-shadow);
+      box-shadow: 0 4px 0 var(--secondary-shadow);
+    }
+    .stair-detail-card {
+      background-color: var(--secondary-container);
+      border: 3px solid var(--secondary);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-sm);
+    }
+
+    /* Deep Analysis Cards */
+    .analysis-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+    .compare-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.96rem;
+    }
+    .compare-table th,
+    .compare-table td {
+      padding: 0.75rem 0.9rem;
+      text-align: left;
+      border-bottom: 1px solid var(--outline-variant);
+      vertical-align: top;
+    }
+    .compare-table th {
+      background-color: var(--surface-container);
+      font-weight: 900;
+      color: var(--on-surface);
+    }
+    .causal-chain {
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .causal-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-xs);
+      background-color: var(--surface-container);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      font-weight: 700;
+    }
+    .role-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .role-card {
+      background-color: var(--surface-container);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: grid;
+      gap: var(--space-xs);
+      border-bottom: 4px solid var(--tertiary);
+    }
+
+    .footer-note {
+      text-align: center;
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      padding: var(--space-md) 0 var(--space-xl);
+    }
+
+    @media (max-width: 820px) {
+      .hero-card { grid-template-columns: 1fr; }
+      .stanza-grid { grid-template-columns: 1fr; }
+      .staircase-layout { grid-template-columns: 1fr; }
+      .match-row { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 640px) {
+      .page-grid { padding: var(--space-md); gap: var(--space-md); }
+      .tabs-bar { grid-template-columns: 1fr; }
+      .options-grid { grid-template-columns: 1fr; }
+      .result-hero { grid-template-columns: 1fr; text-align: center; justify-items: center; }
+      .btn-catalog-hero { width: 100%; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-grid">
+    <!-- Top Bar -->
+    <div class="top-bar">
+      <button type="button" id="btn-back-catalog" class="lego-brick-btn btn-catalog-hero" onclick="toggleUnitDirectory()" aria-expanded="false">
+        🏠 返回課程目錄
+      </button>
+
+      <div class="top-status-group">
+        <div class="progress-pill">
+          <span id="global-progress-text">學習進度：0 / 20 項</span>
+          <div class="progress-track" aria-hidden="true">
+            <div id="global-progress-fill" class="progress-fill"></div>
+          </div>
+        </div>
+        <button type="button" id="reset-all-btn" class="btn-soft-pill" onclick="resetAllProgress(this)">
+          🧹 清除全部紀錄
+        </button>
+      </div>
+    </div>
+
+    <!-- Collapsible Unit Directory (from lesson04.pdf 第貳單元 超級臺灣隊) -->
+    <section id="unit-directory-panel" class="catalog-drawer is-hidden" aria-label="第貳單元課程目錄">
+      <div class="catalog-header">
+        <div>
+          <h2 class="section-title">📚 第貳單元：超級臺灣隊 課程目錄</h2>
+          <p class="section-subtitle">由精神領袖玉山先生領軍，認識不同領域的臺灣之光！</p>
+        </div>
+        <button type="button" class="btn-soft-pill" onclick="toggleUnitDirectory()">✖ 收合目錄</button>
+      </div>
+      <div class="catalog-grid">
+        <div class="catalog-item is-current">
+          <span class="catalog-badge">📍 目前學習中</span>
+          <strong>第四課 玉山之歌</strong>
+          <span>文體：童詩｜作者：路寒袖｜主題：山林玉山</span>
+        </div>
+        <div class="catalog-item">
+          <span class="catalog-badge">第五課</span>
+          <strong>高舉臺灣之光</strong>
+          <span>文體：應用文本（書信）｜人物：郭婞淳</span>
+        </div>
+        <div class="catalog-item">
+          <span class="catalog-badge">第六課</span>
+          <strong>臺灣的驕傲</strong>
+          <span>文體：說明文（事物類）｜建築：西螺大橋、臺北一○一</span>
+        </div>
+        <div class="catalog-item">
+          <span class="catalog-badge">語文天地二</span>
+          <strong>寫作小學堂</strong>
+          <span>學習重點：如何說明、選取材料</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Header / Hero Banner -->
+    <header class="hero-card">
+      <div>
+        <div class="hero-kicker">🧱 國語科第貳單元 超級臺灣隊 ・ 第四課</div>
+        <h1 class="hero-title">第四課 <em>玉山之歌</em></h1>
+        <p class="section-subtitle">
+          跟著可愛的樂高探險隊，從東亞島弧的微笑出發，走進闊葉林、針葉林與八通關古道，一起聆聽峰頂的風與山間溪流合唱！
+        </p>
+        <div class="hero-meta-row">
+          <span class="meta-chip">✍️ 作者：路寒袖</span>
+          <span class="meta-chip">📖 文體：童詩</span>
+          <span class="meta-chip">🎯 主旨：認識玉山，感受自然與人文之美</span>
+        </div>
+      </div>
+
+      <div class="hero-mascot-wrap">
+        <!-- 3D Lego Explorer & Yushan Mountain Illustration -->
+        <svg width="210" height="150" viewBox="0 0 210 150" aria-hidden="true">
+          <!-- Sky backdrop & Pacific smile arc -->
+          <path d="M 18 124 Q 105 144 192 124" fill="none" stroke="var(--tertiary)" stroke-width="6" stroke-linecap="round"/>
+          <!-- Lego Mountain Layers -->
+          <polygon points="35,122 92,38 148,122" fill="var(--secondary)"/>
+          <polygon points="92,38 148,122 115,122" fill="var(--secondary-shadow)"/>
+          <!-- Snow / Weather station block on top -->
+          <rect x="81" y="25" width="22" height="14" rx="3" fill="var(--surface-container-low)" stroke="var(--on-surface)" stroke-width="2"/>
+          <rect x="85" y="18" width="5" height="7" rx="1.5" fill="var(--primary)"/>
+          <rect x="94" y="18" width="5" height="7" rx="1.5" fill="var(--primary)"/>
+          <line x1="92" y1="18" x2="92" y2="8" stroke="var(--primary)" stroke-width="2.5" stroke-linecap="round"/>
+          <circle cx="92" cy="8" r="3" fill="var(--lego-yellow)"/>
+          <!-- Cute 3D Lego Explorer Minifigure on right -->
+          <g transform="translate(136, 44)">
+            <!-- Legs -->
+            <rect x="10" y="54" width="11" height="20" rx="2" fill="var(--tertiary)"/>
+            <rect x="23" y="54" width="11" height="20" rx="2" fill="var(--tertiary-shadow)"/>
+            <!-- Torso -->
+            <rect x="7" y="29" width="30" height="26" rx="4" fill="var(--primary)"/>
+            <rect x="15" y="34" width="14" height="11" rx="2" fill="var(--lego-yellow)"/>
+            <!-- Arms -->
+            <rect x="0" y="32" width="7" height="18" rx="3.5" fill="var(--primary)"/>
+            <rect x="37" y="32" width="7" height="18" rx="3.5" fill="var(--primary)"/>
+            <!-- Hands -->
+            <circle cx="3.5" cy="52" r="4" fill="var(--lego-yellow)"/>
+            <circle cx="40.5" cy="52" r="4" fill="var(--lego-yellow)"/>
+            <!-- Lego Head -->
+            <rect x="11" y="9" width="22" height="20" rx="6" fill="var(--lego-yellow)"/>
+            <!-- Lego Stud -->
+            <rect x="17" y="4" width="10" height="5" rx="1.5" fill="var(--lego-yellow-shadow)"/>
+            <!-- Explorer Hat -->
+            <path d="M 6 11 Q 22 2 38 11 Z" fill="var(--secondary)"/>
+            <rect x="5" y="10" width="34" height="4" rx="2" fill="var(--secondary-shadow)"/>
+            <!-- Cute Eyes & Smile -->
+            <circle cx="17" cy="19" r="2" fill="var(--on-surface)"/>
+            <circle cx="27" cy="19" r="2" fill="var(--on-surface)"/>
+            <path d="M 18 24 Q 22 27 26 24" fill="none" stroke="var(--on-surface)" stroke-width="2" stroke-linecap="round"/>
+          </g>
+        </svg>
+        <p class="mascot-caption">玉山樂高探險隊長：一起出發吧！</p>
+      </div>
+    </header>
+
+    <!-- 3 Learning Module Tabs -->
+    <nav class="tabs-bar" role="tablist" aria-label="學習模組切換">
+      <button type="button" role="tab" id="tab-btn-mod1" data-tab="mod1" class="tab-brick-btn" aria-selected="true" aria-controls="panel-mod1" onclick="switchTab('mod1')">
+        🧱 模組一：段落大意與結構釐清
+      </button>
+      <button type="button" role="tab" id="tab-btn-mod2" data-tab="mod2" class="tab-brick-btn" aria-selected="false" aria-controls="panel-mod2" onclick="switchTab('mod2')">
+        🎯 模組二：閱讀理解四層次測驗
+      </button>
+      <button type="button" role="tab" id="tab-btn-mod3" data-tab="mod3" class="tab-brick-btn" aria-selected="false" aria-controls="panel-mod3" onclick="switchTab('mod3')">
+        🗺️ 模組三：心智圖與文本分析
+      </button>
+    </nav>
+
+    <!-- MODULE 1: 段落大意與結構釐清 -->
+    <main id="panel-mod1" class="tab-panel" role="tabpanel" aria-labelledby="tab-btn-mod1">
+      <!-- 1A: Natural Paragraphs -->
+      <section aria-labelledby="mod1a-heading">
+        <div class="section-head">
+          <div>
+            <h2 id="mod1a-heading" class="section-title">📖 第一關：自然段大意翻轉卡片</h2>
+            <p class="section-subtitle">先讀一讀《玉山之歌》第 1 至第 4 自然段原文，再點擊卡片翻轉查看段落核心大意與賞析！</p>
+          </div>
+          <div class="action-row">
+            <span id="stanza-progress-text" class="meta-chip">已探索：0 / 4 個自然段</span>
+            <button type="button" class="btn-soft-pill" onclick="flipAllStanzas(true)">👀 全部展開大意</button>
+            <button type="button" class="btn-soft-pill" onclick="flipAllStanzas(false)">📖 全部翻回原文</button>
+          </div>
+        </div>
+
+        <div class="stanza-grid" style="margin-top: var(--space-md);">
+          <!-- Stanza 1 -->
+          <article id="stanza-card-1" class="stanza-card">
+            <div class="stanza-top">
+              <span class="stanza-badge">🌊 第 1 自然段・俯瞰玉山</span>
+              <svg width="42" height="36" viewBox="0 0 42 36" aria-hidden="true">
+                <path d="M 4 26 Q 21 36 38 26" fill="none" stroke="var(--tertiary)" stroke-width="4" stroke-linecap="round"/>
+                <polygon points="12,26 21,8 30,26" fill="var(--secondary)"/>
+              </svg>
+            </div>
+            <div class="stanza-face stanza-front">
+              <div class="poem-box">
+                <p class="poem-line">太平洋的微笑，</p>
+                <p class="poem-line">淺淺一彎，</p>
+                <p class="poem-line">就靜止了。</p>
+                <p class="poem-line">玉山，</p>
+                <p class="poem-line">站在笑意的最深處。</p>
+              </div>
+            </div>
+            <div class="stanza-face stanza-back is-hidden">
+              <div class="stanza-back-box">
+                <p class="stanza-back-label">💡 段落核心大意</p>
+                <p class="stanza-back-main">玉山位在太平洋的笑意最深處（點出玉山的地理位置）。</p>
+                <p class="stanza-back-note"><strong>賞析重點：</strong>「太平洋的微笑」指受板塊擠壓形成的「東亞島弧」；臺灣位於島弧中央，玉山就站在微笑最中間處。本段運用「擬人法」（微笑、站在笑意的最深處）。</p>
+              </div>
+            </div>
+            <button type="button" class="lego-brick-btn btn-tertiary-3d stanza-flip-btn" onclick="toggleStanzaFlip(1)">
+              🔍 點擊翻轉看段落大意
+            </button>
+          </article>
+
+          <!-- Stanza 2 -->
+          <article id="stanza-card-2" class="stanza-card">
+            <div class="stanza-top">
+              <span class="stanza-badge">🌲 第 2 自然段・走進玉山</span>
+              <svg width="42" height="36" viewBox="0 0 42 36" aria-hidden="true">
+                <circle cx="13" cy="14" r="9" fill="var(--secondary)"/>
+                <rect x="11" y="22" width="4" height="10" fill="var(--warning)"/>
+                <polygon points="29,6 22,24 36,24" fill="var(--secondary-shadow)"/>
+                <rect x="27" y="24" width="4" height="8" fill="var(--warning)"/>
+              </svg>
+            </div>
+            <div class="stanza-face stanza-front">
+              <div class="poem-box">
+                <p class="poem-line">大大的闊葉輕搖，</p>
+                <p class="poem-line">在山腳下喊熱搧風；</p>
+                <p class="poem-line">細細的針葉密密，</p>
+                <p class="poem-line">在山頭上縫著暖衣。</p>
+                <p class="poem-line">古道彎彎的牽起古今，</p>
+                <p class="poem-line">訴說島嶼的故事。</p>
+              </div>
+            </div>
+            <div class="stanza-face stanza-back is-hidden">
+              <div class="stanza-back-box">
+                <p class="stanza-back-label">💡 段落核心大意</p>
+                <p class="stanza-back-main">玉山植物分布從闊葉林到針葉林，彎彎的古道訴說著歷史。</p>
+                <p class="stanza-back-note"><strong>賞析重點：</strong>山腳副熱帶炎熱（大葉楠等闊葉像扇子）；山頭溫寒帶寒冷（臺灣雲杉等針葉像縫衣針）；「古道」指清光緒元年（1875年）開鑿的國家一級古蹟「八通關古道」，展現自然與人文之美。</p>
+              </div>
+            </div>
+            <button type="button" class="lego-brick-btn btn-secondary-3d stanza-flip-btn" onclick="toggleStanzaFlip(2)">
+              🔍 點擊翻轉看段落大意
+            </button>
+          </article>
+
+          <!-- Stanza 3 -->
+          <article id="stanza-card-3" class="stanza-card">
+            <div class="stanza-top">
+              <span class="stanza-badge">🌬️ 第 3 自然段・玉山迎風</span>
+              <svg width="42" height="36" viewBox="0 0 42 36" aria-hidden="true">
+                <rect x="13" y="16" width="16" height="14" rx="2" fill="var(--primary)"/>
+                <line x1="21" y1="6" x2="21" y2="16" stroke="var(--on-surface)" stroke-width="2.5"/>
+                <circle cx="21" cy="6" r="3" fill="var(--lego-yellow)"/>
+                <path d="M 4 12 Q 10 8 14 12" fill="none" stroke="var(--tertiary)" stroke-width="2.5" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <div class="stanza-face stanza-front">
+              <div class="poem-box">
+                <p class="poem-line">峰頂的氣象站</p>
+                <p class="poem-line">站得好高好高，</p>
+                <p class="poem-line">領受太平洋第一道吹拂而來的風。</p>
+                <p class="poem-line">頑皮的風</p>
+                <p class="poem-line">吹奏著多變的樂曲，</p>
+                <p class="poem-line poem-indent-1">從山頂</p>
+                <p class="poem-line poem-indent-2">一路</p>
+                <p class="poem-line poem-indent-3">滑溜而下。</p>
+              </div>
+            </div>
+            <div class="stanza-face stanza-back is-hidden">
+              <div class="stanza-back-box">
+                <p class="stanza-back-label">💡 段落核心大意</p>
+                <p class="stanza-back-main">峰頂的氣象站迎接來自太平洋的風，風吹奏著樂曲。</p>
+                <p class="stanza-back-note"><strong>賞析重點：</strong>玉山北峰峰頂的玉山氣象站，是臺灣海拔最高的氣象站與建築物；九月中旬起迎接太平洋東北風。作者刻意用「折行」版面，呈現風順山勢滑溜而下的趣味與韻律感。</p>
+              </div>
+            </div>
+            <button type="button" class="lego-brick-btn btn-primary-3d stanza-flip-btn" onclick="toggleStanzaFlip(3)">
+              🔍 點擊翻轉看段落大意
+            </button>
+          </article>
+
+          <!-- Stanza 4 -->
+          <article id="stanza-card-4" class="stanza-card">
+            <div class="stanza-top">
+              <span class="stanza-badge">🎵 第 4 自然段・風動樂起</span>
+              <svg width="42" height="36" viewBox="0 0 42 36" aria-hidden="true">
+                <path d="M 6 24 Q 14 16 21 24 T 36 24" fill="none" stroke="var(--tertiary)" stroke-width="3.5" stroke-linecap="round"/>
+                <circle cx="29" cy="11" r="3.5" fill="var(--lego-purple)"/>
+                <line x1="32" y1="11" x2="32" y2="4" stroke="var(--lego-purple)" stroke-width="2.5"/>
+              </svg>
+            </div>
+            <div class="stanza-face stanza-front">
+              <div class="poem-box">
+                <p class="poem-line">每一條溪，</p>
+                <p class="poem-line">各自盤坐在綠意之間</p>
+                <p class="poem-line poem-indent-1">聆聽，翻唱</p>
+                <p class="poem-line">玉山之歌。</p>
+              </div>
+            </div>
+            <div class="stanza-face stanza-back is-hidden">
+              <div class="stanza-back-box">
+                <p class="stanza-back-label">💡 段落核心大意</p>
+                <p class="stanza-back-main">溪流用自己的方式翻唱玉山之歌。</p>
+                <p class="stanza-back-note"><strong>賞析重點：</strong>「盤坐在綠意之間」描繪小溪蜿蜒穿過山林山谷。將「聆聽，翻唱」獨立成行，其中「聆聽」承接前段的風，「翻唱」顯示溪水加入歌頌，共譜自然天籟。</p>
+              </div>
+            </div>
+            <button type="button" class="lego-brick-btn btn-tertiary-3d stanza-flip-btn" onclick="toggleStanzaFlip(4)">
+              🔍 點擊翻轉看段落大意
+            </button>
+          </article>
+        </div>
+      </section>
+
+      <!-- 1B: Meaning Section Matching -->
+      <section class="surface-card" aria-labelledby="mod1b-heading">
+        <div class="section-head">
+          <div>
+            <h2 id="mod1b-heading" class="section-title">🧩 第二關：意義段歸納與互動配對</h2>
+            <p class="section-subtitle">把 4 個「自然段」整合成 3 個「意義段」，請用下拉選單選出每個自然段組合對應的意義段主旨！</p>
+          </div>
+        </div>
+
+        <div class="flow-bridge" aria-label="文章結構圖">
+          <span class="flow-pill">自然段 1</span>
+          <span>➔</span>
+          <span class="flow-pill is-accent">意義段一（地理定位）</span>
+          <span>｜</span>
+          <span class="flow-pill">自然段 2</span>
+          <span>➔</span>
+          <span class="flow-pill is-accent">意義段二（自然與人文）</span>
+          <span>｜</span>
+          <span class="flow-pill">自然段 3＋4</span>
+          <span>➔</span>
+          <span class="flow-pill is-accent">意義段三（風水合唱）</span>
+        </div>
+
+        <div class="matching-list">
+          <!-- Match Row 1 -->
+          <div class="match-row" data-match-row="1">
+            <div class="match-source">
+              <span class="match-group-tag">自然段組合 A：第 1 自然段</span>
+              <p class="match-cue">關鍵線索：太平洋的微笑、淺淺一彎、站在笑意的最深處</p>
+            </div>
+            <div class="select-group">
+              <label for="match-1" class="select-label">請選擇對應的意義段主旨：</label>
+              <select id="match-1" class="lego-select" onchange="saveMatchingSelection(1, this.value)">
+                <option value="">-- 請點選意義段主旨 --</option>
+                <option value="pos">【俯瞰位置】點出臺灣與玉山位於太平洋東亞島弧中央</option>
+                <option value="nature">【自然與人文】描寫玉山不同海拔植物帶與八通關古道歷史</option>
+                <option value="song">【風水共譜】峰頂迎風吹奏樂曲，山間溪流聆聽並翻唱玉山之歌</option>
+                <option value="distractor">【登山攻略】介紹攀登玉山時需要準備的背包重量與體能訓練</option>
+              </select>
+            </div>
+            <div id="match-feedback-1" class="match-feedback"></div>
+          </div>
+
+          <!-- Match Row 2 -->
+          <div class="match-row" data-match-row="2">
+            <div class="match-source">
+              <span class="match-group-tag">自然段組合 B：第 2 自然段</span>
+              <p class="match-cue">關鍵線索：山腳闊葉搧風、山頭針葉縫暖衣、古道牽起古今</p>
+            </div>
+            <div class="select-group">
+              <label for="match-2" class="select-label">請選擇對應的意義段主旨：</label>
+              <select id="match-2" class="lego-select" onchange="saveMatchingSelection(2, this.value)">
+                <option value="">-- 請點選意義段主旨 --</option>
+                <option value="pos">【俯瞰位置】點出臺灣與玉山位於太平洋東亞島弧中央</option>
+                <option value="nature">【自然與人文】描寫玉山不同海拔植物帶與八通關古道歷史</option>
+                <option value="song">【風水共譜】峰頂迎風吹奏樂曲，山間溪流聆聽並翻唱玉山之歌</option>
+                <option value="distractor">【登山攻略】介紹攀登玉山時需要準備的背包重量與體能訓練</option>
+              </select>
+            </div>
+            <div id="match-feedback-2" class="match-feedback"></div>
+          </div>
+
+          <!-- Match Row 3 -->
+          <div class="match-row" data-match-row="3">
+            <div class="match-source">
+              <span class="match-group-tag">自然段組合 C：第 3 ＋ 第 4 自然段</span>
+              <p class="match-cue">關鍵線索：峰頂氣象站迎風、風滑溜而下奏樂、溪流盤坐聆聽翻唱</p>
+            </div>
+            <div class="select-group">
+              <label for="match-3" class="select-label">請選擇對應的意義段主旨：</label>
+              <select id="match-3" class="lego-select" onchange="saveMatchingSelection(3, this.value)">
+                <option value="">-- 請點選意義段主旨 --</option>
+                <option value="pos">【俯瞰位置】點出臺灣與玉山位於太平洋東亞島弧中央</option>
+                <option value="nature">【自然與人文】描寫玉山不同海拔植物帶與八通關古道歷史</option>
+                <option value="song">【風水共譜】峰頂迎風吹奏樂曲，山間溪流聆聽並翻唱玉山之歌</option>
+                <option value="distractor">【登山攻略】介紹攀登玉山時需要準備的背包重量與體能訓練</option>
+              </select>
+            </div>
+            <div id="match-feedback-3" class="match-feedback"></div>
+          </div>
+        </div>
+
+        <div class="action-row">
+          <button type="button" class="lego-brick-btn btn-secondary-3d" onclick="checkMatching()">✅ 檢查意義段配對</button>
+          <button type="button" class="btn-soft-pill" onclick="resetMatching()">🔄 清除重選</button>
+        </div>
+
+        <div id="match-summary" class="inline-banner" role="status" aria-live="polite"></div>
+      </section>
+    </main>
+
+    <!-- MODULE 2: PIRLS 四層次閱讀理解測驗 -->
+    <section id="panel-mod2" class="tab-panel is-hidden" role="tabpanel" aria-labelledby="tab-btn-mod2">
+      <div class="quiz-dashboard">
+        <div class="section-head">
+          <div>
+            <h2 class="section-title">🎯 PIRLS 閱讀理解四層次大挑戰（共 16 題）</h2>
+            <p class="section-subtitle">點選選項立即批改並顯示課文出處與解析！全部答完可計算滿分 100 分的成績並領取樂高稱號。</p>
+          </div>
+        </div>
+
+        <div class="quiz-stats-grid">
+          <div class="stat-tile">
+            <span class="stat-tile-label">總作答進度</span>
+            <span id="quiz-progress-count" class="stat-tile-val">0 / 16 題</span>
+          </div>
+          <div class="stat-tile">
+            <span class="stat-tile-label">目前答對題數</span>
+            <span id="quiz-correct-count" class="stat-tile-val">0 題</span>
+          </div>
+          <div class="stat-tile">
+            <span class="stat-tile-label">第1層 提取訊息</span>
+            <span id="quiz-lvl-l1" class="stat-tile-val">0 / 4</span>
+          </div>
+          <div class="stat-tile">
+            <span class="stat-tile-label">第2層 推論訊息</span>
+            <span id="quiz-lvl-l2" class="stat-tile-val">0 / 4</span>
+          </div>
+          <div class="stat-tile">
+            <span class="stat-tile-label">第3層 詮釋整合</span>
+            <span id="quiz-lvl-l3" class="stat-tile-val">0 / 4</span>
+          </div>
+          <div class="stat-tile">
+            <span class="stat-tile-label">第4層 比較評估</span>
+            <span id="quiz-lvl-l4" class="stat-tile-val">0 / 4</span>
+          </div>
+        </div>
+
+        <div class="filter-row" role="group" aria-label="篩選測驗層次">
+          <button type="button" id="quiz-filter-all" class="filter-chip is-active" onclick="filterQuizLevel('all')">📋 全部 16 題</button>
+          <button type="button" id="quiz-filter-L1" class="filter-chip" onclick="filterQuizLevel('L1')">1️⃣ 提取訊息 (4題)</button>
+          <button type="button" id="quiz-filter-L2" class="filter-chip" onclick="filterQuizLevel('L2')">2️⃣ 推論訊息 (4題)</button>
+          <button type="button" id="quiz-filter-L3" class="filter-chip" onclick="filterQuizLevel('L3')">3️⃣ 詮釋整合 (4題)</button>
+          <button type="button" id="quiz-filter-L4" class="filter-chip" onclick="filterQuizLevel('L4')">4️⃣ 比較評估 (4題)</button>
+        </div>
+      </div>
+
+      <!-- 16 Questions dynamically injected here -->
+      <div id="quiz-container" class="quiz-list"></div>
+
+      <!-- Bottom Submit & Score Card -->
+      <div class="surface-card">
+        <div class="action-row">
+          <button type="button" class="lego-brick-btn btn-primary-3d" onclick="submitQuiz()">
+            🏆 計算總分（滿分100分）與樂高稱號獎勵
+          </button>
+          <button type="button" class="lego-brick-btn btn-tertiary-3d" onclick="resetQuiz()">
+            🔁 重新測驗
+          </button>
+        </div>
+        <div id="quiz-action-msg" class="inline-banner" role="status" aria-live="polite"></div>
+
+        <div id="quiz-result-card" class="result-card" aria-live="polite">
+          <div class="result-hero">
+            <div class="score-circle">
+              <span id="quiz-final-score" class="score-num">0</span>
+              <span class="score-unit">/ 100 分</span>
+            </div>
+            <div>
+              <div style="display: flex; align-items: center; gap: var(--space-md); flex-wrap: wrap;">
+                <div id="quiz-lego-avatar" aria-hidden="true"></div>
+                <div>
+                  <span class="hero-kicker" style="margin-bottom: 0.25rem;">🎖️ 你的玉山樂高探險稱號</span>
+                  <h3 id="quiz-lego-title" class="section-title" style="margin: 0;"></h3>
+                </div>
+              </div>
+              <p id="quiz-lego-desc" class="section-subtitle" style="margin-top: var(--space-sm);"></p>
+            </div>
+          </div>
+          <div id="quiz-level-breakdown" class="level-bars-grid"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- MODULE 3: 課文重點心智圖與文本分析 -->
+    <section id="panel-mod3" class="tab-panel is-hidden" role="tabpanel" aria-labelledby="tab-btn-mod3">
+      <!-- 3A: Mind Map Tree -->
+      <section class="mindmap-root-wrap" aria-labelledby="mod3a-heading">
+        <div class="section-head">
+          <div>
+            <h2 id="mod3a-heading" class="section-title">🌳 課文重點心智圖（點擊樹狀節點展開實例）</h2>
+            <p class="section-subtitle">快速掌握《第四課 玉山之歌》的文體、主旨與作者路寒袖運用的五大寫作手法！</p>
+          </div>
+        </div>
+
+        <div class="mindmap-root">
+          <div>
+            <span class="catalog-badge" style="background-color: var(--lego-yellow); color: var(--lego-yellow-ink);">中心主題</span>
+            <h3 style="margin: 0.35rem 0 0 0; font-size: var(--headline-size);">第四課《玉山之歌》— 路寒袖</h3>
+          </div>
+          <span class="meta-chip" style="background-color: var(--surface-container-low); color: var(--on-surface);">第貳單元 超級臺灣隊・精神領袖玉山</span>
+        </div>
+
+        <div class="mindmap-branches">
+          <!-- Branch 1 -->
+          <div class="branch-card">
+            <h3 class="branch-title">📖 一、文體與單元定位</h3>
+            <button type="button" class="technique-btn is-open" onclick="toggleMindNode(this)">
+              <span>1. 文體：童詩（新詩）</span>
+              <span class="technique-detail">全詩共 4 個自然段，節奏明快、富畫面感與音樂韻律，用孩子熟悉的生活事物來描繪宏偉的高山。</span>
+            </button>
+            <button type="button" class="technique-btn" onclick="toggleMindNode(this)">
+              <span>2. 課文大意</span>
+              <span class="technique-detail">臺灣位在東亞島弧的中樞，最高峰是玉山。玉山豐富的植物群、古道、溪流，穿過古今，向大家展現與歌頌著玉山之美。</span>
+            </button>
+            <button type="button" class="technique-btn" onclick="toggleMindNode(this)">
+              <span>3. 單元精神領袖</span>
+              <span class="technique-detail">在《超級臺灣隊》中，玉山先生擔任領袖，代表臺灣自然生態與先人歷史共築的珍寶。</span>
+            </button>
+          </div>
+
+          <!-- Branch 2 -->
+          <div class="branch-card is-blue">
+            <h3 class="branch-title">❤️ 二、主旨與土地情感</h3>
+            <button type="button" class="technique-btn is-open" onclick="toggleMindNode(this)">
+              <span>1. 核心主旨</span>
+              <span class="technique-detail">認識玉山，感受「自然」與「人文」之美。</span>
+            </button>
+            <button type="button" class="technique-btn" onclick="toggleMindNode(this)">
+              <span>2. 自然之美（生態＋天籟）</span>
+              <span class="technique-detail">從山腳闊葉林到山頭針葉林的垂直植被，加上峰頂東北風吹奏與山間溪流翻唱的動態交響。</span>
+            </button>
+            <button type="button" class="technique-btn" onclick="toggleMindNode(this)">
+              <span>3. 人文之美與土地之愛</span>
+              <span class="technique-detail">八通關古道牽起古今歷史，抒發作者對臺灣這塊土地的愛與期待，引導我們覺察環境的美好並珍愛臺灣。</span>
+            </button>
+          </div>
+
+          <!-- Branch 3 -->
+          <div class="branch-card is-purple">
+            <h3 class="branch-title">✨ 三、五大寫作手法工具箱</h3>
+            <button type="button" class="technique-btn is-open" onclick="toggleMindNode(this)">
+              <span>1. 擬人法（賦予生命力）</span>
+              <span class="technique-detail">「太平洋的微笑」、「喊熱搧風」、「縫著暖衣」、「牽起古今、訴說」、「站得好高好高、領受」、「頑皮的風吹奏」、「溪流盤坐、聆聽、翻唱」。</span>
+            </button>
+            <button type="button" class="technique-btn" onclick="toggleMindNode(this)">
+              <span>2. 聯想（由相似／相關點出發）</span>
+              <span class="technique-detail">東亞島弧形狀 ➔ 聯想到「太平洋的微笑」；大大的闊葉 ➔ 聯想到「扇子」；細細的針葉 ➔ 聯想到「縫衣針」。</span>
+            </button>
+            <button type="button" class="technique-btn" onclick="toggleMindNode(this)">
+              <span>3. 想像（無中生有創畫面）</span>
+              <span class="technique-detail">把八通關古道想像成「牽起古今說故事的人」；把風和溪流想像成「吹奏樂曲並翻唱歌曲的音樂家」。</span>
+            </button>
+            <button type="button" class="technique-btn" onclick="toggleMindNode(this)">
+              <span>4. 視覺摹寫與疊字</span>
+              <span class="technique-detail">「淺淺一彎」、「大大的闊葉」、「細細的針葉密密」、「彎彎的古道」、「站得好高好高」、「各自盤坐在綠意之間」。</span>
+            </button>
+            <button type="button" class="technique-btn" onclick="toggleMindNode(this)">
+              <span>5. 時空交織與折行版面</span>
+              <span class="technique-detail">空間從遠景俯瞰 ➔ 山腳 ➔ 山頭 ➔ 峰頂 ➔ 溪谷；時間由古道牽起 1875 年至今；折行「從山頂／一路／滑溜而下」創造動態韻律。</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Interactive Elevation Staircase -->
+      <section class="surface-card" aria-labelledby="mod3-stair-heading">
+        <div class="section-head">
+          <div>
+            <h2 id="mod3-stair-heading" class="section-title">🪜 玉山空間與海拔階梯圖（點擊階梯探索）</h2>
+            <p class="section-subtitle">點選不同海拔階梯，看看詩人如何由海到山、由低到高，再順風而下認識玉山！</p>
+          </div>
+        </div>
+
+        <div class="staircase-layout">
+          <div class="stair-steps" role="group" aria-label="玉山海拔階梯選單">
+            <button type="button" class="stair-btn is-active" data-step="4" onclick="selectElevationStep(4)">
+              <span>🏔️ 第 4 階｜玉山北峰峰頂（臺灣最高建築）</span>
+              <span>玉山氣象站 ➔</span>
+            </button>
+            <button type="button" class="stair-btn" data-step="3" onclick="selectElevationStep(3)">
+              <span>🌲 第 3 階｜山頭溫寒帶（約 2,300–3,000 公尺）</span>
+              <span>針葉林（臺灣雲杉） ➔</span>
+            </button>
+            <button type="button" class="stair-btn" data-step="2" onclick="selectElevationStep(2)">
+              <span>🛤️ 第 2 階｜穿梭山林與古今（清光緒元年 1875 年）</span>
+              <span>八通關古道 ＋ 山間溪流 ➔</span>
+            </button>
+            <button type="button" class="stair-btn" data-step="1" onclick="selectElevationStep(1)">
+              <span>🌿 第 1 階｜山腳副熱帶（約 500–1,500 公尺）</span>
+              <span>闊葉林（大葉楠） ➔</span>
+            </button>
+            <button type="button" class="stair-btn" data-step="0" onclick="selectElevationStep(0)">
+              <span>🌊 起點｜太平洋東亞島弧中央</span>
+              <span>太平洋的微笑 ➔</span>
+            </button>
+          </div>
+
+          <div id="elevation-detail-panel" class="stair-detail-card" aria-live="polite"></div>
+        </div>
+      </section>
+
+      <!-- 3B: Deep Text Analysis -->
+      <section class="analysis-grid" aria-labelledby="mod3b-heading">
+        <div class="surface-card" style="grid-column: 1 / -1;">
+          <h2 id="mod3b-heading" class="section-title">🔬 深度文本分析：多元文體結構 ＆ 深層推論</h2>
+
+          <!-- 1. Multi-genre comparison -->
+          <div>
+            <h3 class="branch-title" style="margin-bottom: var(--space-sm);">1️⃣ 多元文體結構解析：為什麼用「童詩」寫玉山，而不用「說明文」？</h3>
+            <div style="overflow-x: auto;">
+              <table class="compare-table">
+                <thead>
+                  <tr>
+                    <th>比較面向</th>
+                    <th>第四課《玉山之歌》（童詩）</th>
+                    <th>第六課《臺灣的驕傲》（說明文參考對照）</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><strong>表達方式</strong></td>
+                    <td>運用<strong>擬人、聯想、想像</strong>，把氣溫冷熱化成「喊熱搧風」與「縫著暖衣」。</td>
+                    <td>運用<strong>真實數據、客觀說明</strong>（例如橋長、樓高），條理分明介紹建築成就。</td>
+                  </tr>
+                  <tr>
+                    <td><strong>版面與節奏</strong></td>
+                    <td>刻意<strong>折行</strong>（從山頂／一路／滑溜而下）與<strong>獨立成行</strong>（聆聽，翻唱），讓朗讀充滿動態韻律。</td>
+                    <td>依照說明段落順序整齊書寫，重點在於資訊清楚正確。</td>
+                  </tr>
+                  <tr>
+                    <td><strong>單元功能</strong></td>
+                    <td>以詩歌頌自然與人文之美，讓讀者用感官與想像親近玉山，愛上臺灣土地。</td>
+                    <td>以科學與工程數據記錄建築榮耀，建立對家鄉建設的自信。</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- 2. Causal Inference & Detective Challenge -->
+          <div>
+            <h3 class="branch-title" style="margin-bottom: var(--space-sm);">2️⃣ 因果推論與觀點比較：詩句背後的科學與地理邏輯</h3>
+            <div class="causal-chain">
+              <div class="causal-row">
+                <span class="meta-chip">原因：地球板塊擠壓</span>
+                <span>➔</span>
+                <span class="meta-chip">現象：東亞島弧呈弧形排列</span>
+                <span>➔</span>
+                <span class="meta-chip" style="background-color: var(--tertiary-container); color: var(--on-tertiary-container);">詩意聯想：太平洋淺淺一彎的微笑</span>
+              </div>
+              <div class="causal-row">
+                <span class="meta-chip">原因：玉山海拔落差極大</span>
+                <span>➔</span>
+                <span class="meta-chip">現象：山腳炎熱（副熱帶）／山頭寒冷（溫寒帶）</span>
+                <span>➔</span>
+                <span class="meta-chip" style="background-color: var(--secondary-container); color: var(--on-secondary-container);">詩意聯想：闊葉喊熱搧風／針葉密密縫暖衣</span>
+              </div>
+              <div class="causal-row">
+                <span class="meta-chip">原因：九月中旬太平洋吹來東北風</span>
+                <span>➔</span>
+                <span class="meta-chip">現象：北峰峰頂最高無遮蔽，風順山谷而下</span>
+                <span>➔</span>
+                <span class="meta-chip" style="background-color: var(--primary-container); color: var(--on-primary-container);">詩意聯想：氣象站迎風，頑皮風奏樂、溪流聆聽翻唱</span>
+              </div>
+            </div>
+
+            <div style="margin-top: var(--space-md); background-color: var(--lego-yellow-container); border: 2px solid var(--lego-yellow); border-radius: var(--rounded); padding: var(--space-md); display: grid; gap: var(--space-sm);">
+              <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-sm);">
+                <strong>🕵️ 觀點比較小偵探：如果把標題和詩中「玉山」二字遮起來，光看內文怎麼猜出主角？</strong>
+                <button type="button" id="btn-detective-clue" class="lego-brick-btn btn-primary-3d" style="min-height: 44px; padding: 0.45rem 1rem;" onclick="toggleDetectiveClue()">
+                  🔍 揭曉兩大鐵證
+                </button>
+              </div>
+              <p id="detective-clue-box" style="margin: 0; display: none; font-weight: 700; color: var(--on-surface);">
+                ✅ 兩大專屬線索：1. 「站在太平洋笑意的最深處」（東亞島弧中央的臺灣第一高峰）；2. 「峰頂的氣象站」（位於玉山北峰峰頂，是全臺灣海拔最高的氣象站與建築物）。相較之下，闊葉林、針葉林與溪流在其他高山也可能看到，這兩條線索才是專屬於玉山的身分證！
+              </p>
+            </div>
+          </div>
+
+          <!-- 3. Character Motivation & Emotion -->
+          <div>
+            <h3 class="branch-title" style="margin-bottom: var(--space-sm);">3️⃣ 角色動機與土地情感：詩中 6 位自然與人文主角的心聲</h3>
+            <div class="role-grid">
+              <div class="role-card">
+                <strong>🍃 大大的闊葉（大葉楠）</strong>
+                <span><strong>動機：</strong>山腳副熱帶氣候太炎熱，所以輕搖扇子喊熱搧風，展現蓬勃活力。</span>
+              </div>
+              <div class="role-card" style="border-bottom-color: var(--secondary);">
+                <strong>🌲 細細的針葉（臺灣雲杉）</strong>
+                <span><strong>動機：</strong>山頭溫寒帶氣候寒冷，密密麻麻像縫衣針般為高山縫製暖衣禦寒。</span>
+              </div>
+              <div class="role-card" style="border-bottom-color: var(--lego-yellow);">
+                <strong>🛤️ 彎彎的古道（八通關古道）</strong>
+                <span><strong>動機：</strong>不願讓 1875 年先人開山記憶被遺忘，主動「牽起古今，訴說島嶼的故事」。</span>
+              </div>
+              <div class="role-card" style="border-bottom-color: var(--primary);">
+                <strong>🏠 峰頂的氣象站（玉山北峰）</strong>
+                <span><strong>動機：</strong>挺立在臺灣最高處守望大地，率先「領受」來自太平洋的第一道風。</span>
+              </div>
+              <div class="role-card" style="border-bottom-color: var(--lego-purple);">
+                <strong>🌬️ 頑皮的風（東北季風）</strong>
+                <span><strong>動機：</strong>像愛玩音樂的小頑童，吹奏多變樂曲並沿著山坡一路滑溜而下。</span>
+              </div>
+              <div class="role-card" style="border-bottom-color: var(--secondary);">
+                <strong>💧 盤坐的溪流</strong>
+                <span><strong>動機：</strong>喜愛這片綠意山林，先專心「聆聽」風的旋律，再快樂「翻唱」屬於自己的玉山之歌，傳遞作者對臺灣土地的愛與期待！</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </section>
+
+    <footer class="footer-note">
+      資料依據：國語科第貳單元《超級臺灣隊》第四課〈玉山之歌〉（路寒袖著）課文與教師手冊內容編製。
+    </footer>
+  </div>
+
+  <api-shim></api-shim>
+  <script>
+    // =========================================================================
+    // Grounded Data (strictly from lesson04.pdf)
+    // =========================================================================
+    const MATCHING_KEY = {
+      1: `pos`,
+      2: `nature`,
+      3: `song`
+    };
+
+    const MATCHING_EXPLANATIONS = {
+      1: `第 1 自然段從遠景「俯瞰玉山」，透過「太平洋的微笑（東亞島弧）」點出玉山所在的位置。`,
+      2: `第 2 自然段「走進玉山」，同時寫出山腳闊葉林、山頭針葉林（自然）與八通關古道（人文歷史）。`,
+      3: `第 3 自然段「玉山迎風」接續第 4 自然段「風動樂起」，描寫風吹奏樂曲後，溪流聆聽並翻唱玉山之歌。`
+    };
+
+    const ELEVATION_STEPS = [
+      {
+        title: `🌊 起點｜太平洋東亞島弧中央（第 1 自然段・俯瞰玉山）`,
+        quote: `「太平洋的微笑，／淺淺一彎，／就靜止了。／玉山，／站在笑意的最深處。」`,
+        fact: `地理與自然特色：太平洋上的東亞島弧，是板塊擠壓形成的一系列弧形排列島嶼群。臺灣位處東亞島弧正中央，而最高峰玉山就站在這抹微笑的最中間。`
+      },
+      {
+        title: `🌿 第 1 階｜山腳副熱帶闊葉林（第 2 自然段・海拔約 500–1,500 公尺）`,
+        quote: `「大大的闊葉輕搖，／在山腳下喊熱搧風；」`,
+        fact: `代表植物：大葉楠。山腳為副熱帶氣候，氣溫較炎熱，闊葉樹葉片寬大如同扇子，作者聯想成在山腳下搖扇子喊熱。`
+      },
+      {
+        title: `🛤️ 第 2 階｜八通關古道與山間溪流（第 2、4 自然段・穿梭古今綠意）`,
+        quote: `「古道彎彎的牽起古今，／訴說島嶼的故事。」＋「每一條溪，／各自盤坐在綠意之間」`,
+        fact: `人文歷史與水文：八通關古道於清光緒元年（西元 1875 年）由總兵吳光亮領兵開鑿，西自南投竹山社寮，東經八通關至花蓮玉里，全程約 153 公里，為國家一級古蹟。山間小溪則蜿蜒穿過森林山谷，聆聽並翻唱玉山之歌。`
+      },
+      {
+        title: `🌲 第 3 階｜山頭溫寒帶針葉林（第 2 自然段・海拔約 2,300–3,000 公尺）`,
+        quote: `「細細的針葉密密，／在山頭上縫著暖衣。」`,
+        fact: `代表植物：臺灣雲杉（臺灣特有植物）。高海拔為溫、寒帶氣候，天氣寒冷，細長的針葉如同縫衣針，作者想像它們正在為山頭縫製保暖的衣服。`
+      },
+      {
+        title: `🏔️ 第 4 階｜玉山北峰峰頂氣象站（第 3 自然段・臺灣海拔最高建築）`,
+        quote: `「峰頂的氣象站／站得好高好高，／領受太平洋第一道吹拂而來的風。」`,
+        fact: `氣象與建築之最：玉山氣象站隸屬交通部中央氣象署，位於玉山北峰峰頂，是臺灣海拔最高的氣象站與建築物；每年九月中旬起迎接從太平洋吹來的東北風。`
+      }
+    ];
+
+    // 16 PIRLS Questions (4 levels x 4 questions, answers evenly distributed: 4 A, 4 B, 4 C, 4 D)
+    const QUIZ_QUESTIONS = [
+      // Level 1: 提取訊息 (B, D, A, C)
+      {
+        level: `L1`,
+        levelName: `提取訊息`,
+        source: `第 1 自然段`,
+        prompt: `根據課文第一自然段，作者把「太平洋的微笑」比喻成什麼地理景觀？並形容玉山站在哪裡？`,
+        options: {
+          A: `臺灣海峽的波浪；站在海浪的最前端`,
+          B: `東亞島弧排列成的弧形；站在笑意的最深處`,
+          C: `中央山脈的稜線；站在山脈的最南端`,
+          D: `花蓮玉里的平原；站在草原的最中央`
+        },
+        answer: `B`,
+        explanation: `第 1 自然段寫道「太平洋的微笑，／淺淺一彎，／就靜止了。／玉山，／站在笑意的最深處。」課文賞析指出，「太平洋的微笑」指受板塊擠壓形成的東亞島弧，而玉山正位在微笑最中間處。`
+      },
+      {
+        level: `L1`,
+        levelName: `提取訊息`,
+        source: `第 2 自然段`,
+        prompt: `在第二自然段中，作者分別從哪兩個面向來介紹玉山？`,
+        options: {
+          A: `氣溫變化與每日降雨量`,
+          B: `海洋漁業與高山茶葉`,
+          C: `登山裝備與交通路線`,
+          D: `自然植被（闊葉林、針葉林）與人文歷史（古道）`
+        },
+        answer: `D`,
+        explanation: `出自第 2 自然段課文提問：作者先描寫山腳的闊葉與山頭的針葉（玉山的自然植被），接著寫彎彎的古道訴說島嶼故事（人文歷史），展現自然與人文之美。`
+      },
+      {
+        level: `L1`,
+        levelName: `提取訊息`,
+        source: `第 3 自然段`,
+        prompt: `第三自然段提到的「峰頂的氣象站」，在現實中是哪一座具有特殊地位的建築？`,
+        options: {
+          A: `位於玉山北峰峰頂的玉山氣象站，是臺灣海拔最高的氣象站與建築物`,
+          B: `位於玉山山腳下的八通關遊客中心，是清朝時期建立的古蹟`,
+          C: `位於臺北盆地的中央氣象署總部，負責觀測全臺地震`,
+          D: `位於花蓮玉里的海濱觀測站，專門記錄太平洋海嘯`
+        },
+        answer: `A`,
+        explanation: `課文補充資料說明：「玉山氣象站為交通部中央氣象署所屬，位於玉山北峰峰頂，是臺灣海拔最高的氣象站，也是臺灣海拔最高的建築物。」`
+      },
+      {
+        level: `L1`,
+        levelName: `提取訊息`,
+        source: `第 4 自然段`,
+        prompt: `在第四自然段中，玉山上的每一條溪流「各自盤坐在綠意之間」做什麼事？`,
+        options: {
+          A: `比賽誰先從山頂滑溜到山腳下`,
+          B: `幫忙山頭的針葉林縫製保暖的衣服`,
+          C: `聆聽風吹奏的樂曲，並翻唱玉山之歌`,
+          D: `輕輕搖動寬大的葉子，幫大地搧風解熱`
+        },
+        answer: `C`,
+        explanation: `第 4 自然段原文寫道：「每一條溪，／各自盤坐在綠意之間／聆聽，翻唱／玉山之歌。」溪流先聆聽風的樂曲，再用自己的方式翻唱。`
+      },
+
+      // Level 2: 推論訊息 (C, A, D, B)
+      {
+        level: `L2`,
+        levelName: `推論訊息`,
+        source: `第 1 自然段`,
+        prompt: `為什麼詩中說玉山「站在笑意的最深處」？由此可以推論出玉山的地理位置有什麼特點？`,
+        options: {
+          A: `因為玉山常有遊客微笑拍照，位置就在森林遊樂區大門口`,
+          B: `因為太平洋海底很深，玉山是一座完全沉在海底的火山島`,
+          C: `臺灣位處東亞島弧弧形的中央位置，而玉山正居於島弧微笑的最中間`,
+          D: `玉山位在臺灣最北端，是東北季風吹過的第一座小山丘`
+        },
+        answer: `C`,
+        explanation: `從第 1 自然段「太平洋的微笑（東亞島弧）」與「站在笑意的最深處」，可推論出臺灣與玉山位在太平洋上東亞島弧最中間的位置。`
+      },
+      {
+        level: `L2`,
+        levelName: `推論訊息`,
+        source: `第 2 自然段`,
+        prompt: `第二自然段寫闊葉「在山腳下喊熱搧風」，針葉「在山頭上縫著暖衣」，這句話隱含了玉山什麼樣的自然現象？`,
+        options: {
+          A: `玉山海拔高度落差大，山下炎熱為副熱帶闊葉林，山上寒冷為溫、寒帶針葉林`,
+          B: `玉山的夏天和冬天同時發生在同一個高度，所以樹木會一起變色`,
+          C: `山腳下的風很大、山頭完全沒有風，所以闊葉樹才會自己搧風`,
+          D: `山上的動物喜歡採集闊葉當扇子、採集針葉當針線來做衣服`
+        },
+        answer: `A`,
+        explanation: `第 2 自然段課文賞析說明，山下為副熱帶氣候較炎熱，大葉楠等闊葉葉大如扇；山上為溫、寒帶氣候較寒冷，臺灣雲杉等針葉細如針，藉此表現玉山海拔高度造成的氣候與植被差異。`
+      },
+      {
+        level: `L2`,
+        levelName: `推論訊息`,
+        source: `第 3 自然段`,
+        prompt: `為什麼峰頂的氣象站會「領受太平洋第一道吹拂而來的風」？這道風通常指什麼時候吹來的風？`,
+        options: {
+          A: `每年七月從南方吹來的西南氣流，帶來溫暖乾燥的天氣`,
+          B: `每天清晨從山谷往上吹的谷風，適合讓登山客乘涼`,
+          C: `每年四月從西方吹來的春風，會讓五月雪油桐花飄落`,
+          D: `因為玉山北峰地勢極高無遮蔽，迎接每年九月中旬起從太平洋吹來的東北風`
+        },
+        answer: `D`,
+        explanation: `第 3 自然段課文賞析指出，臺灣每年從九月中旬起，從太平洋吹來東北風，造成寒冷有雨的氣候；位於玉山北峰峰頂的氣象站站得最高，因此最先領受這道風。`
+      },
+      {
+        level: `L2`,
+        levelName: `推論訊息`,
+        source: `第 4 自然段`,
+        prompt: `第四自然段說溪流「各自盤坐在綠意之間」，作者想讓讀者聯想到什麼畫面？`,
+        options: {
+          A: `溪水已經乾涸見底，只剩綠色的石頭堆在山坡上`,
+          B: `玉山上的小溪蜿蜒穿過茂密的森林與山谷，彷彿一群人圍坐在山林間`,
+          C: `登山客在綠色草地上打坐休息，一邊喝著溪水`,
+          D: `山腳下的樹葉全部掉進溪水裡，把溪水染成了綠色`
+        },
+        answer: `B`,
+        explanation: `出自第 4 自然段課文提問：「『綠意』是山林的意思，玉山上的小溪蜿蜒的穿過森林、山谷，像圍坐在山間。」`
+      },
+
+      // Level 3: 詮釋整合 (D, B, C, A)
+      {
+        level: `L3`,
+        levelName: `詮釋整合`,
+        source: `第 2 自然段`,
+        prompt: `作者在第二自然段描寫「古道彎彎的牽起古今，訴說島嶼的故事」，這條古道指的是什麼？在全詩中有什麼重要意義？`,
+        options: {
+          A: `指現代新開闢的景觀高速公路，象徵臺灣交通建設快速起飛`,
+          B: `指山頭上登山客踩出來的小徑，專門用來運送氣象站的物資`,
+          C: `指環繞太平洋沿岸的海濱步道，用來欣賞東亞島弧的風景`,
+          D: `指清朝開鑿的國家一級古蹟「八通關古道」，將先人歷史與現代緊密相連`
+        },
+        answer: `D`,
+        explanation: `第 2 自然段課文賞析指出，古道指清光緒元年（西元 1875 年）總兵吳光亮領兵開鑿的「八通關古道」（全長約 153 公里，國家一級古蹟）。作者用「牽」、「訴說」將古道擬人化，串起時代洪流並訴說臺灣歷史。`
+      },
+      {
+        level: `L3`,
+        levelName: `詮釋整合`,
+        source: `第 3 自然段`,
+        prompt: `第三自然段後半段「從山頂／一路／滑溜而下」刻意採用「折行」的版面設計，作者這樣安排有什麼用意？`,
+        options: {
+          A: `因為課本紙張寬度不夠，只好把同一句話拆成三行來印刷`,
+          B: `引領讀者視覺隨著文字階梯向下滑動，感受風順著山勢蜿蜒而下的動態與朗誦韻律感`,
+          C: `用來區分哪些句子是風景描寫，哪些句子是氣象站的觀測數據`,
+          D: `模仿登山客上山時喘氣停頓的節奏，提醒讀者要放慢腳步`
+        },
+        answer: `B`,
+        explanation: `第 3 自然段課文賞析指出，作者特以折行的版面呈現，引領讀者想像玉山之風順著山勢滑溜而下、溪流蜿蜒的畫面，饒富趣味和詩意，也讓朗誦更具韻律感。`
+      },
+      {
+        level: `L3`,
+        levelName: `詮釋整合`,
+        source: `第 3～4 自然段`,
+        prompt: `第四自然段將「聆聽，翻唱」獨立成一行，這兩個動詞在第三段與第四段之間扮演了什麼關鍵角色？`,
+        options: {
+          A: `表示溪流不喜歡風吹奏的音樂，決定自己重新創作一首新歌`,
+          B: `說明溪水從山頂流到山腳後，因為地形平緩而完全安靜下來`,
+          C: `「聆聽」承接前段風吹奏的樂曲，「翻唱」代表小溪加入歌頌行列，串連風與水共譜玉山之歌`,
+          D: `提醒讀者朗讀到這兩個詞時要立刻停止呼吸，才能聽見大自然的聲音`
+        },
+        answer: `C`,
+        explanation: `第 3、4 自然段課文賞析指出，將「聆聽」和「翻唱」獨立成一行能引人關注：「聆聽」承接前面的風；「翻唱」顯示小溪加入歌頌行列，巧妙串連起由風和水等自然共譜的玉山之歌。`
+      },
+      {
+        level: `L3`,
+        levelName: `詮釋整合`,
+        source: `第 1～4 自然段`,
+        prompt: `整首《玉山之歌》是按照什麼樣的「空間順序」來帶領讀者認識玉山的？`,
+        options: {
+          A: `先從空中遠景俯瞰地理位置 ➔ 走近山腳到山頭的植物與古道 ➔ 登上峰頂氣象站迎風 ➔ 再順風而下回到山間溪流`,
+          B: `先潛入山間溪流探索水底生物 ➔ 沿著古道爬到山頭 ➔ 最後搭飛機離開太平洋`,
+          C: `依照四季春、夏、秋、冬的順序，分別描寫玉山四個季節的不同色彩`,
+          D: `從氣象站內部儀器開始介紹 ➔ 接著走下山腳喝茶 ➔ 最後說明臺灣周邊的所有島嶼`
+        },
+        answer: `A`,
+        explanation: `全詩空間移動非常流暢：第 1 段「俯瞰玉山」（太平洋東亞島弧遠景），第 2 段「走進玉山」（山腳闊葉林到山頭針葉林與古道），第 3 段「玉山迎風」（峰頂氣象站再順山勢滑溜而下），第 4 段「風動樂起」（山間溪流聆聽翻唱）。`
+      },
+
+      // Level 4: 比較評估 (A, C, B, D)
+      {
+        level: `L4`,
+        levelName: `比較評估`,
+        source: `第 1、3 自然段`,
+        prompt: `如果把本課標題《玉山之歌》和詩中出現的「玉山」兩個字都遮住，光看內文，從哪兩項關鍵線索依然能準確判斷作者在描寫玉山？`,
+        options: {
+          A: `「站在太平洋笑意的最深處（東亞島弧中央）」與「峰頂的氣象站（臺灣最高峰氣象站）」`,
+          B: `「大大的闊葉輕搖」與「頑皮的風吹奏樂曲」`,
+          C: `「各自盤坐在綠意之間」與「淺淺一彎就靜止了」`,
+          D: `「在山腳下喊熱搧風」與「在山頭上縫著暖衣」`
+        },
+        answer: `A`,
+        explanation: `出自課文提問詮釋題：「從位在太平洋笑意的最深處、峰頂氣象站等，皆可判斷在描述玉山。」因為全臺灣只有玉山位處島弧中樞第一高峰且峰頂設有最高氣象站，闊葉林、針葉林與溪流則其他高山也可能出現。`
+      },
+      {
+        level: `L4`,
+        levelName: `比較評估`,
+        source: `第 2 自然段`,
+        prompt: `作者在第二自然段刻意把「自然植被（闊葉、針葉）」和「人文遺跡（八通關古道）」放在同一段書寫，你認為這樣安排的主要用意是什麼？`,
+        options: {
+          A: `因為作者忘記了氣象站的位置，只好先寫古道來填補篇幅`,
+          B: `想要告訴讀者八通關古道沿線都沒有樹木，只剩下歷史石碑`,
+          C: `既突顯玉山高聳雄偉的自然生態，也喚起先人與玉山相依而生的歷史記憶，展現自然與人文雙重之美`,
+          D: `證明清朝時期的工人比現代人更懂得照顧闊葉林與針葉林`
+        },
+        answer: `C`,
+        explanation: `出自第 2 自然段課文提問比較評估題：「突顯玉山的高聳雄偉，也喚起先人和玉山相依而生的記憶，展現玉山的自然和人文之美。」這正是本課的核心主旨。`
+      },
+      {
+        level: `L4`,
+        levelName: `比較評估`,
+        source: `第 2～4 自然段`,
+        prompt: `如果改用「百科全書的說明文」來寫玉山（例如直接寫出海拔高度與年均溫數據），和路寒袖這首「童詩」相比，本詩最大的藝術優勢是什麼？`,
+        options: {
+          A: `說明文不能介紹氣象站和古道，只有童詩才能寫出這些地名`,
+          B: `作者透過「聯想」與「擬人」把靜態的山林化為會喊熱、縫衣、奏樂、唱歌的生命體，更有畫面感與土地情感`,
+          C: `童詩記載的地理數據比科學說明文更加精確，適合當作工程施工依據`,
+          D: `童詩完全不需要依據真實地理特徵，可以隨意編造不存在的風景`
+        },
+        answer: `B`,
+        explanation: `綜合教材分析與課文賞析：說明文（如本單元第六課）以真實數據記錄成就，而本課童詩透過聯想、想像與擬人手法，將玉山從靜態帶入動態，在時空交織下顯現生命力與對臺灣這塊土地的愛。`
+      },
+      {
+        level: `L4`,
+        levelName: `比較評估`,
+        source: `第 1～4 自然段`,
+        prompt: `在《第貳單元 超級臺灣隊》的架構中，玉山被稱為「精神領袖」，讀完本課後，哪一項評價最貼近作者寫作《玉山之歌》的核心情懷？`,
+        options: {
+          A: `玉山只是登山客挑戰體能的運動場，沒有特別的文化價值`,
+          B: `玉山因為氣候寒冷有雨，並不適合臺灣人親近或認識`,
+          C: `玉山的價值全在於峰頂的氣象站，山腳下的森林並不重要`,
+          D: `玉山以豐富生態、歷史古道與自然天籟守護臺灣，值得我們認識並珍愛這片土地`
+        },
+        answer: `D`,
+        explanation: `綜合單元主旨與課文賞析：本課主旨在於「認識玉山，感受自然與人文之美」，抒發作者對臺灣這塊土地的愛與期待，引領讀者覺察自己所處環境的美好，更加珍愛臺灣。`
+      }
+    ];
+
+    // =========================================================================
+    // Application State
+    // =========================================================================
+    let appState = {
+      activeTab: `mod1`,
+      flippedStanzas: [],
+      matchingSelections: { 1: ``, 2: ``, 3: `` },
+      matchingChecked: false,
+      quizAnswers: {},
+      quizSubmitted: false,
+      activeQuizFilter: `all`,
+      activeElevationStep: 4
+    };
+
+    // =========================================================================
+    // Persistence Helpers (notebookAppApi)
+    // =========================================================================
+    async function persistState() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+        try {
+          await window.notebookAppApi.setAppState(appState);
+        } catch (err) {
+          // Safe fallback in standalone browser view
+        }
+      }
+    }
+
+    function updateGlobalProgress() {
+      const stanzaCount = appState.flippedStanzas.length;
+      const quizCount = Object.keys(appState.quizAnswers).length;
+      const totalDone = stanzaCount + quizCount;
+      const totalMax = 4 + QUIZ_QUESTIONS.length;
+      const pct = Math.round((totalDone / totalMax) * 100);
+
+      const textEl = document.getElementById(`global-progress-text`);
+      const fillEl = document.getElementById(`global-progress-fill`);
+      if (textEl) textEl.textContent = `學習進度：${totalDone} / ${totalMax} 項 (${pct}%)`;
+      if (fillEl) fillEl.style.width = `${pct}%`;
+    }
+
+    // =========================================================================
+    // Navigation & Catalog Drawer
+    // =========================================================================
+    function toggleUnitDirectory() {
+      const panel = document.getElementById(`unit-directory-panel`);
+      const btn = document.getElementById(`btn-back-catalog`);
+      if (!panel || !btn) return;
+      const willOpen = panel.classList.contains(`is-hidden`);
+      panel.classList.toggle(`is-hidden`, !willOpen);
+      btn.setAttribute(`aria-expanded`, willOpen ? `true` : `false`);
+    }
+
+    function switchTab(tabId) {
+      appState.activeTab = tabId;
+      const tabs = [`mod1`, `mod2`, `mod3`];
+      tabs.forEach((id) => {
+        const btn = document.getElementById(`tab-btn-${id}`);
+        const panel = document.getElementById(`panel-${id}`);
+        const isActive = id === tabId;
+        if (btn) btn.setAttribute(`aria-selected`, isActive ? `true` : `false`);
+        if (panel) panel.classList.toggle(`is-hidden`, !isActive);
+      });
+      persistState();
+    }
+
+    // =========================================================================
+    // Module 1A: Stanza Flip Cards
+    // =========================================================================
+    function renderStanzaCards() {
+      for (let idx = 1; idx <= 4; idx++) {
+        const card = document.getElementById(`stanza-card-${idx}`);
+        if (!card) continue;
+        const isFlipped = appState.flippedStanzas.includes(idx);
+        card.classList.toggle(`is-flipped`, isFlipped);
+
+        const front = card.querySelector(`.stanza-front`);
+        const back = card.querySelector(`.stanza-back`);
+        const btn = card.querySelector(`.stanza-flip-btn`);
+
+        if (front) front.classList.toggle(`is-hidden`, isFlipped);
+        if (back) back.classList.toggle(`is-hidden`, !isFlipped);
+        if (btn) {
+          btn.textContent = isFlipped ? `↩️ 翻回看完整課文詩句` : `🔍 點擊翻轉看段落大意`;
+        }
+      }
+      const progEl = document.getElementById(`stanza-progress-text`);
+      if (progEl) progEl.textContent = `已探索：${appState.flippedStanzas.length} / 4 個自然段`;
+      updateGlobalProgress();
+    }
+
+    function toggleStanzaFlip(idx) {
+      const pos = appState.flippedStanzas.indexOf(idx);
+      if (pos === -1) {
+        appState.flippedStanzas.push(idx);
+      } else {
+        appState.flippedStanzas.splice(pos, 1);
+      }
+      renderStanzaCards();
+      persistState();
+    }
+
+    function flipAllStanzas(openAll) {
+      appState.flippedStanzas = openAll ? [1, 2, 3, 4] : [];
+      renderStanzaCards();
+      persistState();
+    }
+
+    // =========================================================================
+    // Module 1B: Meaning Section Matching
+    // =========================================================================
+    function saveMatchingSelection(rowIdx, val) {
+      appState.matchingSelections[rowIdx] = val;
+      if (appState.matchingChecked) {
+        appState.matchingChecked = false;
+        clearMatchingFeedbackUI();
+      }
+      persistState();
+    }
+
+    function clearMatchingFeedbackUI() {
+      for (let i = 1; i <= 3; i++) {
+        const row = document.querySelector(`[data-match-row="${i}"]`);
+        const fb = document.getElementById(`match-feedback-${i}`);
+        if (row) {
+          row.classList.remove(`is-correct`, `is-wrong`);
+        }
+        if (fb) {
+          fb.classList.remove(`is-visible`, `is-ok`, `is-err`);
+          fb.textContent = ``;
+        }
+      }
+      const summary = document.getElementById(`match-summary`);
+      if (summary) {
+        summary.classList.remove(`is-visible`, `is-success`, `is-warn`);
+        summary.textContent = ``;
+      }
+    }
+
+    function renderMatchingState() {
+      for (let i = 1; i <= 3; i++) {
+        const sel = document.getElementById(`match-${i}`);
+        if (sel) sel.value = appState.matchingSelections[i] || ``;
+      }
+      if (appState.matchingChecked) {
+        evaluateMatchingUI();
+      } else {
+        clearMatchingFeedbackUI();
+      }
+    }
+
+    function evaluateMatchingUI() {
+      let correct = 0;
+      let missing = 0;
+
+      for (let i = 1; i <= 3; i++) {
+        const val = appState.matchingSelections[i] || ``;
+        const row = document.querySelector(`[data-match-row="${i}"]`);
+        const fb = document.getElementById(`match-feedback-${i}`);
+        if (!val) missing++;
+
+        const isOk = val === MATCHING_KEY[i];
+        if (isOk) correct++;
+
+        if (row) {
+          row.classList.remove(`is-correct`, `is-wrong`);
+          row.classList.add(isOk ? `is-correct` : `is-wrong`);
+        }
+        if (fb) {
+          fb.classList.add(`is-visible`);
+          fb.classList.remove(`is-ok`, `is-err`);
+          fb.classList.add(isOk ? `is-ok` : `is-err`);
+          if (!val) {
+            fb.textContent = `⚠️ 這一題還沒選擇喔！提示：${MATCHING_EXPLANATIONS[i]}`;
+          } else if (isOk) {
+            fb.textContent = `✅ 答對了！${MATCHING_EXPLANATIONS[i]}`;
+          } else {
+            fb.textContent = `❌ 再想想看！解析：${MATCHING_EXPLANATIONS[i]}`;
+          }
+        }
+      }
+
+      const summary = document.getElementById(`match-summary`);
+      if (summary) {
+        summary.classList.add(`is-visible`);
+        summary.classList.remove(`is-success`, `is-warn`);
+        if (missing > 0) {
+          summary.classList.add(`is-warn`);
+          summary.textContent = `還有 ${missing} 題尚未選擇，目前已答對 ${correct} / 3 題。`;
+        } else if (correct === 3) {
+          summary.classList.add(`is-success`);
+          summary.textContent = `🎉 太厲害了！3 個意義段全部配對正確，你完全掌握《玉山之歌》的結構了！`;
+        } else {
+          summary.classList.add(`is-warn`);
+          summary.textContent = `目前答對 ${correct} / 3 題，看看上面的解析，重新調整看看吧！`;
+        }
+      }
+    }
+
+    function checkMatching() {
+      appState.matchingChecked = true;
+      evaluateMatchingUI();
+      persistState();
+    }
+
+    function resetMatching() {
+      appState.matchingSelections = { 1: ``, 2: ``, 3: `` };
+      appState.matchingChecked = false;
+      renderMatchingState();
+      persistState();
+    }
+
+    // =========================================================================
+    // Module 2: PIRLS 16-Question Quiz
+    // =========================================================================
+    function renderQuizQuestions() {
+      const container = document.getElementById(`quiz-container`);
+      if (!container) return;
+
+      container.innerHTML = QUIZ_QUESTIONS.map((q, idx) => {
+        const selected = appState.quizAnswers[idx] || ``;
+        const isAnswered = Boolean(selected);
+        const isCorrect = selected === q.answer;
+        const filteredOut = appState.activeQuizFilter !== `all` && appState.activeQuizFilter !== q.level;
+
+        const optionButtonsHtml = [`A`, `B`, `C`, `D`].map((key) => {
+          let cls = `option-btn`;
+          if (isAnswered) {
+            if (key === q.answer) {
+              cls += ` is-correct`;
+            } else if (key === selected) {
+              cls += ` is-wrong`;
+            }
+          }
+          return `
+            <button type="button" class="${cls}" ${isAnswered ? `disabled` : ``} onclick="selectQuizOption(${idx}, '${key}')">
+              <span class="option-key">${key}</span>
+              <span>${q.options[key]}</span>
+            </button>
+          `;
+        }).join(``);
+
+        const explainCls = isAnswered
+          ? `quiz-explain is-visible ${isCorrect ? `is-ok` : `is-err`}`
+          : `quiz-explain`;
+
+        const explainHeadline = isCorrect
+          ? `🎉 答對了！這題的答案就是 (${q.answer})`
+          : `💡 加油！這題的正確答案是 (${q.answer})`;
+
+        return `
+          <article class="quiz-card ${filteredOut ? `is-filtered-out` : ``}" data-level="${q.level}" data-qidx="${idx}">
+            <div class="quiz-card-top">
+              <span class="quiz-qnum">第 ${idx + 1} 題 / 16 題</span>
+              <span class="level-pill level-${q.level}">${q.levelName}</span>
+            </div>
+            <p class="quiz-prompt">${q.prompt}</p>
+            <div class="options-grid">
+              ${optionButtonsHtml}
+            </div>
+            <div class="${explainCls}">
+              <div class="explain-head">
+                <span>${explainHeadline}</span>
+                <span class="source-tag">📖 出處：課文${q.source}</span>
+              </div>
+              <p class="explain-text">${q.explanation}</p>
+            </div>
+          </article>
+        `;
+      }).join(``);
+
+      updateQuizStats();
+      if (appState.quizSubmitted) {
+        renderQuizResult();
+      } else {
+        const resCard = document.getElementById(`quiz-result-card`);
+        if (resCard) resCard.classList.remove(`is-visible`);
+      }
+    }
+
+    function selectQuizOption(qIdx, optKey) {
+      if (appState.quizAnswers[qIdx]) return;
+      appState.quizAnswers[qIdx] = optKey;
+      renderQuizQuestions();
+      persistState();
+    }
+
+    function updateQuizStats() {
+      let answered = 0;
+      let correctTotal = 0;
+      const lvlCounts = { L1: 0, L2: 0, L3: 0, L4: 0 };
+
+      QUIZ_QUESTIONS.forEach((q, idx) => {
+        const ans = appState.quizAnswers[idx];
+        if (ans) {
+          answered++;
+          if (ans === q.answer) {
+            correctTotal++;
+            lvlCounts[q.level]++;
+          }
+        }
+      });
+
+      const progEl = document.getElementById(`quiz-progress-count`);
+      const corrEl = document.getElementById(`quiz-correct-count`);
+      const l1El = document.getElementById(`quiz-lvl-l1`);
+      const l2El = document.getElementById(`quiz-lvl-l2`);
+      const l3El = document.getElementById(`quiz-lvl-l3`);
+      const l4El = document.getElementById(`quiz-lvl-l4`);
+
+      if (progEl) progEl.textContent = `${answered} / 16 題`;
+      if (corrEl) corrEl.textContent = `${correctTotal} 題`;
+      if (l1El) l1El.textContent = `${lvlCounts.L1} / 4`;
+      if (l2El) l2El.textContent = `${lvlCounts.L2} / 4`;
+      if (l3El) l3El.textContent = `${lvlCounts.L3} / 4`;
+      if (l4El) l4El.textContent = `${lvlCounts.L4} / 4`;
+
+      updateGlobalProgress();
+    }
+
+    function filterQuizLevel(level) {
+      appState.activeQuizFilter = level;
+      const filters = [`all`, `L1`, `L2`, `L3`, `L4`];
+      filters.forEach((f) => {
+        const btn = document.getElementById(`quiz-filter-${f}`);
+        if (btn) btn.classList.toggle(`is-active`, f === level);
+      });
+      renderQuizQuestions();
+      persistState();
+    }
+
+    function getLegoAvatarSvg(tierColorVar, hasCrown) {
+      const crown = hasCrown
+        ? `<polygon points="18,12 22,3 28,9 34,3 38,12" fill="var(--lego-yellow)" stroke="var(--on-surface)" stroke-width="1.5"/>`
+        : `<path d="M 13 13 Q 28 4 43 13 Z" fill="${tierColorVar}"/><rect x="11" y="12" width="34" height="4" rx="2" fill="var(--on-surface)"/>`;
+
+      return `
+        <svg width="64" height="64" viewBox="0 0 56 64" aria-hidden="true">
+          <rect x="14" y="34" width="28" height="22" rx="4" fill="${tierColorVar}"/>
+          <rect x="17" y="13" width="22" height="20" rx="6" fill="var(--lego-yellow)"/>
+          ${crown}
+          <circle cx="23" cy="23" r="2" fill="var(--on-surface)"/>
+          <circle cx="33" cy="23" r="2" fill="var(--on-surface)"/>
+          <path d="M 23 28 Q 28 31 33 28" fill="none" stroke="var(--on-surface)" stroke-width="2" stroke-linecap="round"/>
+          <circle cx="28" cy="44" r="6" fill="var(--lego-yellow)"/>
+        </svg>
+      `;
+    }
+
+    function renderQuizResult() {
+      let correctTotal = 0;
+      const lvlCounts = { L1: 0, L2: 0, L3: 0, L4: 0 };
+      QUIZ_QUESTIONS.forEach((q, idx) => {
+        if (appState.quizAnswers[idx] === q.answer) {
+          correctTotal++;
+          lvlCounts[q.level]++;
+        }
+      });
+
+      const score = Math.round((correctTotal / QUIZ_QUESTIONS.length) * 100);
+      let title = ``;
+      let desc = ``;
+      let avatarHtml = ``;
+
+      if (score >= 90) {
+        title = `👑 玉山神級建築大師`;
+        desc = `太神啦！你答對了 ${correctTotal} 題（${score} 分），從提取訊息到深度比較都難不倒你，是玉山先生最驕傲的超級臺灣隊王牌！`;
+        avatarHtml = getLegoAvatarSvg(`var(--primary)`, true);
+      } else if (score >= 75) {
+        title = `⛰️ 百岳積木領航員`;
+        desc = `表現超棒！你答對了 ${correctTotal} 題（${score} 分），已經掌握玉山的生態、古道歷史與詩人想像力，再衝一下就能滿分囉！`;
+        avatarHtml = getLegoAvatarSvg(`var(--secondary)`, false);
+      } else if (score >= 60) {
+        title = `🎒 古道小隊先鋒兵`;
+        desc = `順利過關！你答對了 ${correctTotal} 題（${score} 分），對課文重點已有不錯的理解，建議再回頭看看答錯題目的解析喔！`;
+        avatarHtml = getLegoAvatarSvg(`var(--tertiary)`, false);
+      } else {
+        title = `🌱 山腳嫩芽見習生`;
+        desc = `別灰心！目前答對 ${correctTotal} 題（${score} 分），先回到「模組一」翻轉自然段卡片複習一遍，再來挑戰一定會進步神速！`;
+        avatarHtml = getLegoAvatarSvg(`var(--lego-purple)`, false);
+      }
+
+      const resCard = document.getElementById(`quiz-result-card`);
+      const scoreEl = document.getElementById(`quiz-final-score`);
+      const titleEl = document.getElementById(`quiz-lego-title`);
+      const descEl = document.getElementById(`quiz-lego-desc`);
+      const avatarEl = document.getElementById(`quiz-lego-avatar`);
+      const breakdownEl = document.getElementById(`quiz-level-breakdown`);
+
+      if (scoreEl) scoreEl.textContent = String(score);
+      if (titleEl) titleEl.textContent = title;
+      if (descEl) descEl.textContent = desc;
+      if (avatarEl) avatarEl.innerHTML = avatarHtml;
+      if (breakdownEl) {
+        const levelsMeta = [
+          { key: `L1`, name: `第1層 提取訊息`, color: `var(--tertiary)` },
+          { key: `L2`, name: `第2層 推論訊息`, color: `var(--secondary)` },
+          { key: `L3`, name: `第3層 詮釋整合`, color: `var(--lego-purple)` },
+          { key: `L4`, name: `第4層 比較評估`, color: `var(--primary)` }
+        ];
+        breakdownEl.innerHTML = levelsMeta.map((m) => {
+          const val = lvlCounts[m.key];
+          const pct = (val / 4) * 100;
+          return `
+            <div class="lvl-bar-card">
+              <div style="display: flex; justify-content: space-between; font-weight: 800; font-size: 0.9rem;">
+                <span>${m.name}</span>
+                <span>${val} / 4 題</span>
+              </div>
+              <div class="lvl-bar-track">
+                <div class="lvl-bar-fill" style="width: ${pct}%; background-color: ${m.color};"></div>
+              </div>
+            </div>
+          `;
+        }).join(``);
+      }
+      if (resCard) resCard.classList.add(`is-visible`);
+    }
+
+    function submitQuiz() {
+      const unansweredNums = [];
+      QUIZ_QUESTIONS.forEach((_, idx) => {
+        if (!appState.quizAnswers[idx]) unansweredNums.push(idx + 1);
+      });
+
+      const msgEl = document.getElementById(`quiz-action-msg`);
+      if (msgEl) {
+        msgEl.classList.add(`is-visible`);
+        msgEl.classList.remove(`is-success`, `is-warn`);
+        if (unansweredNums.length > 0) {
+          msgEl.classList.add(`is-warn`);
+          msgEl.textContent = `提醒：第 ${unansweredNums.join(`、`)} 題尚未作答（已為你先依目前作答計算分數）。`;
+        } else {
+          msgEl.classList.add(`is-success`);
+          msgEl.textContent = `✅ 16 題全部完成！以下是你的正式成績與樂高稱號：`;
+        }
+      }
+
+      appState.quizSubmitted = true;
+      renderQuizResult();
+      persistState();
+    }
+
+    function resetQuiz() {
+      appState.quizAnswers = {};
+      appState.quizSubmitted = false;
+      appState.activeQuizFilter = `all`;
+
+      const filters = [`all`, `L1`, `L2`, `L3`, `L4`];
+      filters.forEach((f) => {
+        const btn = document.getElementById(`quiz-filter-${f}`);
+        if (btn) btn.classList.toggle(`is-active`, f === `all`);
+      });
+
+      const msgEl = document.getElementById(`quiz-action-msg`);
+      if (msgEl) {
+        msgEl.classList.remove(`is-visible`, `is-success`, `is-warn`);
+        msgEl.textContent = ``;
+      }
+
+      renderQuizQuestions();
+      persistState();
+    }
+
+    // =========================================================================
+    // Module 3: Mind Map, Elevation Staircase & Detective Clue
+    // =========================================================================
+    function toggleMindNode(btnEl) {
+      if (!btnEl) return;
+      btnEl.classList.toggle(`is-open`);
+    }
+
+    function selectElevationStep(stepIdx) {
+      appState.activeElevationStep = stepIdx;
+      document.querySelectorAll(`.stair-btn`).forEach((btn) => {
+        const isTarget = Number(btn.getAttribute(`data-step`)) === stepIdx;
+        btn.classList.toggle(`is-active`, isTarget);
+      });
+
+      const data = ELEVATION_STEPS[stepIdx] || ELEVATION_STEPS[4];
+      const panel = document.getElementById(`elevation-detail-panel`);
+      if (panel) {
+        panel.innerHTML = `
+          <span class="catalog-badge" style="background-color: var(--secondary); color: var(--on-secondary);">空間階梯詳解</span>
+          <h3 style="margin: 0; font-size: var(--subhead-size); color: var(--on-secondary-container);">${data.title}</h3>
+          <div style="background-color: var(--surface-container-low); border-radius: var(--rounded); padding: var(--space-md); font-weight: 800; color: var(--on-surface);">
+            ${data.quote}
+          </div>
+          <p style="margin: 0; color: var(--on-secondary-container); font-weight: 600;">${data.fact}</p>
+        `;
+      }
+      persistState();
+    }
+
+    function toggleDetectiveClue() {
+      const box = document.getElementById(`detective-clue-box`);
+      const btn = document.getElementById(`btn-detective-clue`);
+      if (!box || !btn) return;
+      const isHidden = box.style.display === `none` || !box.style.display;
+      box.style.display = isHidden ? `block` : `none`;
+      btn.textContent = isHidden ? `🙈 收合線索` : `🔍 揭曉兩大鐵證`;
+    }
+
+    // =========================================================================
+    // Reset All Progress (inline two-step confirmation, no confirm())
+    // =========================================================================
+    function resetAllProgress(btn) {
+      if (!btn) return;
+      if (btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.textContent = `⚠️ 再點一次確認清除`;
+        setTimeout(() => {
+          if (btn.dataset.armed === `true`) {
+            btn.dataset.armed = `false`;
+            btn.textContent = `🧹 清除全部紀錄`;
+          }
+        }, 3500);
+        return;
+      }
+
+      btn.dataset.armed = `false`;
+      btn.textContent = `🧹 清除全部紀錄`;
+
+      appState = {
+        activeTab: `mod1`,
+        flippedStanzas: [],
+        matchingSelections: { 1: ``, 2: ``, 3: `` },
+        matchingChecked: false,
+        quizAnswers: {},
+        quizSubmitted: false,
+        activeQuizFilter: `all`,
+        activeElevationStep: 4
+      };
+
+      switchTab(`mod1`);
+      renderStanzaCards();
+      renderMatchingState();
+      resetQuiz();
+      selectElevationStep(4);
+      updateGlobalProgress();
+      persistState();
+    }
+
+    // =========================================================================
+    // Initialization
+    // =========================================================================
+    async function initApp() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+        try {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === `object`) {
+            if (saved.activeTab) appState.activeTab = saved.activeTab;
+            if (Array.isArray(saved.flippedStanzas)) appState.flippedStanzas = saved.flippedStanzas;
+            if (saved.matchingSelections) appState.matchingSelections = saved.matchingSelections;
+            if (typeof saved.matchingChecked === `boolean`) appState.matchingChecked = saved.matchingChecked;
+            if (saved.quizAnswers && typeof saved.quizAnswers === `object`) appState.quizAnswers = saved.quizAnswers;
+            if (typeof saved.quizSubmitted === `boolean`) appState.quizSubmitted = saved.quizSubmitted;
+            if (saved.activeQuizFilter) appState.activeQuizFilter = saved.activeQuizFilter;
+            if (typeof saved.activeElevationStep === `number`) appState.activeElevationStep = saved.activeElevationStep;
+          }
+        } catch (err) {
+          // Ignore and start fresh
+        }
+      }
+
+      // Render initial UI
+      switchTab(appState.activeTab);
+      renderStanzaCards();
+      renderMatchingState();
+      filterQuizLevel(appState.activeQuizFilter);
+      selectElevationStep(appState.activeElevationStep);
+      updateGlobalProgress();
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    initApp();
+  </script>
+</body>
+</html>

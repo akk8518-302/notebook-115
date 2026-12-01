@@ -1,0 +1,2588 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="tool">
+  <meta name="design-style" content="sticker">
+  <title>第五課 高舉臺灣之光｜互動式國語文學習樂園</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400..900&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Warm Eye-Care Picture-Book Surfaces */
+      --background: #fcf6e8;
+      --surface-container-low: #ffffff;
+      --surface-container: #f5ebd4;
+      --surface-container-high: #eadbbf;
+
+      /* Ink (High-Contrast Warm Cocoa Charcoal) */
+      --on-surface: #2d231c;
+      --on-surface-variant: #5c4c40;
+
+      /* Rules */
+      --outline: #a68f78;
+      --outline-variant: #e2d2ba;
+
+      /* LEGO Brick & Sticker Pop Accents */
+      --primary: #c93b2b;
+      --primary-dark: #94261a;
+      --on-primary: #ffffff;
+      --primary-container: #ffe2dc;
+      --on-primary-container: #7a1d13;
+
+      --secondary: #1b65b0;
+      --secondary-dark: #11457a;
+      --on-secondary: #ffffff;
+      --secondary-container: #dceeff;
+      --on-secondary-container: #0f3b69;
+
+      --tertiary: #e69d00;
+      --tertiary-dark: #ad7400;
+      --tertiary-container: #fff0c2;
+      --on-tertiary-container: #573800;
+
+      --grape: #6d47a8;
+      --grape-dark: #4c2e7c;
+      --grape-container: #eee5ff;
+      --on-grape-container: #3e226b;
+
+      --positive: #197a4f;
+      --positive-dark: #105235;
+      --positive-container: #daf5e6;
+      --on-positive-container: #0e4a2f;
+
+      --warning: #b85d00;
+      --warning-container: #ffedd5;
+      --error: #c53030;
+      --error-container: #fee2e2;
+      --on-error: #ffffff;
+
+      /* Data series */
+      --data-1: #c93b2b;
+      --data-2: #1b65b0;
+      --data-3: #e69d00;
+      --data-4: #197a4f;
+      --data-context: #c7b8a3;
+
+      /* LEGO Character Illustration Tokens */
+      --lego-skin: #f7c93e;
+      --lego-skin-shade: #d6a315;
+      --lego-hair: #3b2820;
+      --lego-barbell: #64748b;
+      --lego-barbell-light: #cbd5e1;
+      --lego-white: #ffffff;
+      --lego-cheek: #f28472;
+
+      /* Focus ring */
+      --focus: #1b65b0;
+
+      /* Fonts */
+      --font-headline: 'Noto Sans TC', 'DM Sans', 'PingFang TC', 'Microsoft JhengHei', sans-serif;
+      --font-body: 'Noto Sans TC', 'DM Sans', 'PingFang TC', 'Microsoft JhengHei', sans-serif;
+      --font-label: 'Noto Sans TC', 'DM Sans', 'PingFang TC', 'Microsoft JhengHei', sans-serif;
+
+      /* Type Scale (Large, Eye-Care Clear) */
+      --display-size: clamp(1.9rem, 1.45rem + 1.8vw, 2.75rem);
+      --headline-size: clamp(1.375rem, 1.15rem + 0.8vw, 1.75rem);
+      --subhead-size: clamp(1.125rem, 1.04rem + 0.35vw, 1.3125rem);
+      --body-size: clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem);
+      --label-size: 0.875rem;
+
+      /* Shape */
+      --rounded: 1.25rem;
+      --rounded-lg: 1.85rem;
+      --rounded-full: 9999px;
+
+      /* Spacing Scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.25rem;
+      --space-2xl: 3.5rem;
+
+      /* 3D Brick & Sticker Shadows */
+      --shadow-card: 0 6px 0 var(--outline-variant), 0 12px 24px rgb(45 35 28 / 0.08);
+      --shadow-card-lift: 0 9px 0 var(--outline-variant), 0 18px 30px rgb(45 35 28 / 0.12);
+      --shadow-brick-red: 0 5px 0 var(--primary-dark), 0 8px 18px rgb(201 59 43 / 0.22);
+      --shadow-brick-blue: 0 5px 0 var(--secondary-dark), 0 8px 18px rgb(27 101 176 / 0.22);
+      --shadow-brick-gold: 0 5px 0 var(--tertiary-dark), 0 8px 18px rgb(230 157 0 / 0.22);
+      --shadow-brick-green: 0 5px 0 var(--positive-dark), 0 8px 18px rgb(25 122 79 / 0.22);
+      --shadow-brick-grape: 0 5px 0 var(--grape-dark), 0 8px 18px rgb(109 71 168 / 0.22);
+      --shadow-brick-neutral: 0 4px 0 var(--outline), 0 6px 14px rgb(45 35 28 / 0.1);
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --ease-bounce: cubic-bezier(0.34, 1.56, 0.64, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 400ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.7;
+    }
+    header { position: static !important; }
+    button, input, select, textarea {
+      font-family: inherit;
+      font-size: inherit;
+    }
+
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Page Grid */
+    .page-grid {
+      display: grid;
+      gap: var(--space-lg);
+      padding: var(--space-lg);
+      max-width: 1180px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Top Utility Bar */
+    .top-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+
+    /* 3D Brick Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      min-height: 46px;
+      padding: var(--space-sm) var(--space-lg);
+      border: 2px solid transparent;
+      border-radius: var(--rounded-full);
+      font-weight: 700;
+      font-size: var(--body-size);
+      cursor: pointer;
+      text-decoration: none;
+      transition: transform var(--dur-short) var(--ease-bounce), box-shadow var(--dur-short) var(--ease-out), background-color var(--dur-micro) var(--ease-out);
+      user-select: none;
+    }
+    .btn:hover:not(:disabled) {
+      transform: translateY(-2px);
+    }
+    .btn:active:not(:disabled) {
+      transform: translateY(3px);
+    }
+    .btn:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+
+    .btn-home {
+      background-color: var(--tertiary);
+      color: var(--on-surface);
+      border-color: var(--tertiary-dark);
+      box-shadow: var(--shadow-brick-gold);
+      font-weight: 900;
+    }
+    .btn-home:active:not(:disabled) {
+      box-shadow: 0 1px 0 var(--tertiary-dark);
+    }
+
+    .btn-primary {
+      background-color: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary-dark);
+      box-shadow: var(--shadow-brick-red);
+    }
+    .btn-primary:active:not(:disabled) {
+      box-shadow: 0 1px 0 var(--primary-dark);
+    }
+
+    .btn-secondary {
+      background-color: var(--secondary);
+      color: var(--on-secondary);
+      border-color: var(--secondary-dark);
+      box-shadow: var(--shadow-brick-blue);
+    }
+    .btn-secondary:active:not(:disabled) {
+      box-shadow: 0 1px 0 var(--secondary-dark);
+    }
+
+    .btn-positive {
+      background-color: var(--positive);
+      color: var(--on-primary);
+      border-color: var(--positive-dark);
+      box-shadow: var(--shadow-brick-green);
+    }
+    .btn-positive:active:not(:disabled) {
+      box-shadow: 0 1px 0 var(--positive-dark);
+    }
+
+    .btn-outline {
+      background-color: var(--surface-container-low);
+      color: var(--on-surface);
+      border: 2px solid var(--outline);
+      box-shadow: var(--shadow-brick-neutral);
+    }
+    .btn-outline:active:not(:disabled) {
+      box-shadow: 0 1px 0 var(--outline);
+    }
+
+    /* Progress Status Cluster */
+    .status-cluster {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .stat-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      background-color: var(--surface-container-low);
+      border: 2px solid var(--outline-variant);
+      border-radius: var(--rounded-full);
+      padding: var(--space-xs) var(--space-md);
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--on-surface);
+    }
+    .stat-pill strong {
+      color: var(--primary);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Inline Directory Panel (triggered by 返回課程目錄) */
+    .directory-drawer {
+      background-color: var(--surface-container-low);
+      border: 3px solid var(--tertiary-dark);
+      border-radius: var(--rounded-lg);
+      box-shadow: var(--shadow-brick-gold);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+    }
+    .directory-drawer[hidden] {
+      display: none;
+    }
+    .directory-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      border-bottom: 2px dashed var(--outline-variant);
+      padding-bottom: var(--space-sm);
+    }
+    .directory-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .dir-card {
+      background-color: var(--surface-container);
+      border: 2px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: grid;
+      gap: var(--space-xs);
+      text-align: left;
+      cursor: pointer;
+      transition: transform var(--dur-short) var(--ease-bounce), background-color var(--dur-micro) var(--ease-out);
+    }
+    .dir-card:hover {
+      transform: translateY(-3px);
+      background-color: var(--surface-container-high);
+    }
+    .dir-card-title {
+      font-weight: 900;
+      color: var(--on-surface);
+      font-size: var(--subhead-size);
+    }
+    .dir-card-desc {
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+    }
+
+    /* Hero Banner with LEGO Stud Top & Illustration */
+    .hero-panel {
+      position: relative;
+      background-color: var(--surface-container-low);
+      border: 3px solid var(--outline-variant);
+      border-radius: var(--rounded-lg);
+      box-shadow: var(--shadow-card);
+      padding: var(--space-xl) var(--space-xl) var(--space-lg);
+      display: grid;
+      grid-template-columns: minmax(0, 1.45fr) minmax(0, 0.75fr);
+      align-items: center;
+      gap: var(--space-lg);
+      overflow: hidden;
+    }
+    .lego-stud-strip {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 14px;
+      background-image: radial-gradient(circle at 18px 7px, var(--tertiary) 5px, var(--tertiary-dark) 5.5px, transparent 6.5px);
+      background-size: 36px 14px;
+      background-color: var(--tertiary-container);
+      border-bottom: 2px solid var(--outline-variant);
+    }
+    .hero-copy {
+      display: grid;
+      gap: var(--space-sm);
+      padding-top: var(--space-xs);
+    }
+    .kicker-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      width: fit-content;
+      background-color: var(--primary-container);
+      color: var(--on-primary-container);
+      border: 2px solid var(--primary);
+      border-radius: var(--rounded-full);
+      padding: var(--space-xs) var(--space-md);
+      font-size: var(--label-size);
+      font-weight: 900;
+    }
+    .display-title {
+      margin: 0;
+      font-family: var(--font-headline);
+      font-size: var(--display-size);
+      font-weight: 900;
+      line-height: 1.15;
+      color: var(--on-surface);
+    }
+    .display-title em {
+      font-style: normal;
+      color: var(--primary);
+    }
+    .hero-lede {
+      margin: 0;
+      color: var(--on-surface-variant);
+      font-size: var(--subhead-size);
+      font-weight: 500;
+      max-width: 58ch;
+    }
+    .hero-meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      margin-top: var(--space-xs);
+    }
+    .meta-chip {
+      background-color: var(--surface-container);
+      border: 2px solid var(--outline-variant);
+      border-radius: var(--rounded-full);
+      padding: var(--space-xs) var(--space-md);
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--on-surface);
+    }
+
+    .hero-illustration {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background-color: var(--tertiary-container);
+      border: 3px solid var(--tertiary);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      text-align: center;
+    }
+    .hero-illustration svg {
+      width: 100%;
+      max-width: 210px;
+      height: auto;
+      display: block;
+    }
+    .hero-fig-caption {
+      margin-top: var(--space-xs);
+      font-size: var(--label-size);
+      font-weight: 900;
+      color: var(--on-tertiary-container);
+    }
+
+    /* LEGO SVG CSS Classes (No inline hex in body) */
+    .svg-skin { fill: var(--lego-skin); stroke: var(--on-surface); stroke-width: 2.5; }
+    .svg-skin-shade { fill: var(--lego-skin-shade); }
+    .svg-hair { fill: var(--lego-hair); stroke: var(--on-surface); stroke-width: 2.5; }
+    .svg-red { fill: var(--primary); stroke: var(--on-surface); stroke-width: 2.5; }
+    .svg-red-dark { fill: var(--primary-dark); }
+    .svg-blue { fill: var(--secondary); stroke: var(--on-surface); stroke-width: 2.5; }
+    .svg-blue-dark { fill: var(--secondary-dark); }
+    .svg-gold { fill: var(--tertiary); stroke: var(--on-surface); stroke-width: 2.5; }
+    .svg-barbell { fill: var(--lego-barbell); stroke: var(--on-surface); stroke-width: 2.5; }
+    .svg-barbell-light { fill: var(--lego-barbell-light); }
+    .svg-ink { fill: var(--on-surface); }
+    .svg-ink-stroke { fill: none; stroke: var(--on-surface); stroke-width: 2.8; stroke-linecap: round; }
+    .svg-white { fill: var(--lego-white); }
+    .svg-cheek { fill: var(--lego-cheek); }
+    .svg-green { fill: var(--positive); stroke: var(--on-surface); stroke-width: 2.5; }
+
+    /* Top Module Tabs */
+    .tabs-nav {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-md);
+      background-color: var(--surface-container);
+      border: 3px solid var(--outline-variant);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-sm);
+    }
+    .tab-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      min-height: 54px;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      border: 2px solid transparent;
+      background-color: transparent;
+      color: var(--on-surface-variant);
+      font-weight: 900;
+      font-size: var(--body-size);
+      cursor: pointer;
+      text-align: center;
+      transition: transform var(--dur-short) var(--ease-bounce), background-color var(--dur-micro) var(--ease-out), box-shadow var(--dur-short) var(--ease-out);
+    }
+    .tab-btn:hover {
+      background-color: var(--surface-container-low);
+      color: var(--on-surface);
+      transform: translateY(-2px);
+    }
+    .tab-btn[aria-selected="true"] {
+      background-color: var(--secondary);
+      color: var(--on-secondary);
+      border-color: var(--secondary-dark);
+      box-shadow: var(--shadow-brick-blue);
+      transform: translateY(-2px);
+    }
+
+    /* Module Panels */
+    .module-panel {
+      display: none;
+      gap: var(--space-xl);
+    }
+    .module-panel.is-active {
+      display: grid;
+      animation: panelPop var(--dur-long) var(--ease-out);
+    }
+    @keyframes panelPop {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Section Header */
+    .section-block {
+      background-color: var(--surface-container-low);
+      border: 3px solid var(--outline-variant);
+      border-radius: var(--rounded-lg);
+      box-shadow: var(--shadow-card);
+      padding: var(--space-xl);
+      display: grid;
+      gap: var(--space-lg);
+    }
+    .section-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      border-bottom: 3px dashed var(--outline-variant);
+      padding-bottom: var(--space-md);
+    }
+    .section-title {
+      margin: 0;
+      font-family: var(--font-headline);
+      font-size: var(--headline-size);
+      font-weight: 900;
+      color: var(--on-surface);
+    }
+    .section-sub {
+      margin: var(--space-xs) 0 0;
+      color: var(--on-surface-variant);
+      font-size: var(--body-size);
+    }
+
+    /* Letter Envelope Frame (Natural Paragraphs) */
+    .letter-frame-bar {
+      background-color: var(--tertiary-container);
+      border: 2px solid var(--tertiary);
+      border-radius: var(--rounded);
+      padding: var(--space-md) var(--space-lg);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      font-weight: 900;
+      color: var(--on-tertiary-container);
+    }
+    .letter-tag {
+      background-color: var(--surface-container-low);
+      border: 2px solid var(--tertiary-dark);
+      border-radius: var(--rounded-full);
+      padding: var(--space-xs) var(--space-md);
+      font-size: var(--label-size);
+      color: var(--on-surface);
+    }
+
+    /* Natural Paragraph Interactive Cards */
+    .para-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+    .para-card {
+      background-color: var(--surface-container);
+      border: 3px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: var(--space-md);
+      transition: transform var(--dur-short) var(--ease-bounce), box-shadow var(--dur-short) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .para-card.is-flipped {
+      background-color: var(--surface-container-low);
+      border-color: var(--secondary);
+      box-shadow: var(--shadow-brick-blue);
+    }
+    .para-card-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+    .brick-num-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      background-color: var(--primary);
+      color: var(--on-primary);
+      border-radius: var(--rounded-full);
+      padding: var(--space-xs) var(--space-md);
+      font-weight: 900;
+      font-size: var(--label-size);
+    }
+    .para-role-chip {
+      background-color: var(--surface-container-low);
+      border: 2px solid var(--outline-variant);
+      border-radius: var(--rounded-full);
+      padding: var(--space-xs) var(--space-md);
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--on-surface-variant);
+    }
+    .para-original {
+      margin: 0;
+      font-size: var(--body-size);
+      line-height: 1.8;
+      color: var(--on-surface);
+      font-weight: 500;
+    }
+    .para-answer-box {
+      background-color: var(--secondary-container);
+      border: 2px solid var(--secondary);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .para-answer-box[hidden] {
+      display: none;
+    }
+    .para-answer-label {
+      font-size: var(--label-size);
+      font-weight: 900;
+      color: var(--on-secondary-container);
+    }
+    .para-answer-text {
+      margin: 0;
+      font-weight: 700;
+      color: var(--on-surface);
+    }
+    .para-rhetoric-note {
+      margin: 0;
+      font-size: var(--label-size);
+      color: var(--on-secondary-container);
+    }
+    .para-toggle-btn {
+      width: 100%;
+    }
+
+    /* Module 1 Part B: Meaning Segment Matching */
+    .matching-list {
+      display: grid;
+      gap: var(--space-md);
+    }
+    .match-row {
+      background-color: var(--surface-container);
+      border: 3px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+    }
+    .match-row.is-correct {
+      background-color: var(--positive-container);
+      border-color: var(--positive);
+    }
+    .match-row.is-wrong {
+      background-color: var(--error-container);
+      border-color: var(--error);
+    }
+    .match-row-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+    .match-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      background-color: var(--grape);
+      color: var(--on-primary);
+      border-radius: var(--rounded-full);
+      padding: var(--space-xs) var(--space-md);
+      font-weight: 900;
+      font-size: var(--label-size);
+    }
+    .match-hint-tag {
+      font-weight: 700;
+      color: var(--on-surface);
+      background-color: var(--surface-container-low);
+      border: 2px solid var(--outline-variant);
+      border-radius: var(--rounded-full);
+      padding: var(--space-xs) var(--space-md);
+      font-size: var(--label-size);
+    }
+    .match-controls {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 2.2fr);
+      gap: var(--space-md);
+      align-items: end;
+    }
+    .field-group {
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .field-label {
+      font-size: var(--label-size);
+      font-weight: 900;
+      color: var(--on-surface);
+    }
+    .brick-select {
+      width: 100%;
+      min-height: 48px;
+      padding: var(--space-sm) var(--space-xl) var(--space-sm) var(--space-md);
+      background-color: var(--surface-container-low);
+      border: 2px solid var(--outline);
+      border-radius: var(--rounded);
+      color: var(--on-surface);
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .brick-select:focus {
+      border-color: var(--secondary);
+    }
+    .match-feedback {
+      background-color: var(--surface-container-low);
+      border-left: 5px solid var(--secondary);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      font-size: var(--body-size);
+    }
+    .match-feedback[hidden] {
+      display: none;
+    }
+    .action-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-md);
+    }
+    .summary-banner {
+      background-color: var(--tertiary-container);
+      border: 3px solid var(--tertiary);
+      border-radius: var(--rounded);
+      padding: var(--space-md) var(--space-lg);
+      font-weight: 900;
+      font-size: var(--subhead-size);
+      color: var(--on-surface);
+    }
+    .summary-banner[hidden] {
+      display: none;
+    }
+
+    /* Module 2: PIRLS 4-Level Quiz */
+    .filter-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+    .filter-pill {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      border: 2px solid var(--outline-variant);
+      background-color: var(--surface-container);
+      color: var(--on-surface);
+      font-weight: 700;
+      font-size: var(--label-size);
+      cursor: pointer;
+      transition: transform var(--dur-short) var(--ease-bounce), background-color var(--dur-micro) var(--ease-out);
+    }
+    .filter-pill:hover {
+      transform: translateY(-2px);
+    }
+    .filter-pill[aria-pressed="true"] {
+      background-color: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary-dark);
+      box-shadow: var(--shadow-brick-red);
+    }
+
+    .quiz-list {
+      display: grid;
+      gap: var(--space-lg);
+    }
+    .q-card {
+      background-color: var(--surface-container-low);
+      border: 3px solid var(--outline-variant);
+      border-radius: var(--rounded-lg);
+      box-shadow: var(--shadow-card);
+      padding: var(--space-xl);
+      display: grid;
+      gap: var(--space-md);
+    }
+    .q-card[hidden] {
+      display: none;
+    }
+    .q-card-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+    .q-num-badge {
+      background-color: var(--on-surface);
+      color: var(--surface-container-low);
+      border-radius: var(--rounded-full);
+      padding: var(--space-xs) var(--space-md);
+      font-weight: 900;
+      font-size: var(--label-size);
+    }
+    .pirls-badge {
+      border-radius: var(--rounded-full);
+      padding: var(--space-xs) var(--space-md);
+      font-weight: 900;
+      font-size: var(--label-size);
+      border: 2px solid transparent;
+    }
+    .pirls-l1 { background-color: var(--secondary-container); color: var(--on-secondary-container); border-color: var(--secondary); }
+    .pirls-l2 { background-color: var(--tertiary-container); color: var(--on-tertiary-container); border-color: var(--tertiary-dark); }
+    .pirls-l3 { background-color: var(--positive-container); color: var(--on-positive-container); border-color: var(--positive); }
+    .pirls-l4 { background-color: var(--grape-container); color: var(--on-grape-container); border-color: var(--grape); }
+
+    .q-prompt {
+      margin: 0;
+      font-size: var(--subhead-size);
+      font-weight: 900;
+      color: var(--on-surface);
+      line-height: 1.55;
+    }
+    .options-grid {
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .option-btn {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-md);
+      width: 100%;
+      min-height: 50px;
+      padding: var(--space-md);
+      text-align: left;
+      background-color: var(--surface-container);
+      border: 2px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      color: var(--on-surface);
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform var(--dur-short) var(--ease-bounce), background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .option-btn:hover:not(:disabled) {
+      background-color: var(--surface-container-high);
+      border-color: var(--secondary);
+      transform: translateX(4px);
+    }
+    .option-btn:disabled {
+      cursor: default;
+    }
+    .option-letter {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      width: 32px;
+      height: 32px;
+      border-radius: var(--rounded-full);
+      background-color: var(--surface-container-low);
+      border: 2px solid var(--outline);
+      font-weight: 900;
+      font-size: var(--label-size);
+      color: var(--on-surface);
+    }
+    .option-btn.is-correct-choice {
+      background-color: var(--positive-container);
+      border-color: var(--positive);
+    }
+    .option-btn.is-correct-choice .option-letter {
+      background-color: var(--positive);
+      border-color: var(--positive-dark);
+      color: var(--on-primary);
+    }
+    .option-btn.is-wrong-choice {
+      background-color: var(--error-container);
+      border-color: var(--error);
+    }
+    .option-btn.is-wrong-choice .option-letter {
+      background-color: var(--error);
+      border-color: var(--error);
+      color: var(--on-error);
+    }
+
+    .q-feedback {
+      border-radius: var(--rounded);
+      padding: var(--space-md) var(--space-lg);
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .q-feedback[hidden] {
+      display: none;
+    }
+    .q-feedback.is-right {
+      background-color: var(--positive-container);
+      border: 2px solid var(--positive);
+    }
+    .q-feedback.is-wrong {
+      background-color: var(--warning-container);
+      border: 2px solid var(--warning);
+    }
+    .q-feedback-title {
+      font-weight: 900;
+      font-size: var(--body-size);
+      color: var(--on-surface);
+    }
+    .q-source-tag {
+      display: inline-flex;
+      width: fit-content;
+      background-color: var(--surface-container-low);
+      border: 2px solid var(--outline-variant);
+      border-radius: var(--rounded-full);
+      padding: 2px var(--space-md);
+      font-size: var(--label-size);
+      font-weight: 900;
+      color: var(--secondary);
+    }
+    .q-explanation {
+      margin: 0;
+      color: var(--on-surface);
+    }
+
+    /* Final Scoreboard Card */
+    .scoreboard-card {
+      background-color: var(--surface-container-low);
+      border: 3px solid var(--tertiary);
+      border-radius: var(--rounded-lg);
+      box-shadow: var(--shadow-brick-gold);
+      padding: var(--space-xl);
+      display: grid;
+      gap: var(--space-lg);
+    }
+    .scoreboard-result {
+      background-color: var(--tertiary-container);
+      border: 3px solid var(--tertiary-dark);
+      border-radius: var(--rounded);
+      padding: var(--space-lg);
+      display: grid;
+      grid-template-columns: minmax(0, auto) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: center;
+    }
+    .scoreboard-result[hidden] {
+      display: none;
+    }
+    .score-big {
+      font-size: clamp(2.25rem, 1.8rem + 2vw, 3.25rem);
+      font-weight: 900;
+      color: var(--primary);
+      line-height: 1.05;
+      font-variant-numeric: tabular-nums;
+    }
+    .title-reward-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      background-color: var(--primary);
+      color: var(--on-primary);
+      border-radius: var(--rounded-full);
+      padding: var(--space-xs) var(--space-lg);
+      font-weight: 900;
+      font-size: var(--subhead-size);
+      width: fit-content;
+    }
+    .level-bars-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .level-bar-item {
+      background-color: var(--surface-container-low);
+      border: 2px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .bar-track {
+      width: 100%;
+      height: 12px;
+      background-color: var(--surface-container-high);
+      border-radius: var(--rounded-full);
+      overflow: hidden;
+    }
+    .bar-fill {
+      height: 100%;
+      background-color: var(--secondary);
+      border-radius: var(--rounded-full);
+      transition: width var(--dur-long) var(--ease-out);
+    }
+
+    /* Module 3: Mind Map, Ladder & Text Analysis */
+    .mindmap-hub {
+      background-color: var(--primary-container);
+      border: 3px solid var(--primary);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-sm);
+      text-align: center;
+      justify-items: center;
+    }
+    .mindmap-hub-title {
+      margin: 0;
+      font-size: var(--headline-size);
+      font-weight: 900;
+      color: var(--on-primary-container);
+    }
+    .mindmap-branches {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+    .branch-card {
+      background-color: var(--surface-container);
+      border: 3px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+      align-content: start;
+    }
+    .branch-card.branch-blue { border-top: 8px solid var(--secondary); }
+    .branch-card.branch-red { border-top: 8px solid var(--primary); }
+    .branch-card.branch-green { border-top: 8px solid var(--positive); }
+    .branch-card.branch-gold { border-top: 8px solid var(--tertiary); }
+    .branch-heading {
+      margin: 0;
+      font-size: var(--subhead-size);
+      font-weight: 900;
+      color: var(--on-surface);
+    }
+    .branch-list {
+      margin: 0;
+      padding-left: var(--space-lg);
+      display: grid;
+      gap: var(--space-xs);
+    }
+
+    /* Staircase Visual */
+    .staircase-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      gap: var(--space-md);
+      align-items: end;
+    }
+    .stair-step {
+      background-color: var(--surface-container);
+      border: 3px solid var(--secondary);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: grid;
+      gap: var(--space-xs);
+      box-shadow: var(--shadow-brick-blue);
+    }
+    .stair-step:nth-child(2) { min-height: 170px; border-color: var(--tertiary-dark); box-shadow: var(--shadow-brick-gold); }
+    .stair-step:nth-child(3) { min-height: 205px; border-color: var(--positive); box-shadow: var(--shadow-brick-green); }
+    .stair-step:nth-child(4) { min-height: 240px; border-color: var(--primary); box-shadow: var(--shadow-brick-red); }
+    .stair-num {
+      font-size: var(--label-size);
+      font-weight: 900;
+      color: var(--primary);
+    }
+
+    /* Rhetoric & Sentence Switcher */
+    .rhetoric-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+    .rhetoric-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .rhetoric-card {
+      background-color: var(--surface-container);
+      border: 2px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .rhetoric-card[hidden] {
+      display: none;
+    }
+    .rhetoric-name {
+      font-weight: 900;
+      font-size: var(--subhead-size);
+      color: var(--secondary);
+    }
+    .quote-box {
+      background-color: var(--surface-container-low);
+      border-left: 5px solid var(--primary);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      font-weight: 700;
+      color: var(--on-surface);
+    }
+
+    /* Comparison Columns (Direct vs Indirect Experience & Praise) */
+    .compare-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+    .compare-col {
+      background-color: var(--surface-container);
+      border: 3px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-sm);
+      align-content: start;
+    }
+    .compare-col.col-direct { border-color: var(--positive); background-color: var(--positive-container); }
+    .compare-col.col-indirect { border-color: var(--secondary); background-color: var(--secondary-container); }
+
+    .praise-toggle-box {
+      background-color: var(--surface-container);
+      border: 3px solid var(--grape);
+      border-radius: var(--rounded);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+    }
+
+    /* Profile Grid */
+    .profile-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .profile-tile {
+      background-color: var(--surface-container);
+      border: 2px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .profile-k {
+      font-size: var(--label-size);
+      font-weight: 900;
+      color: var(--on-surface-variant);
+    }
+    .profile-v {
+      font-weight: 900;
+      color: var(--on-surface);
+      font-size: var(--subhead-size);
+    }
+
+    /* Footer Source Note */
+    .source-footer {
+      text-align: center;
+      color: var(--on-surface-variant);
+      font-size: var(--label-size);
+      padding: var(--space-md) 0 var(--space-xl);
+    }
+
+    /* Mobile Responsive */
+    @media (max-width: 768px) {
+      .hero-panel {
+        grid-template-columns: 1fr;
+        padding: var(--space-xl) var(--space-lg) var(--space-lg);
+      }
+      .tabs-nav {
+        grid-template-columns: 1fr;
+      }
+      .match-controls {
+        grid-template-columns: 1fr;
+      }
+      .scoreboard-result {
+        grid-template-columns: 1fr;
+        text-align: center;
+        justify-items: center;
+      }
+    }
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-sm);
+        gap: var(--space-md);
+      }
+      .section-block, .q-card, .scoreboard-card {
+        padding: var(--space-md);
+      }
+      .stair-step:nth-child(n) {
+        min-height: auto;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-grid">
+    <!-- Top Bar with Prominent 3D Home Button -->
+    <div class="top-bar">
+      <button type="button" id="btn-home-directory" class="btn btn-home" aria-expanded="false" aria-controls="directory-drawer" onclick="toggleDirectory()">
+        🏠 返回課程目錄
+      </button>
+      <div class="status-cluster" aria-live="polite">
+        <span class="stat-pill">📖 自然段複習：<strong id="stat-para-count">0</strong> / 7</span>
+        <span class="stat-pill">🧩 意義段配對：<strong id="stat-match-score">未檢查</strong></span>
+        <span class="stat-pill">🏆 測驗最佳：<strong id="stat-quiz-best">尚未計分</strong></span>
+      </div>
+    </div>
+
+    <!-- Course Directory Drawer (Opened by 🏠 返回課程目錄) -->
+    <section id="directory-drawer" class="directory-drawer" hidden aria-label="課程目錄導覽">
+      <div class="directory-header">
+        <div>
+          <h2 class="section-title">📚 國語文課程目錄導覽</h2>
+          <p class="section-sub">目前單元：<strong>第五課《高舉臺灣之光》</strong>（單課離線互動版，點選下方卡片可直接切換學習模組）</p>
+        </div>
+        <button type="button" class="btn btn-outline" onclick="toggleDirectory()">✕ 關閉目錄</button>
+      </div>
+      <div class="directory-grid">
+        <button type="button" class="dir-card" onclick="jumpToModule('mod1')">
+          <span class="dir-card-title">🧱 模組一：段落大意與結構釐清</span>
+          <span class="dir-card-desc">7 個自然段翻轉卡 ＋ 5 個意義段配對挑戰</span>
+        </button>
+        <button type="button" class="dir-card" onclick="jumpToModule('mod2')">
+          <span class="dir-card-title">🏆 模組二：閱讀理解四層次測驗</span>
+          <span class="dir-card-desc">PIRLS 提取、推論、詮釋、比較共 16 題實戰與稱號</span>
+        </button>
+        <button type="button" class="dir-card" onclick="jumpToModule('mod3')">
+          <span class="dir-card-title">🗺️ 模組三：課文心智圖與文本分析</span>
+          <span class="dir-card-desc">書信格式、複句修辭、直接與間接經驗、郭婞淳檔案</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- Hero Header -->
+    <header class="hero-panel">
+      <div class="lego-stud-strip" aria-hidden="true"></div>
+      <div class="hero-copy">
+        <span class="kicker-badge">🧱 國小國語文・應用文本（書信）</span>
+        <h1 class="display-title">第五課 <em>高舉臺灣之光</em></h1>
+        <p class="hero-lede">向舉重國手郭婞淳勇於挑戰自我、樂於助人的精神看齊，一起透過積木闖關讀懂這封充滿勇氣與溫暖的信！</p>
+        <div class="hero-meta-row">
+          <span class="meta-chip">✉️ 收信人：郭婞淳姐姐（Tana）</span>
+          <span class="meta-chip">👧 寫信人：平樂國小四年級 毛容文</span>
+          <span class="meta-chip">📅 民國一一三年十月十日</span>
+        </div>
+      </div>
+
+      <!-- Cute 3D-Shaded LEGO Weightlifter Minifigure Illustration -->
+      <div class="hero-illustration">
+        <svg viewBox="0 0 220 210" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+          <!-- Barbell -->
+          <rect x="20" y="34" width="180" height="10" rx="5" class="svg-barbell"/>
+          <rect x="28" y="36" width="164" height="3" rx="1.5" class="svg-barbell-light"/>
+          <!-- Left Weight Plates -->
+          <rect x="14" y="16" width="18" height="46" rx="6" class="svg-blue"/>
+          <rect x="34" y="21" width="14" height="36" rx="5" class="svg-red"/>
+          <!-- Right Weight Plates -->
+          <rect x="188" y="16" width="18" height="46" rx="6" class="svg-blue"/>
+          <rect x="172" y="21" width="14" height="36" rx="5" class="svg-red"/>
+          <!-- Star Badge on Barbell -->
+          <polygon points="110,12 115,23 127,24 118,32 120,44 110,38 100,44 102,32 93,24 105,23" class="svg-gold"/>
+
+          <!-- Raised Arms & C-Hands -->
+          <path d="M74 116 L54 68 L54 48" class="svg-ink-stroke" stroke-width="14"/>
+          <rect x="46" y="42" width="16" height="18" rx="6" class="svg-skin"/>
+          <path d="M146 116 L166 68 L166 48" class="svg-ink-stroke" stroke-width="14"/>
+          <rect x="158" y="42" width="16" height="18" rx="6" class="svg-skin"/>
+
+          <!-- LEGO Torso -->
+          <path d="M76 112 L144 112 L152 162 L68 162 Z" class="svg-blue"/>
+          <rect x="86" y="124" width="48" height="24" rx="6" class="svg-red"/>
+          <text x="110" y="141" text-anchor="middle" font-size="13" font-weight="900" class="svg-white">59kg</text>
+
+          <!-- LEGO Legs -->
+          <rect x="74" y="162" width="30" height="26" rx="4" class="svg-red"/>
+          <rect x="116" y="162" width="30" height="26" rx="4" class="svg-red"/>
+
+          <!-- LEGO Base Brick -->
+          <rect x="46" y="188" width="128" height="16" rx="5" class="svg-gold"/>
+          <rect x="58" y="182" width="22" height="6" rx="2" class="svg-gold"/>
+          <rect x="99" y="182" width="22" height="6" rx="2" class="svg-gold"/>
+          <rect x="140" y="182" width="22" height="6" rx="2" class="svg-gold"/>
+
+          <!-- LEGO Head Stud & Head -->
+          <rect x="98" y="54" width="24" height="10" rx="3" class="svg-skin"/>
+          <rect x="82" y="63" width="56" height="48" rx="14" class="svg-skin"/>
+          <rect x="126" y="65" width="10" height="44" rx="5" class="svg-skin-shade"/>
+          <!-- Hair & Headband -->
+          <path d="M82 74 C82 62, 138 62, 138 74 Z" class="svg-hair"/>
+          <rect x="82" y="72" width="56" height="9" rx="3" class="svg-red"/>
+          <!-- Cute Face -->
+          <circle cx="98" cy="91" r="3.5" class="svg-ink"/>
+          <circle cx="122" cy="91" r="3.5" class="svg-ink"/>
+          <circle cx="91" cy="97" r="4" class="svg-cheek"/>
+          <circle cx="129" cy="97" r="4" class="svg-cheek"/>
+          <path d="M101 98 Q110 106 119 98" class="svg-ink-stroke"/>
+        </svg>
+        <div class="hero-fig-caption">小小舉重迷・一起高舉勇氣與愛心！</div>
+      </div>
+    </header>
+
+    <!-- Top Navigation Tabs -->
+    <nav class="tabs-nav" role="tablist" aria-label="學習模組切換">
+      <button type="button" id="tab-mod1" class="tab-btn" role="tab" aria-selected="true" aria-controls="panel-mod1" onclick="switchModule('mod1')">
+        🧱 模組一：段落大意與結構釐清
+      </button>
+      <button type="button" id="tab-mod2" class="tab-btn" role="tab" aria-selected="false" aria-controls="panel-mod2" onclick="switchModule('mod2')">
+        🏆 模組二：閱讀理解四層次測驗 (16題)
+      </button>
+      <button type="button" id="tab-mod3" class="tab-btn" role="tab" aria-selected="false" aria-controls="panel-mod3" onclick="switchModule('mod3')">
+        🗺️ 模組三：課文心智圖與文本分析
+      </button>
+    </nav>
+
+    <!-- ==================== MODULE 1 ==================== -->
+    <main id="panel-mod1" class="module-panel is-active" role="tabpanel" aria-labelledby="tab-mod1">
+      <!-- 1.1 Natural Paragraphs -->
+      <section class="section-block">
+        <div class="section-head">
+          <div>
+            <h2 class="section-title">📖 一、自然段整理（第 1～7 自然段互動卡）</h2>
+            <p class="section-sub">先讀一讀每個自然段的課文原文，再點擊按鈕翻開「核心大意」與「寫作小提示」！</p>
+          </div>
+          <div class="action-row">
+            <button type="button" class="btn btn-secondary" onclick="toggleAllParagraphs(true)">✨ 全部展開大意</button>
+            <button type="button" class="btn btn-outline" onclick="toggleAllParagraphs(false)">📦 全部收合</button>
+          </div>
+        </div>
+
+        <div class="letter-frame-bar">
+          <span>✉️ 書信開頭稱謂：親愛的郭婞淳姐姐：</span>
+          <span class="letter-tag">收信人稱呼（頂格寫）</span>
+        </div>
+
+        <div id="para-grid" class="para-grid"></div>
+
+        <div class="letter-frame-bar">
+          <span>💌 結尾祝福與署名：心想事成 ／ 您的小舉重迷毛容文敬上 ／ 民國一一三年十月十日</span>
+          <span class="letter-tag">祝福語 ＋ 自稱署名 ＋ 寫信日期</span>
+        </div>
+      </section>
+
+      <!-- 1.2 Meaning Paragraphs Matching -->
+      <section class="section-block">
+        <div class="section-head">
+          <div>
+            <h2 class="section-title">🧩 二、意義段歸納與互動配對（自然段 ➔ 意義段）</h2>
+            <p class="section-sub">把意思相近的自然段合併成「意義段」！請為 5 個意義段分別選出正確的「自然段範圍」與「段落主旨」。</p>
+          </div>
+        </div>
+
+        <div id="matching-list" class="matching-list"></div>
+
+        <div id="match-summary" class="summary-banner" hidden aria-live="polite"></div>
+
+        <div class="action-row">
+          <button type="button" class="btn btn-positive" onclick="checkMeaningMatches()">✅ 檢查配對答案</button>
+          <button type="button" class="btn btn-outline" onclick="resetMeaningMatches()">🔄 重置配對</button>
+        </div>
+      </section>
+    </main>
+
+    <!-- ==================== MODULE 2 ==================== -->
+    <section id="panel-mod2" class="module-panel" role="tabpanel" aria-labelledby="tab-mod2">
+      <section class="section-block">
+        <div class="section-head">
+          <div>
+            <h2 class="section-title">🏆 PIRLS 閱讀理解四層次測驗（共 16 題）</h2>
+            <p class="section-sub">每層次各 4 題，點選選項後立刻顯示鼓勵提示與詳細解析！完成後記得在最下方計算總分與稱號喔。</p>
+          </div>
+          <span class="stat-pill">已作答：<strong id="quiz-answered-count">0</strong> / 16 題</span>
+        </div>
+
+        <div class="filter-pills" role="group" aria-label="篩選 PIRLS 閱讀層次">
+          <button type="button" class="filter-pill" data-filter="all" aria-pressed="true" onclick="filterQuiz('all')">全部 16 題</button>
+          <button type="button" class="filter-pill" data-filter="提取訊息" aria-pressed="false" onclick="filterQuiz('提取訊息')">① 提取訊息 (第1–4題)</button>
+          <button type="button" class="filter-pill" data-filter="推論訊息" aria-pressed="false" onclick="filterQuiz('推論訊息')">② 推論訊息 (第5–8題)</button>
+          <button type="button" class="filter-pill" data-filter="詮釋整合" aria-pressed="false" onclick="filterQuiz('詮釋整合')">③ 詮釋整合 (第9–12題)</button>
+          <button type="button" class="filter-pill" data-filter="比較評估" aria-pressed="false" onclick="filterQuiz('比較評估')">④ 比較評估 (第13–16題)</button>
+        </div>
+
+        <div id="quiz-list" class="quiz-list"></div>
+      </section>
+
+      <!-- Bottom Scoreboard & Reset -->
+      <section class="scoreboard-card" aria-label="測驗計分與稱號獎勵">
+        <div class="section-head">
+          <div>
+            <h2 class="section-title">🎖️ 測驗結算與稱號頒獎臺</h2>
+            <p class="section-sub">滿分 100 分，快來看看你能獲得哪一個臺灣之光學習稱號！</p>
+          </div>
+          <div class="action-row">
+            <button type="button" class="btn btn-primary" onclick="calculateQuizScore()">🏆 計算總分（滿分100分）與稱號獎勵</button>
+            <button type="button" id="btn-reset-quiz" class="btn btn-outline" onclick="resetQuiz(this)">🔄 重新測驗</button>
+          </div>
+        </div>
+
+        <div id="quiz-inline-msg" class="summary-banner" hidden aria-live="polite"></div>
+
+        <div id="scoreboard-result" class="scoreboard-result" hidden aria-live="polite">
+          <div>
+            <svg viewBox="0 0 120 120" width="108" height="108" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+              <path d="M34 24 H86 V54 C86 72, 74 82, 60 82 C46 82, 34 72, 34 54 Z" class="svg-gold"/>
+              <path d="M34 32 H20 C16 32, 16 54, 34 56" class="svg-ink-stroke"/>
+              <path d="M86 32 H100 C104 32, 104 54, 86 56" class="svg-ink-stroke"/>
+              <rect x="52" y="82" width="16" height="16" class="svg-gold"/>
+              <rect x="32" y="98" width="56" height="14" rx="4" class="svg-red"/>
+              <polygon points="60,36 64,46 75,47 67,54 69,65 60,59 51,65 53,54 45,47 56,46" class="svg-white"/>
+            </svg>
+          </div>
+          <div style="display: grid; gap: var(--space-sm);">
+            <div style="display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--space-md);">
+              <span class="score-big"><span id="final-score-num">0</span> 分</span>
+              <span style="font-weight: 900; color: var(--on-surface);">（答對 <span id="final-correct-num">0</span> / 16 題）</span>
+            </div>
+            <div id="final-title-badge" class="title-reward-badge">🥇 金牌舉重小國手</div>
+            <p id="final-title-desc" style="margin: 0; font-weight: 700; color: var(--on-surface);"></p>
+            <div id="level-bars-grid" class="level-bars-grid"></div>
+          </div>
+        </div>
+      </section>
+    </section>
+
+    <!-- ==================== MODULE 3 ==================== -->
+    <section id="panel-mod3" class="module-panel" role="tabpanel" aria-labelledby="tab-mod3">
+      <!-- 3.1 Visual Mind Map -->
+      <section class="section-block">
+        <div class="section-head">
+          <div>
+            <h2 class="section-title">🗺️ 一、課文重點心智圖與寫作脈絡</h2>
+            <p class="section-sub">一張圖掌握《高舉臺灣之光》的文體、主旨、書信結構與郭婞淳的人物精神！</p>
+          </div>
+        </div>
+
+        <div class="mindmap-hub">
+          <span class="kicker-badge">核心總綱｜應用文本（書信）</span>
+          <h3 class="mindmap-hub-title">第五課《高舉臺灣之光》</h3>
+          <p style="margin: 0; font-weight: 700; color: var(--on-surface); max-width: 60ch;">
+            <strong>主旨：</strong>向郭婞淳勇於挑戰自我、樂於助人的精神看齊。
+          </p>
+        </div>
+
+        <div class="mindmap-branches">
+          <article class="branch-card branch-blue">
+            <h3 class="branch-heading">✉️ 枝幹一：書信格式五要素</h3>
+            <ul class="branch-list">
+              <li><strong>1. 稱謂：</strong>「親愛的郭婞淳姐姐：」（頂格寫，表示尊敬與親切）</li>
+              <li><strong>2. 正文：</strong>第 1～7 自然段，依序寫出目的、事蹟、共鳴、期許與讚美。</li>
+              <li><strong>3. 祝福語：</strong>「敬祝 心想事成」（「敬祝」接於正文末，「心想事成」另起一行頂格或空格）</li>
+              <li><strong>4. 署名：</strong>「您的小舉重迷毛容文敬上」（自稱＋寫信人姓名＋敬詞）</li>
+              <li><strong>5. 日期：</strong>「民國一一三年十月十日」</li>
+            </ul>
+          </article>
+
+          <article class="branch-card branch-red">
+            <h3 class="branch-heading">🪜 枝幹二：雙向同理的寫信脈絡</h3>
+            <ul class="branch-list">
+              <li><strong>① 以人引入（第1–2段）：</strong>自我介紹並表明寫信給心中最欣賞的人，讚美她雖個子小卻有大大力量。</li>
+              <li><strong>② 事蹟感召（第3–4段）：</strong>震驚於破世界紀錄的 140 公斤，讀完故事後被汗水與樂觀精神鼓舞。</li>
+              <li><strong>③ 同理對話（第5段）：</strong>分享自己二年級開始練舞的辛苦與家人老師支持，連結共同經驗。</li>
+              <li><strong>④ 期許祝福（第6–7段）：</strong>引述捐款名言，期許保有勇氣與愛心，讚美她是「臺灣之光」。</li>
+            </ul>
+          </article>
+
+          <article class="branch-card branch-green">
+            <h3 class="branch-heading">💪 枝幹三：勇氣與愛心雙精神</h3>
+            <ul class="branch-list">
+              <li><strong>勇氣（挑戰自我）：</strong>體重不到 60 公斤卻舉起 140 公斤；忍受競技運動傷害，始終保持樂觀、不輕言放棄。</li>
+              <li><strong>愛心（樂於助人）：</strong>家境雖不富裕，仍於 2016 年 1 月捐出 150 萬元獎金購買救護車，經羅東聖母醫院轉介捐給澎湖惠民醫院。</li>
+              <li><strong>雙重「高舉」：</strong>賽場上高舉槓鈴為臺灣爭光；生活裡為人們舉起一道溫暖的光。</li>
+            </ul>
+          </article>
+
+          <article class="branch-card branch-gold">
+            <h3 class="branch-heading">🏅 枝幹四：郭婞淳小檔案</h3>
+            <div class="profile-grid">
+              <div class="profile-tile">
+                <span class="profile-k">阿美族名 / 出生地</span>
+                <span class="profile-v">Tana ／ 宜蘭羅東</span>
+              </div>
+              <div class="profile-tile">
+                <span class="profile-k">職業</span>
+                <span class="profile-v">舉重國手</span>
+              </div>
+              <div class="profile-tile">
+                <span class="profile-k">奧運榮耀</span>
+                <span class="profile-v">2020 東京奧運女子 59 公斤級金牌</span>
+              </div>
+              <div class="profile-tile">
+                <span class="profile-k">世界紀錄與傑出青年</span>
+                <span class="profile-v">曾破 59 公斤級抓舉、挺舉、總和三項世界紀錄；第 52 屆十大傑出青年</span>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <!-- 4-Step Visual Staircase -->
+        <div style="display: grid; gap: var(--space-md); margin-top: var(--space-sm);">
+          <h3 class="branch-heading">🧱 課文結構階梯圖：從「欣賞」到「行動」</h3>
+          <div class="staircase-grid">
+            <div class="stair-step">
+              <span class="stair-num">階梯 1｜第 1～2 段</span>
+              <strong>以人引入・表達佩服</strong>
+              <span>說明國語課寫信緣由，點出「個子小卻有大大力量」。</span>
+            </div>
+            <div class="stair-step">
+              <span class="stair-num">階梯 2｜第 3～4 段</span>
+              <strong>看見努力・深受鼓舞</strong>
+              <span>140 公斤破紀錄的震驚，發現背後無數汗水、淚水與樂觀精神。</span>
+            </div>
+            <div class="stair-step">
+              <span class="stair-num">階梯 3｜第 5 段</span>
+              <strong>連結自我・同理共鳴</strong>
+              <span>從二年級練舞偷哭到被家人老師支持，和郭姐姐一樣擁有勇氣。</span>
+            </div>
+            <div class="stair-step">
+              <span class="stair-num">階梯 4｜第 6～7 段</span>
+              <strong>舉起溫暖・讚美祝福</strong>
+              <span>以捐款名言自勉成為有勇氣、有愛心的人，高呼「臺灣之光」。</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3.2 Sentence Patterns, Rhetoric & Word Discrimination -->
+      <section class="section-block">
+        <div class="section-head">
+          <div>
+            <h2 class="section-title">✨ 二、寫作手法、句型與修辭百寶箱</h2>
+            <p class="section-sub">切換下方分類按鈕，看看作者用了哪些漂亮的複句、修辭和易混淆字詞辨析！</p>
+          </div>
+        </div>
+
+        <div class="rhetoric-tabs" role="group" aria-label="篩選寫作重點">
+          <button type="button" class="filter-pill" data-rhet="all" aria-pressed="true" onclick="filterRhetoric('all')">全部顯示</button>
+          <button type="button" class="filter-pill" data-rhet="sentence" aria-pressed="false" onclick="filterRhetoric('sentence')">🔗 四大複句句型</button>
+          <button type="button" class="filter-pill" data-rhet="rhetoric" aria-pressed="false" onclick="filterRhetoric('rhetoric')">🎨 四大修辭技巧</button>
+          <button type="button" class="filter-pill" data-rhet="word" aria-pressed="false" onclick="filterRhetoric('word')">🔍 字詞與短語辨析</button>
+        </div>
+
+        <div id="rhetoric-grid" class="rhetoric-grid">
+          <!-- Sentences -->
+          <article class="rhetoric-card" data-rhet-cat="sentence">
+            <span class="rhetoric-name">1. 轉折複句：雖然……卻……</span>
+            <p style="margin: 0;">前句提出事實，後句轉述相反或相對的情況，凸顯驚人的力量。</p>
+            <div class="quote-box">「您<strong>雖然</strong>個子小，<strong>卻</strong>有著大大的力量，克服種種困難，成為舉重國手。」（第 2 段）</div>
+          </article>
+          <article class="rhetoric-card" data-rhet-cat="sentence">
+            <span class="rhetoric-name">2. 轉折複句：……然而……</span>
+            <p style="margin: 0;">後句不順著前句艱苦的情勢發展，呈現令人敬佩的樂觀轉折。</p>
+            <div class="quote-box">「還得忍受競技運動帶來的傷害。<strong>然而</strong>，您始終保持樂觀正面的想法，不輕言放棄。」（第 4 段）</div>
+          </article>
+          <article class="rhetoric-card" data-rhet-cat="sentence">
+            <span class="rhetoric-name">3. 條件複句：無論……總有……</span>
+            <p style="margin: 0;">提出任何條件（成功或失敗），後面都會產生相同的支持結果。</p>
+            <div class="quote-box">「<strong>無論</strong>成功或失敗，<strong>總有</strong>家人、老師在背後支持，讓我又有了努力下去的勇氣。」（第 5 段）</div>
+          </article>
+          <article class="rhetoric-card" data-rhet-cat="sentence">
+            <span class="rhetoric-name">4. 並列複句：除了……也……</span>
+            <p style="margin: 0;">分句間為並列平行關係，同時表達「保有勇氣」與「成為有愛心的人」。</p>
+            <div class="quote-box">「<strong>除了</strong>保有勇氣面對學習及練舞時的困難，<strong>也</strong>希望成為有愛心的人。」（第 6 段）</div>
+          </article>
+
+          <!-- Rhetoric -->
+          <article class="rhetoric-card" data-rhet-cat="rhetoric">
+            <span class="rhetoric-name">🎨 修辭：映襯</span>
+            <p style="margin: 0;">將兩種相反的特徵（「個子小」與「大大的力量」）放在一起對比，加強印象。</p>
+            <div class="quote-box">「您雖然個子<strong>小</strong>，卻有著<strong>大大</strong>的力量」（第 2 段）</div>
+          </article>
+          <article class="rhetoric-card" data-rhet-cat="rhetoric">
+            <span class="rhetoric-name">🎨 修辭：引用</span>
+            <p style="margin: 0;">直接引述郭婞淳捐獎金時說過的名言，讓文章更有說服力與真實感。</p>
+            <div class="quote-box">「我們不用很有成就才能幫助別人，即使我的能力只能影響到一小部分的人，也可以去做。」（第 6 段）</div>
+          </article>
+          <article class="rhetoric-card" data-rhet-cat="rhetoric">
+            <span class="rhetoric-name">🎨 修辭：轉化（以虛擬實）</span>
+            <p style="margin: 0;">把抽象的「溫暖愛心」，轉化成具體可用雙手「舉起」的光芒。</p>
+            <div class="quote-box">「為人們<strong>舉起一道溫暖的光</strong>」（第 6 段）</div>
+          </article>
+          <article class="rhetoric-card" data-rhet-cat="rhetoric">
+            <span class="rhetoric-name">🎨 修辭：雙關</span>
+            <p style="margin: 0;">一語同時關顧兩層意思：體壇上的「舉重」，以及捐款助人的「舉起溫暖的光」。</p>
+            <div class="quote-box">標題「<strong>高舉</strong>臺灣之光」與第 6 段「為人們<strong>舉起</strong>一道溫暖的光」</div>
+          </article>
+
+          <!-- Word Discrimination -->
+          <article class="rhetoric-card" data-rhet-cat="word">
+            <span class="rhetoric-name">🔍 易混淆詞：紀錄 vs 記錄</span>
+            <p style="margin: 0;"><strong>紀錄</strong>（名詞）：記載下來的資料或最高成績（如：世界紀錄、訪問紀錄）。</p>
+            <p style="margin: 0;"><strong>記錄</strong>（動詞／人）：記載登錄或負責記載的人（如：記錄下來、記錄者）。</p>
+            <div class="quote-box">課文：「在世界舉重比賽打破世界<strong>紀錄</strong>」（第 3 段）</div>
+          </article>
+          <article class="rhetoric-card" data-rhet-cat="word">
+            <span class="rhetoric-name">🔍 多音字辨析：「挑」與短語練習</span>
+            <p style="margin: 0;"><strong>挑（tiǎo）</strong>：挑戰、挑撥、挑明。</p>
+            <p style="margin: 0;"><strong>挑（tiāo）</strong>：挑食、挑選、挑擔。</p>
+            <div class="quote-box">短語：「保持樂觀正面的想法」、「勇於挑戰自我，努力為臺灣爭光」</div>
+          </article>
+        </div>
+      </section>
+
+      <!-- 3.3 Writing Materials & Sincere Praise -->
+      <section class="section-block">
+        <div class="section-head">
+          <div>
+            <h2 class="section-title">📝 三、寫作材料來源與讚美表達技巧</h2>
+            <p class="section-sub">寫人物時，毛容文巧妙結合「間接經驗」和「直接經驗」，並學會用具體事蹟真誠讚美！</p>
+          </div>
+        </div>
+
+        <div class="compare-grid">
+          <div class="compare-col col-indirect">
+            <h3 class="branch-heading">📚 間接經驗（從書本、報導或影片得來）</h3>
+            <ul class="branch-list">
+              <li>郭婞淳姐姐個子小、體重不到 60 公斤。</li>
+              <li>在世界舉重比賽一口氣舉起 140 公斤，打破世界紀錄。</li>
+              <li>竭盡全力練習舉重、忍受競技運動傷害，仍保持樂觀正面。</li>
+              <li>將比賽獎金捐給醫院，並說出助人不用等很有成就的名言。</li>
+            </ul>
+          </div>
+          <div class="compare-col col-direct">
+            <h3 class="branch-heading">💃 直接經驗（作者毛容文的親身經歷）</h3>
+            <ul class="branch-list">
+              <li>140 公斤的重量「足足有四個我這麼重」（用自己的體重對比）。</li>
+              <li>從二年級開始練舞，過程相當辛苦，常常在練習時偷哭。</li>
+              <li>無論成功或失敗，總有家人、老師在背後支持，重新獲得勇氣。</li>
+              <li>期許自己保有勇氣面對學習與練舞困難，成為有愛心的人。</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="praise-toggle-box">
+          <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-md);">
+            <h3 class="branch-heading">💬 本課教點：學會「真誠讚美」與「合宜回應」</h3>
+            <button type="button" id="btn-praise-mode" class="btn btn-secondary" onclick="togglePraiseDemo()">🔄 切換比較：真誠讚美 vs 空洞讚美</button>
+          </div>
+          <div id="praise-demo-content" class="quote-box">
+            <strong>✅ 真誠具體的讚美（毛容文示範）：</strong>說出具體事實（體重不到 60 公斤卻舉起 140 公斤、忍受傷害不放棄、捐獎金助人）＋ 說出對自己的鼓舞（讓我有勇氣面對練舞困難），讓對方感受到被真正理解與肯定！
+          </div>
+        </div>
+      </section>
+    </section>
+
+    <footer class="source-footer">
+      內容嚴格依據國語文教材《第五課 高舉臺灣之光》（lesson05.pdf）編製・支援離線學習與作答進度儲存
+    </footer>
+  </div>
+
+  <api-shim></api-shim>
+  <script>
+    /* ==================== DATA (Using backticks per defensive JS) ==================== */
+    const PARAGRAPHS = [
+      {
+        num: 1,
+        title: `第 1 自然段`,
+        role: `自我介紹`,
+        text: `您好，我是就讀平樂國小四年級的毛容文。`,
+        summary: `寫信人毛容文先禮貌問候收信人，並清楚自我介紹自己的學校（平樂國小）與年級（四年級）。`,
+        rhetoric: `寫信禮貌起手式：先問候「您好」，再介紹自己的身分，讓收信人認識自己。`
+      },
+      {
+        num: 2,
+        title: `第 2 自然段`,
+        role: `寫信緣由與佩服`,
+        text: `國語課時，老師要我們寫信給心中最欣賞的人。我想了很久，決定將這封信寄給您。您雖然個子小，卻有著大大的力量，克服種種困難，成為舉重國手。您勇於挑戰自我，努力為臺灣爭光，讓我佩服不已。`,
+        summary: `說明寫信原因是國語課老師要大家寫信給最欣賞的人；並讚美郭婞淳雖個子小卻有大大力量，克服困難成為舉重國手、為臺灣爭光。`,
+        rhetoric: `句型「雖然……卻……」轉折複句；修辭「映襯」（「個子小」對比「大大的力量」）。`
+      },
+      {
+        num: 3,
+        title: `第 3 自然段`,
+        role: `破紀錄的震驚`,
+        text: `當我看到體重不到六十公斤的您，在世界舉重比賽打破世界紀錄時，心中非常震驚。一百四十公斤的重量，足足有四個我這麼重，實在想不到有誰可以一口氣舉起，但您居然做到了！`,
+        summary: `描述看到體重不到六十公斤的郭婞淳一口氣舉起一百四十公斤（相當於四個作者的重量）、打破世界紀錄時的震驚與驚嘆。`,
+        rhetoric: `具體數字對比（60 公斤 vs 140 公斤 ＝ 四個我），讓讀者立刻感受到舉重成就的不可思議。`
+      },
+      {
+        num: 4,
+        title: `第 4 自然段`,
+        role: `汗水努力與鼓舞`,
+        text: `一開始，我以為您從小就是個大力士。讀完您的故事後，才知道原來這些成就，都是用無數的汗水和淚水換來的。舉重時，您要竭盡全力，不斷練習，還得忍受競技運動帶來的傷害。然而，您始終保持樂觀正面的想法，不輕言放棄，樂於接受挑戰。這樣的精神鼓舞了我。`,
+        summary: `讀完郭婞淳的故事後，明白她的成就並非天生，而是用無數汗水、淚水與忍受傷害換來的；她樂觀正面、不輕言放棄的精神深深鼓舞了作者。`,
+        rhetoric: `句型「……然而……」轉折複句；先寫原本誤解，再揭示背後努力，轉折有力。`
+      },
+      {
+        num: 5,
+        title: `第 5 自然段`,
+        role: `練舞經驗的共鳴`,
+        text: `我從二年級開始練舞，過程相當辛苦，所以常常在練習時偷哭。幸好，我和您一樣，無論成功或失敗，總有家人、老師在背後支持，讓我又有了努力下去的勇氣。`,
+        summary: `作者分享自己從二年級開始練舞的辛苦經歷，與郭婞淳產生共同經驗連結——因為有家人和老師在背後支持，而擁有繼續努力的勇氣。`,
+        rhetoric: `句型「無論……總有……」條件複句；直接經驗分享，建立「雙向同理對話」。`
+      },
+      {
+        num: 6,
+        title: `第 6 自然段`,
+        role: `捐款名言與期許`,
+        text: `記得您把獎金捐給醫院時說：「我們不用很有成就才能幫助別人，即使我的能力只能影響到一小部分的人，也可以去做。」我希望自己跟您一樣，除了保有勇氣面對學習及練舞時的困難，也希望成為有愛心的人，為人們舉起一道溫暖的光。`,
+        summary: `引述郭婞淳捐獎金給醫院時說過的話，表達作者對自己的期許：除了保有勇氣面對困難，也要成為有愛心的人，為人們舉起一道溫暖的光。`,
+        rhetoric: `修辭「引用」、「並列複句（除了……也……）」、「轉化（以虛擬實）」與「雙關（舉起一道溫暖的光）」。`
+      },
+      {
+        num: 7,
+        title: `第 7 自然段`,
+        role: `結尾讚美與敬祝`,
+        text: `在我心中，您是令人驕傲的臺灣之光！敬祝`,
+        summary: `在信末真誠讚美郭婞淳是令人驕傲的臺灣之光，並接上書信結尾的祝福語「敬祝」。`,
+        rhetoric: `首尾呼應課文標題《高舉臺灣之光》，用簡短有力的讚歎收束全信。`
+      }
+    ];
+
+    const MEANING_SEGMENTS = [
+      {
+        id: `m1`,
+        label: `第一意義段`,
+        roleHint: `【起】以人引入・表明寫信目的`,
+        correctRange: `第 1～2 自然段`,
+        correctSummary: `作者寫信給心中最欣賞的人郭婞淳，她挑戰自我的精神和表現，讓作者佩服。`,
+        explain: `第 1 段自我介紹，第 2 段交代老師出寫信作業並讚美郭婞淳克服困難、挑戰自我，兩段合起來構成書信的「開頭引入與寫信緣由」。`
+      },
+      {
+        id: `m2`,
+        label: `第二意義段`,
+        roleHint: `【承】事蹟敘述・努力與精神感召`,
+        correctRange: `第 3～4 自然段`,
+        correctSummary: `作者看到郭婞淳在舉重比賽打破世界紀錄，感到震驚，在讀完郭婞淳的故事後，受到鼓舞。`,
+        explain: `第 3 段寫看到打破 140 公斤世界紀錄的震驚，第 4 段寫讀完故事後了解背後的汗水與傷痛並受到樂觀精神鼓舞，皆圍繞郭婞淳的「賽場表現與奮鬥故事」。`
+      },
+      {
+        id: `m3`,
+        label: `第三意義段`,
+        roleHint: `【轉】自身經驗・雙向同理共鳴`,
+        correctRange: `第 5 自然段`,
+        correctSummary: `作者從小練舞，和郭姐姐有同樣辛苦的經歷：雖然過程辛苦，但有家人、老師的支持，讓他有再努力的勇氣。`,
+        explain: `第 5 段從郭婞淳的故事轉回作者自己的生活經驗（二年級練舞偷哭、獲得家人老師支持），形成雙向同理連結，因此獨立成為一個意義段。`
+      },
+      {
+        id: `m4`,
+        label: `第四意義段`,
+        roleHint: `【昇華】引用善行・自我期許`,
+        correctRange: `第 6 自然段`,
+        correctSummary: `郭婞淳把獎金捐給醫院，作者希望跟她一樣，成為有勇氣、有愛心的人。`,
+        explain: `第 6 段從「勇氣」延伸到「愛心」，先引述郭婞淳捐獎金的名言，再寫出作者的兩大自我期許，主題明確且完整。`
+      },
+      {
+        id: `m5`,
+        label: `第五意義段`,
+        roleHint: `【合】結尾讚美・臺灣之光`,
+        correctRange: `第 7 自然段`,
+        correctSummary: `郭婞淳姐姐是令人驕傲的臺灣之光。`,
+        explain: `第 7 段是信末的總結讚美與祝福起頭，點出「令人驕傲的臺灣之光」，圓滿呼應標題。`
+      }
+    ];
+
+    const RANGE_OPTIONS = [
+      `第 1～2 自然段`,
+      `第 3～4 自然段`,
+      `第 5 自然段`,
+      `第 6 自然段`,
+      `第 7 自然段`
+    ];
+
+    const SUMMARY_OPTIONS = [
+      `作者從小練舞，和郭姐姐有同樣辛苦的經歷：雖然過程辛苦，但有家人、老師的支持，讓他有再努力的勇氣。`,
+      `郭婞淳姐姐是令人驕傲的臺灣之光。`,
+      `作者寫信給心中最欣賞的人郭婞淳，她挑戰自我的精神和表現，讓作者佩服。`,
+      `郭婞淳把獎金捐給醫院，作者希望跟她一樣，成為有勇氣、有愛心的人。`,
+      `作者看到郭婞淳在舉重比賽打破世界紀錄，感到震驚，在讀完郭婞淳的故事後，受到鼓舞。`
+    ];
+
+    /* 16 PIRLS Questions: 4 per level, exact 4A / 4B / 4C / 4D distribution */
+    const QUIZ_QUESTIONS = [
+      /* Level 1: 提取訊息 (Q1-Q4) -> A, C, B, D */
+      {
+        id: 1,
+        level: `提取訊息`,
+        levelClass: `pirls-l1`,
+        prompt: `這封信的「寄件人」和「收件人」分別是誰？`,
+        options: [
+          `寄件人是平樂國小四年級的毛容文；收件人是郭婞淳姐姐`,
+          `寄件人是郭婞淳姐姐；收件人是平樂國小四年級的毛容文`,
+          `寄件人是平樂國小的國語老師；收件人是郭婞淳姐姐`,
+          `寄件人是毛容文的舞伴；收件人是平樂國小的老師`
+        ],
+        answer: 0,
+        source: `稱謂、第 1 自然段與信末署名`,
+        explain: `信的開頭稱呼「親愛的郭婞淳姐姐」，第 1 自然段自我介紹「我是就讀平樂國小四年級的毛容文」，信末署名「您的小舉重迷毛容文敬上」，因此寄件人是毛容文，收件人是郭婞淳。`
+      },
+      {
+        id: 2,
+        level: `提取訊息`,
+        levelClass: `pirls-l1`,
+        prompt: `毛容文看到郭婞淳姐姐在世界舉重比賽打破世界紀錄時，郭姐姐舉起了多重的重量？這大約是幾個作者的體重？`,
+        options: [
+          `一百公斤，大約是三個作者的體重`,
+          `一百二十公斤，大約是五個作者的體重`,
+          `一百四十公斤，足足有四個作者這麼重`,
+          `一百六十公斤，大約是兩個作者的體重`
+        ],
+        answer: 2,
+        source: `第 3 自然段`,
+        explain: `第 3 自然段明確提到：「當我看到體重不到六十公斤的您，在世界舉重比賽打破世界紀錄時，心中非常震驚。一百四十公斤的重量，足足有四個我這麼重」。`
+      },
+      {
+        id: 3,
+        level: `提取訊息`,
+        levelClass: `pirls-l1`,
+        prompt: `根據課文，毛容文從幾年級開始練舞？她能堅持練舞下去的重要原因是什麼？`,
+        options: [
+          `一年級開始練舞；因為比賽獎金很豐富`,
+          `二年級開始練舞；因為有家人和老師在背後支持`,
+          `三年級開始練舞；因為想跟同學一起上臺表演`,
+          `四年級開始練舞；因為讀了郭婞淳的故事才開始學舞`
+        ],
+        answer: 1,
+        source: `第 5 自然段`,
+        explain: `第 5 自然段寫道：「我從二年級開始練舞，過程相當辛苦，所以常常在練習時偷哭。幸好，我和您一樣，無論成功或失敗，總有家人、老師在背後支持，讓我又有了努力下去的勇氣。」`
+      },
+      {
+        id: 4,
+        level: `提取訊息`,
+        levelClass: `pirls-l1`,
+        prompt: `郭婞淳把獎金捐給醫院時，曾說過什麼話來表達她助人的想法？`,
+        options: [
+          `只要成為世界冠軍，就一定能幫助所有人`,
+          `舉重選手的任務就是多賺獎金捐給學校`,
+          `先把自己的身體練壯，等退休後再來做公益`,
+          `我們不用很有成就才能幫助別人，即使能力只能影響到一小部分的人，也可以去做`
+        ],
+        answer: 3,
+        source: `第 6 自然段`,
+        explain: `第 6 自然段引用了郭婞淳說過的話：「我們不用很有成就才能幫助別人，即使我的能力只能影響到一小部分的人，也可以去做。」`
+      },
+
+      /* Level 2: 推論訊息 (Q5-Q8) -> B, A, D, C */
+      {
+        id: 5,
+        level: `推論訊息`,
+        levelClass: `pirls-l2`,
+        prompt: `作者在信中提到「您雖然個子小，卻有著大大的力量」，這句話想凸顯郭婞淳姐姐的什麼特色？`,
+        options: [
+          `她從小就吃得很多，所以力氣比同齡的小朋友大`,
+          `她的身材雖然嬌小，卻能克服困難、爆發驚人的舉重實力為臺灣爭光`,
+          `她只適合參加體重較輕的組別，不需要太辛苦練習`,
+          `她的身高雖然不高，但跑步速度比一般人還要快`
+        ],
+        answer: 1,
+        source: `第 2 自然段`,
+        explain: `第 2 自然段用「雖然……卻……」轉折複句與「小、大大」映襯，凸顯郭婞淳雖然外型嬌小，卻能克服種種困難成為舉重國手，展現驚人的力量與挑戰精神。`
+      },
+      {
+        id: 6,
+        level: `推論訊息`,
+        levelClass: `pirls-l2`,
+        prompt: `一開始作者以為郭婞淳「從小就是個大力士」，讀完她的故事後才明白事實並非如此。作者這樣寫想傳達什麼道理？`,
+        options: [
+          `郭婞淳的成就並非與生俱來，而是靠無數汗水、淚水與不輕言放棄換來的`,
+          `只要多看別人的故事，不需要親自練習也能成為大力士`,
+          `舉重是一項完全不會受傷、輕鬆有趣的競技運動`,
+          `只有天生力氣大的人，才適合學習體育運動`
+        ],
+        answer: 0,
+        source: `第 4 自然段`,
+        explain: `第 4 自然段先破除「天生大力士」的誤會，再說明她的成就是靠無數汗水、淚水、不斷練習與忍受運動傷害換來的，強調後天努力的可貴。`
+      },
+      {
+        id: 7,
+        level: `推論訊息`,
+        levelClass: `pirls-l2`,
+        prompt: `毛容文在信中提到：「讀完您的故事後，才知道……。」依據生活常識與課文提示，作者最可能透過哪些管道得知郭婞淳的故事？`,
+        options: [
+          `郭婞淳親自到平樂國小一對一教她舉重`,
+          `自己憑空猜想或做夢夢到的情節`,
+          `數學課本裡的計算應用題`,
+          `雜誌、網路新聞報導、運動專題影片或人物專訪介紹`
+        ],
+        answer: 3,
+        source: `第 4 自然段`,
+        explain: `毛容文與郭婞淳原本素不相識，因此她主要是透過雜誌、網路新聞報導、運動專題影片或網路人物專訪等「間接經驗」來了解郭婞淳的奮鬥故事。`
+      },
+      {
+        id: 8,
+        level: `推論訊息`,
+        levelClass: `pirls-l2`,
+        prompt: `作者認為自己和郭婞淳姐姐一樣「無論成功或失敗，總有家人、老師在背後支持」。這句話在信中發揮了什麼作用？`,
+        options: [
+          `證明作者的舞蹈比賽成績比郭婞淳的舉重成績還要好`,
+          `抱怨家人和老師對練習的要求太嚴格，害她常常偷哭`,
+          `透過自身練舞的相似經歷與郭婞淳產生同理共鳴，拉近彼此距離`,
+          `說明作者打算放棄練舞，改去參加舉重隊`
+        ],
+        answer: 2,
+        source: `第 5 自然段`,
+        explain: `第 5 自然段穿插作者自己練舞的辛苦過程與師長家人的支持，與郭婞淳的經歷產生共同經驗連結，建立雙向的同理對話。`
+      },
+
+      /* Level 3: 詮釋整合 (Q9-Q12) -> C, A, D, B */
+      {
+        id: 9,
+        level: `詮釋整合`,
+        levelClass: `pirls-l3`,
+        prompt: `綜合第 2 到第 4 自然段的內容，郭婞淳姐姐展現了哪些值得大家學習的人格特質？`,
+        options: [
+          `驕傲自大、遇到受傷就立刻退賽休息`,
+          `只注重比賽獎金、不喜歡跟別人分享心得`,
+          `勇於挑戰自我、不畏挫折與傷害、始終樂觀正面且不輕言放棄`,
+          `天生神力、從來不需要忍受練習的辛苦`
+        ],
+        answer: 2,
+        source: `第 2、3、4 自然段`,
+        explain: `整合第 2 至 4 段可知，郭婞淳勇於挑戰自我、為臺灣爭光，面對訓練艱辛與運動傷害時始終保持樂觀正面、不輕言放棄、樂於接受挑戰。`
+      },
+      {
+        id: 10,
+        level: `詮釋整合`,
+        levelClass: `pirls-l3`,
+        prompt: `第 6 自然段寫道：「為人們舉起一道溫暖的光。」這句話在寫作手法上具有什麼巧妙的雙關意義？`,
+        options: [
+          `既呼應郭婞淳在賽場上「舉起」槓鈴，也象徵她捐款助人，如同舉起帶來溫暖的愛心之光`,
+          `表示舉重比賽的場地燈光太暗，需要選手幫忙拿手電筒照明`,
+          `形容作者練舞的舞臺燈光非常刺眼，讓人感覺很溫暖`,
+          `說明醫院夜晚需要開燈，才能讓救護車順利開進急診室`
+        ],
+        answer: 0,
+        source: `第 6 自然段`,
+        explain: `這裡同時運用了「雙關」與「轉化（以虛擬實）」：既指郭婞淳在舉重場上舉起槓鈴，也比喻她捐獎金幫助醫院的愛心行動，彷彿為人們舉起一道溫暖的光。`
+      },
+      {
+        id: 11,
+        level: `詮釋整合`,
+        levelClass: `pirls-l3`,
+        prompt: `從第 1 至第 7 自然段的整封信來看，作者為什麼在信末特別讚美郭婞淳是「令人驕傲的臺灣之光」？`,
+        options: [
+          `因為郭婞淳曾經寫過一篇得獎的國語作文`,
+          `因為郭婞淳的體重不到六十公斤，體型非常輕盈`,
+          `因為郭婞淳有教過毛容文怎麼練舞`,
+          `因為她不僅在世界舉重賽打破紀錄、揚名國際，更具有不懈挑戰與捐款助人的高尚精神`
+        ],
+        answer: 3,
+        source: `第 2、3、4、6、7 自然段`,
+        explain: `郭婞淳在世界舉重比賽打破紀錄為國爭光，加上她面對挫折不屈不撓的樂觀精神，以及捐贈獎金助人的善行，內外兼具，是值得學習的典範。`
+      },
+      {
+        id: 12,
+        level: `詮釋整合`,
+        levelClass: `pirls-l3`,
+        prompt: `在習作「找材料，寫人物」的分類中，下列哪一項屬於作者自己的「直接經驗」，而非從書本或網路得來的「間接經驗」？`,
+        options: [
+          `郭婞淳體重不到六十公斤卻打破世界紀錄`,
+          `作者從二年級開始練舞，辛苦時偷哭卻有家人老師支持`,
+          `郭婞淳忍受競技運動傷害，每天不斷練習舉重`,
+          `郭婞淳將比賽獎金捐贈給醫院幫助需要的人`
+        ],
+        answer: 1,
+        source: `第 3、4、5、6 自然段`,
+        explain: `郭婞淳打破紀錄、訓練過程與捐獎金的事蹟，是作者從書本、報導或影片讀到的「間接經驗」；自己從二年級練舞並受到師長家人支持，才是親身經歷的「直接經驗」。`
+      },
+
+      /* Level 4: 比較評估 (Q13-Q16) -> A, D, B, C */
+      {
+        id: 13,
+        level: `比較評估`,
+        levelClass: `pirls-l4`,
+        prompt: `本課標題訂為《高舉臺灣之光》，你認為「高舉」和課文內容有什麼最巧妙的關聯？`,
+        options: [
+          `「高舉」一方面切合郭婞淳「舉重」的專業項目，另一方面也象徵高舉她勇敢與愛心的精神典範`,
+          `「高舉」是指作者在國語課上高舉雙手搶著回答老師的問題`,
+          `「高舉」是指練舞時必須把雙手舉高，動作才會優美`,
+          `「高舉」只是為了讓標題字數變成五個字，沒有特別含義`
+        ],
+        answer: 0,
+        source: `課文標題、第 2、3、6、7 自然段`,
+        explain: `郭婞淳專注於體壇的「舉重」競賽並揚名國際，同時她把獎金捐給醫院的善舉也彷彿「舉起一道溫暖的光」，標題一語雙關，非常貼切。`
+      },
+      {
+        id: 14,
+        level: `比較評估`,
+        levelClass: `pirls-l4`,
+        prompt: `比較課文中出現的複句類型，下列哪一句最適合用來「表達條件不變，結果都一樣」的語氣（條件複句）？`,
+        options: [
+          `您雖然個子小，卻有著大大的力量，克服種種困難。`,
+          `您得忍受運動傷害。然而，您始終保持樂觀正面的想法。`,
+          `除了保有勇氣面對困難，也希望成為有愛心的人。`,
+          `無論成功或失敗，總有家人、老師在背後支持。`
+        ],
+        answer: 3,
+        source: `第 2、4、5、6 自然段`,
+        explain: `「雖然……卻……」和「……然而……」是轉折複句；「除了……也……」是並列複句；只有第 5 段的「無論……總有……」是條件複句，表示任何條件下都會有相同結果。`
+      },
+      {
+        id: 15,
+        level: `比較評估`,
+        levelClass: `pirls-l4`,
+        prompt: `本課教學重點強調「學會真誠讚美別人」。在毛容文的信中，哪一種讚美方式最能讓收信人感到真誠又受到尊重？`,
+        options: [
+          `只寫「你好棒、你好厲害」，不說明任何具體原因`,
+          `舉出打破紀錄、克服傷痛、捐款助人等具體事蹟，並分享自己如何受到鼓舞`,
+          `拿郭婞淳去跟其他選手比較，批評別人不如她`,
+          `誇張地稱讚她從小都不必練習就能拿金牌`
+        ],
+        answer: 1,
+        source: `第 2～6 自然段`,
+        explain: `真誠的讚美要有具體事蹟作為根據，並表達對方帶給自己的正向影響；毛容文具體說出破紀錄、忍受傷害與捐款事蹟，並分享自己練舞的感動，顯得誠懇動人。`
+      },
+      {
+        id: 16,
+        level: `比較評估`,
+        levelClass: `pirls-l4`,
+        prompt: `如果你也是平樂國小四年級的學生，讀完這篇書信並想以「高舉臺灣之光」的精神寫信給自己欣賞的人，下列哪一項做法最符合本課的寫作結構？`,
+        options: [
+          `全篇只抄寫網路百科全書的資料，不寫自己的想法`,
+          `不寫稱呼和日期，直接列出十個對方的優點`,
+          `先自我介紹並說明寫信目的，再結合對方事蹟與自身經驗，最後寫出自我期許與祝福`,
+          `先抱怨自己學習有多累，最後才順便提到收信人的名字`
+        ],
+        answer: 2,
+        source: `全課（第 1～7 自然段與書信格式）`,
+        explain: `本課為標準書信應用文，完整包含稱謂、正文（以人引入 ➔ 人物事蹟 ➔ 同理經驗 ➔ 期許讚美）、祝福語、署名與日期，是最值得效法的書信寫作結構。`
+      }
+    ];
+
+    /* ==================== STATE ==================== */
+    const APP_STATE = {
+      activeModule: `mod1`,
+      flippedParas: {},
+      matchSelections: {},
+      matchChecked: false,
+      quizAnswers: {},
+      quizFilter: `all`,
+      quizBestScore: null
+    };
+
+    let praiseModeSincere = true;
+
+    /* ==================== INIT & PERSISTENCE ==================== */
+    async function initApp() {
+      renderParagraphCards();
+      renderMatchingRows();
+      renderQuizQuestions();
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+        try {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === `object`) {
+            restoreAppState(saved);
+          }
+        } catch (err) {
+          /* Safe offline fallback */
+        }
+      }
+
+      updateHeaderStats();
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    async function persistState() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+        try {
+          await window.notebookAppApi.setAppState({
+            activeModule: APP_STATE.activeModule,
+            flippedParas: APP_STATE.flippedParas,
+            matchSelections: APP_STATE.matchSelections,
+            matchChecked: APP_STATE.matchChecked,
+            quizAnswers: APP_STATE.quizAnswers,
+            quizFilter: APP_STATE.quizFilter,
+            quizBestScore: APP_STATE.quizBestScore
+          });
+        } catch (err) {
+          /* Ignore storage errors offline */
+        }
+      }
+    }
+
+    function restoreAppState(saved) {
+      if (saved.activeModule && [`mod1`, `mod2`, `mod3`].includes(saved.activeModule)) {
+        switchModule(saved.activeModule, true);
+      }
+      if (saved.flippedParas && typeof saved.flippedParas === `object`) {
+        APP_STATE.flippedParas = saved.flippedParas;
+        Object.keys(APP_STATE.flippedParas).forEach(function(numStr) {
+          if (APP_STATE.flippedParas[numStr]) {
+            setParagraphCardState(Number(numStr), true);
+          }
+        });
+      }
+      if (saved.matchSelections && typeof saved.matchSelections === `object`) {
+        APP_STATE.matchSelections = saved.matchSelections;
+        MEANING_SEGMENTS.forEach(function(seg) {
+          const sel = APP_STATE.matchSelections[seg.id];
+          const rangeEl = document.querySelector(`[data-match-range="${seg.id}"]`);
+          const sumEl = document.querySelector(`[data-match-summary="${seg.id}"]`);
+          if (rangeEl && sel && sel.range) rangeEl.value = sel.range;
+          if (sumEl && sel && sel.summary) sumEl.value = sel.summary;
+        });
+        if (saved.matchChecked) {
+          checkMeaningMatches(true);
+        }
+      }
+      if (saved.quizAnswers && typeof saved.quizAnswers === `object`) {
+        APP_STATE.quizAnswers = saved.quizAnswers;
+        Object.keys(APP_STATE.quizAnswers).forEach(function(qidStr) {
+          const qid = Number(qidStr);
+          const optIdx = APP_STATE.quizAnswers[qidStr];
+          if (typeof optIdx === `number`) {
+            applyQuizAnswerUI(qid, optIdx);
+          }
+        });
+      }
+      if (saved.quizFilter) {
+        filterQuiz(saved.quizFilter, true);
+      }
+      if (typeof saved.quizBestScore === `number`) {
+        APP_STATE.quizBestScore = saved.quizBestScore;
+      }
+    }
+
+    /* ==================== NAVIGATION & DIRECTORY ==================== */
+    function toggleDirectory() {
+      const drawer = document.getElementById(`directory-drawer`);
+      const btn = document.getElementById(`btn-home-directory`);
+      if (!drawer || !btn) return;
+      const isHidden = drawer.hasAttribute(`hidden`);
+      if (isHidden) {
+        drawer.removeAttribute(`hidden`);
+        btn.setAttribute(`aria-expanded`, `true`);
+      } else {
+        drawer.setAttribute(`hidden`, ``);
+        btn.setAttribute(`aria-expanded`, `false`);
+      }
+    }
+
+    function jumpToModule(modId) {
+      switchModule(modId);
+      const drawer = document.getElementById(`directory-drawer`);
+      const btn = document.getElementById(`btn-home-directory`);
+      if (drawer) drawer.setAttribute(`hidden`, ``);
+      if (btn) btn.setAttribute(`aria-expanded`, `false`);
+    }
+
+    function switchModule(modId, skipPersist) {
+      APP_STATE.activeModule = modId;
+      [`mod1`, `mod2`, `mod3`].forEach(function(id) {
+        const tab = document.getElementById(`tab-${id}`);
+        const panel = document.getElementById(`panel-${id}`);
+        if (tab) tab.setAttribute(`aria-selected`, id === modId ? `true` : `false`);
+        if (panel) {
+          if (id === modId) panel.classList.add(`is-active`);
+          else panel.classList.remove(`is-active`);
+        }
+      });
+      if (!skipPersist) persistState();
+    }
+
+    function updateHeaderStats() {
+      const paraEl = document.getElementById(`stat-para-count`);
+      const flippedCount = Object.values(APP_STATE.flippedParas).filter(Boolean).length;
+      if (paraEl) paraEl.textContent = String(flippedCount);
+
+      const qAnsweredEl = document.getElementById(`quiz-answered-count`);
+      const answeredCount = Object.keys(APP_STATE.quizAnswers).length;
+      if (qAnsweredEl) qAnsweredEl.textContent = String(answeredCount);
+
+      const bestEl = document.getElementById(`stat-quiz-best`);
+      if (bestEl) {
+        bestEl.textContent = typeof APP_STATE.quizBestScore === `number`
+          ? `${APP_STATE.quizBestScore} 分`
+          : `尚未計分`;
+      }
+    }
+
+    /* ==================== MODULE 1A: PARAGRAPHS ==================== */
+    function renderParagraphCards() {
+      const container = document.getElementById(`para-grid`);
+      if (!container) return;
+      container.innerHTML = PARAGRAPHS.map(function(p) {
+        return `
+          <article class="para-card" data-para-card="${p.num}">
+            <div style="display: grid; gap: var(--space-sm);">
+              <div class="para-card-top">
+                <span class="brick-num-badge">🧱 ${p.title}</span>
+                <span class="para-role-chip">${p.role}</span>
+              </div>
+              <p class="para-original">${p.text}</p>
+            </div>
+            <div style="display: grid; gap: var(--space-sm);">
+              <div class="para-answer-box" data-para-answer="${p.num}" hidden>
+                <span class="para-answer-label">💡 核心大意</span>
+                <p class="para-answer-text">${p.summary}</p>
+                <p class="para-rhetoric-note">📌 重點提示：${p.rhetoric}</p>
+              </div>
+              <button type="button" class="btn btn-outline para-toggle-btn" data-para-btn="${p.num}" aria-expanded="false" onclick="toggleParagraph(${p.num})">
+                ✨ 點擊展開核心大意
+              </button>
+            </div>
+          </article>
+        `;
+      }).join(``);
+    }
+
+    function setParagraphCardState(num, open) {
+      const card = document.querySelector(`[data-para-card="${num}"]`);
+      const ans = document.querySelector(`[data-para-answer="${num}"]`);
+      const btn = document.querySelector(`[data-para-btn="${num}"]`);
+      if (!card || !ans || !btn) return;
+      if (open) {
+        card.classList.add(`is-flipped`);
+        ans.removeAttribute(`hidden`);
+        btn.setAttribute(`aria-expanded`, `true`);
+        btn.textContent = `🔼 收合核心大意（已複習）`;
+      } else {
+        card.classList.remove(`is-flipped`);
+        ans.setAttribute(`hidden`, ``);
+        btn.setAttribute(`aria-expanded`, `false`);
+        btn.textContent = `✨ 點擊展開核心大意`;
+      }
+    }
+
+    function toggleParagraph(num) {
+      const isOpen = Boolean(APP_STATE.flippedParas[num]);
+      const next = !isOpen;
+      APP_STATE.flippedParas[num] = next;
+      setParagraphCardState(num, next);
+      updateHeaderStats();
+      persistState();
+    }
+
+    function toggleAllParagraphs(open) {
+      PARAGRAPHS.forEach(function(p) {
+        APP_STATE.flippedParas[p.num] = open;
+        setParagraphCardState(p.num, open);
+      });
+      updateHeaderStats();
+      persistState();
+    }
+
+    /* ==================== MODULE 1B: MEANING SEGMENTS ==================== */
+    function renderMatchingRows() {
+      const list = document.getElementById(`matching-list`);
+      if (!list) return;
+
+      const rangeOptsHtml = [`<option value="">請選擇自然段範圍…</option>`]
+        .concat(RANGE_OPTIONS.map(function(r) { return `<option value="${r}">${r}</option>`; }))
+        .join(``);
+
+      const summaryOptsHtml = [`<option value="">請選擇段落主旨大意…</option>`]
+        .concat(SUMMARY_OPTIONS.map(function(s) { return `<option value="${s}">${s}</option>`; }))
+        .join(``);
+
+      list.innerHTML = MEANING_SEGMENTS.map(function(seg) {
+        return `
+          <div class="match-row" data-match-row="${seg.id}">
+            <div class="match-row-head">
+              <span class="match-badge">🧩 ${seg.label}</span>
+              <span class="match-hint-tag">${seg.roleHint}</span>
+            </div>
+            <div class="match-controls">
+              <div class="field-group">
+                <label class="field-label" for="sel-range-${seg.id}">自然段範圍</label>
+                <select id="sel-range-${seg.id}" class="brick-select" data-match-range="${seg.id}" onchange="saveMatchSelection('${seg.id}')">
+                  ${rangeOptsHtml}
+                </select>
+              </div>
+              <div class="field-group">
+                <label class="field-label" for="sel-sum-${seg.id}">意義段主旨大意</label>
+                <select id="sel-sum-${seg.id}" class="brick-select" data-match-summary="${seg.id}" onchange="saveMatchSelection('${seg.id}')">
+                  ${summaryOptsHtml}
+                </select>
+              </div>
+            </div>
+            <div class="match-feedback" data-match-fb="${seg.id}" hidden></div>
+          </div>
+        `;
+      }).join(``);
+    }
+
+    function saveMatchSelection(segId) {
+      const rangeEl = document.querySelector(`[data-match-range="${segId}"]`);
+      const sumEl = document.querySelector(`[data-match-summary="${segId}"]`);
+      APP_STATE.matchSelections[segId] = {
+        range: rangeEl ? rangeEl.value : ``,
+        summary: sumEl ? sumEl.value : ``
+      };
+      persistState();
+    }
+
+    function checkMeaningMatches(skipPersist) {
+      let correctCount = 0;
+      let missingCount = 0;
+
+      MEANING_SEGMENTS.forEach(function(seg) {
+        const row = document.querySelector(`[data-match-row="${seg.id}"]`);
+        const rangeEl = document.querySelector(`[data-match-range="${seg.id}"]`);
+        const sumEl = document.querySelector(`[data-match-summary="${seg.id}"]`);
+        const fb = document.querySelector(`[data-match-fb="${seg.id}"]`);
+        if (!row || !rangeEl || !sumEl || !fb) return;
+
+        const chosenRange = rangeEl.value;
+        const chosenSum = sumEl.value;
+        if (!chosenRange || !chosenSum) missingCount += 1;
+
+        const isRangeOk = chosenRange === seg.correctRange;
+        const isSumOk = chosenSum === seg.correctSummary;
+        const allOk = isRangeOk && isSumOk;
+
+        row.classList.remove(`is-correct`, `is-wrong`);
+        row.classList.add(allOk ? `is-correct` : `is-wrong`);
+
+        if (allOk) {
+          correctCount += 1;
+          fb.innerHTML = `<strong>✅ 完全正確！</strong>（${seg.correctRange}）<br>📖 解析：${seg.explain}`;
+        } else {
+          const rangeNote = isRangeOk ? `自然段範圍正確` : `正確範圍應為「${seg.correctRange}」`;
+          const sumNote = isSumOk ? `主旨大意正確` : `正確主旨應為「${seg.correctSummary}」`;
+          fb.innerHTML = `<strong>❌ 再檢查看看：</strong>${rangeNote}；${sumNote}。<br>📖 解析：${seg.explain}`;
+        }
+        fb.removeAttribute(`hidden`);
+      });
+
+      const banner = document.getElementById(`match-summary`);
+      if (banner) {
+        banner.removeAttribute(`hidden`);
+        if (correctCount === 5) {
+          banner.textContent = `🎉 太棒了！5 個意義段全部配對正確（5 / 5），你完全掌握了課文脈絡！`;
+        } else if (missingCount > 0) {
+          banner.textContent = `💡 目前答對 ${correctCount} / 5 個意義段（還有 ${missingCount} 題未選滿），請參考上方解析修正後再挑戰！`;
+        } else {
+          banner.textContent = `💪 目前答對 ${correctCount} / 5 個意義段，看看每段的詳細解析，調整看看吧！`;
+        }
+      }
+
+      const matchStat = document.getElementById(`stat-match-score`);
+      if (matchStat) matchStat.textContent = `${correctCount} / 5`;
+
+      APP_STATE.matchChecked = true;
+      if (!skipPersist) persistState();
+    }
+
+    function resetMeaningMatches() {
+      APP_STATE.matchSelections = {};
+      APP_STATE.matchChecked = false;
+      MEANING_SEGMENTS.forEach(function(seg) {
+        const row = document.querySelector(`[data-match-row="${seg.id}"]`);
+        const rangeEl = document.querySelector(`[data-match-range="${seg.id}"]`);
+        const sumEl = document.querySelector(`[data-match-summary="${seg.id}"]`);
+        const fb = document.querySelector(`[data-match-fb="${seg.id}"]`);
+        if (row) row.classList.remove(`is-correct`, `is-wrong`);
+        if (rangeEl) rangeEl.value = ``;
+        if (sumEl) sumEl.value = ``;
+        if (fb) {
+          fb.setAttribute(`hidden`, ``);
+          fb.innerHTML = ``;
+        }
+      });
+      const banner = document.getElementById(`match-summary`);
+      if (banner) banner.setAttribute(`hidden`, ``);
+      const matchStat = document.getElementById(`stat-match-score`);
+      if (matchStat) matchStat.textContent = `未檢查`;
+      persistState();
+    }
+
+    /* ==================== MODULE 2: 16-QUESTION PIRLS QUIZ ==================== */
+    function renderQuizQuestions() {
+      const container = document.getElementById(`quiz-list`);
+      if (!container) return;
+      const letters = [`A`, `B`, `C`, `D`];
+
+      container.innerHTML = QUIZ_QUESTIONS.map(function(q) {
+        const optsHtml = q.options.map(function(optText, idx) {
+          return `
+            <button type="button" class="option-btn" data-q-opt="${q.id}-${idx}" onclick="selectQuizOption(${q.id}, ${idx})">
+              <span class="option-letter">${letters[idx]}</span>
+              <span>${optText}</span>
+            </button>
+          `;
+        }).join(``);
+
+        return `
+          <article class="q-card" data-q-card="${q.id}" data-q-level="${q.level}">
+            <div class="q-card-header">
+              <span class="q-num-badge">第 ${q.id} 題</span>
+              <span class="pirls-badge ${q.levelClass}">PIRLS 層次：${q.level}</span>
+            </div>
+            <h3 class="q-prompt">${q.prompt}</h3>
+            <div class="options-grid" role="group" aria-label="第 ${q.id} 題選項">
+              ${optsHtml}
+            </div>
+            <div class="q-feedback" data-q-fb="${q.id}" hidden aria-live="polite"></div>
+          </article>
+        `;
+      }).join(``);
+    }
+
+    function selectQuizOption(qid, optIdx) {
+      APP_STATE.quizAnswers[String(qid)] = optIdx;
+      applyQuizAnswerUI(qid, optIdx);
+      updateHeaderStats();
+      persistState();
+    }
+
+    function applyQuizAnswerUI(qid, optIdx) {
+      const q = QUIZ_QUESTIONS.find(function(item) { return item.id === qid; });
+      if (!q) return;
+      const letters = [`A`, `B`, `C`, `D`];
+      const isRight = optIdx === q.answer;
+
+      for (let i = 0; i < 4; i++) {
+        const btn = document.querySelector(`[data-q-opt="${qid}-${i}"]`);
+        if (!btn) continue;
+        btn.classList.remove(`is-correct-choice`, `is-wrong-choice`);
+        if (i === q.answer) {
+          btn.classList.add(`is-correct-choice`);
+        } else if (i === optIdx && !isRight) {
+          btn.classList.add(`is-wrong-choice`);
+        }
+      }
+
+      const fb = document.querySelector(`[data-q-fb="${qid}"]`);
+      if (fb) {
+        fb.classList.remove(`is-right`, `is-wrong`);
+        fb.classList.add(isRight ? `is-right` : `is-wrong`);
+        const cheer = isRight
+          ? `🎉 答對了！你像舉重國手一樣精準抓到重點！`
+          : `💪 差一點點！別灰心，正確答案是 (${letters[q.answer]})，我們一起看看線索吧！`;
+        fb.innerHTML = `
+          <div class="q-feedback-title">${cheer}</div>
+          <span class="q-source-tag">📖 課文出處：${q.source}</span>
+          <p class="q-explanation">${q.explain}</p>
+        `;
+        fb.removeAttribute(`hidden`);
+      }
+    }
+
+    function filterQuiz(level, skipPersist) {
+      APP_STATE.quizFilter = level;
+      document.querySelectorAll(`.filter-pill[data-filter]`).forEach(function(btn) {
+        btn.setAttribute(`aria-pressed`, btn.dataset.filter === level ? `true` : `false`);
+      });
+      document.querySelectorAll(`.q-card[data-q-level]`).forEach(function(card) {
+        if (level === `all` || card.dataset.qLevel === level) {
+          card.removeAttribute(`hidden`);
+        } else {
+          card.setAttribute(`hidden`, ``);
+        }
+      });
+      if (!skipPersist) persistState();
+    }
+
+    function calculateQuizScore() {
+      const answeredCount = Object.keys(APP_STATE.quizAnswers).length;
+      const inlineMsg = document.getElementById(`quiz-inline-msg`);
+      const resultBox = document.getElementById(`scoreboard-result`);
+      if (!inlineMsg || !resultBox) return;
+
+      let correctCount = 0;
+      const levelCounts = {
+        '提取訊息': { correct: 0, total: 4 },
+        '推論訊息': { correct: 0, total: 4 },
+        '詮釋整合': { correct: 0, total: 4 },
+        '比較評估': { correct: 0, total: 4 }
+      };
+
+      QUIZ_QUESTIONS.forEach(function(q) {
+        const chosen = APP_STATE.quizAnswers[String(q.id)];
+        if (chosen === q.answer) {
+          correctCount += 1;
+          levelCounts[q.level].correct += 1;
+        }
+      });
+
+      const score100 = Math.round((correctCount / QUIZ_QUESTIONS.length) * 100);
+      if (typeof APP_STATE.quizBestScore !== `number` || score100 > APP_STATE.quizBestScore) {
+        APP_STATE.quizBestScore = score100;
+      }
+
+      if (answeredCount < QUIZ_QUESTIONS.length) {
+        inlineMsg.textContent = `💡 提醒：你目前完成了 ${answeredCount} / 16 題（還有 ${16 - answeredCount} 題尚未作答），已先為你結算目前成績，作答完整 16 題可再按一次重新計分喔！`;
+        inlineMsg.removeAttribute(`hidden`);
+      } else {
+        inlineMsg.setAttribute(`hidden`, ``);
+      }
+
+      let title = `🧱 積木探險小新手`;
+      let desc = `別氣餒！不輕言放棄才是臺灣之光的精神，看看每題的段落出處與解析，再挑戰一次一定更棒！`;
+      if (score100 >= 90) {
+        title = `🥇 金牌舉重小國手`;
+        desc = `太厲害了！你像郭婞淳姐姐一樣勇於挑戰自我，四個閱讀層次的細節與精神都完全掌握！`;
+      } else if (score100 >= 75) {
+        title = `🥈 潛力無限大力士`;
+        desc = `表現非常優秀！絕大多數的閱讀理解題都難不倒你，複習一下錯題就能拿到金牌囉！`;
+      } else if (score100 >= 60) {
+        title = `🥉 樂觀努力小舞者`;
+        desc = `很棒的表現！就像毛容文努力練舞一樣，多讀幾遍課文與解析，你會越來越進步！`;
+      }
+
+      const numEl = document.getElementById(`final-score-num`);
+      const corrEl = document.getElementById(`final-correct-num`);
+      const badgeEl = document.getElementById(`final-title-badge`);
+      const descEl = document.getElementById(`final-title-desc`);
+      const barsEl = document.getElementById(`level-bars-grid`);
+
+      if (numEl) numEl.textContent = String(score100);
+      if (corrEl) corrEl.textContent = String(correctCount);
+      if (badgeEl) badgeEl.textContent = title;
+      if (descEl) descEl.textContent = desc;
+
+      if (barsEl) {
+        barsEl.innerHTML = Object.keys(levelCounts).map(function(lvl) {
+          const info = levelCounts[lvl];
+          const pct = Math.round((info.correct / info.total) * 100);
+          return `
+            <div class="level-bar-item">
+              <div style="display: flex; justify-content: space-between; font-weight: 900; font-size: var(--label-size);">
+                <span>${lvl}</span>
+                <span>${info.correct} / ${info.total} 題</span>
+              </div>
+              <div class="bar-track">
+                <div class="bar-fill" style="width: ${pct}%;"></div>
+              </div>
+            </div>
+          `;
+        }).join(``);
+      }
+
+      resultBox.removeAttribute(`hidden`);
+      updateHeaderStats();
+      persistState();
+    }
+
+    function resetQuiz(btn) {
+      if (Object.keys(APP_STATE.quizAnswers).length > 0 && btn && btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.textContent = `⚠️ 再按一次確認清空重新測驗`;
+        return;
+      }
+      if (btn) {
+        btn.dataset.armed = `false`;
+        btn.textContent = `🔄 重新測驗`;
+      }
+
+      APP_STATE.quizAnswers = {};
+      renderQuizQuestions();
+      filterQuiz(`all`);
+
+      const inlineMsg = document.getElementById(`quiz-inline-msg`);
+      const resultBox = document.getElementById(`scoreboard-result`);
+      if (inlineMsg) inlineMsg.setAttribute(`hidden`, ``);
+      if (resultBox) resultBox.setAttribute(`hidden`, ``);
+
+      updateHeaderStats();
+      persistState();
+    }
+
+    /* ==================== MODULE 3: RHETORIC & PRAISE ==================== */
+    function filterRhetoric(cat) {
+      document.querySelectorAll(`.filter-pill[data-rhet]`).forEach(function(btn) {
+        btn.setAttribute(`aria-pressed`, btn.dataset.rhet === cat ? `true` : `false`);
+      });
+      document.querySelectorAll(`.rhetoric-card[data-rhet-cat]`).forEach(function(card) {
+        if (cat === `all` || card.dataset.rhetCat === cat) {
+          card.removeAttribute(`hidden`);
+        } else {
+          card.setAttribute(`hidden`, ``);
+        }
+      });
+    }
+
+    function togglePraiseDemo() {
+      praiseModeSincere = !praiseModeSincere;
+      const box = document.getElementById(`praise-demo-content`);
+      if (!box) return;
+      if (praiseModeSincere) {
+        box.innerHTML = `<strong>✅ 真誠具體的讚美（毛容文示範）：</strong>說出具體事實（體重不到 60 公斤卻舉起 140 公斤、忍受傷害不放棄、捐獎金助人）＋ 說出對自己的鼓舞（讓我有勇氣面對練舞困難），讓對方感受到被真正理解與肯定！`;
+      } else {
+        box.innerHTML = `<strong>❌ 空洞或誇張的讚美（容易讓人覺得敷衍）：</strong>只說「你好棒喔、好厲害喔」卻說不出對方努力的過程，或是誇大成「你根本不用練習就能得第一」，反而會忽略對方背後的汗水與淚水喔！`;
+      }
+    }
+
+    document.addEventListener(`DOMContentLoaded`, initApp);
+  </script>
+</body>
+</html>

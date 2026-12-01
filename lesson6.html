@@ -1,0 +1,2787 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="artifact-type" content="tool">
+<meta name="design-style" content="sticker">
+<title>第六課《臺灣的驕傲》互動學習積木繪本</title>
+<style>
+:root {
+  color-scheme: light;
+
+  /* 1. Sticker-inspired warm picture book & 3D Lego palette */
+  --background: #fdf6e4;               /* warm cream picture-book paper */
+  --surface-container-low: #fffdf7;    /* bright ivory cards */
+  --surface-container: #f5ebd1;        /* warm sand wells */
+  --surface-container-high: #ebe0c0;   /* toasted cream hover */
+
+  /* Ink */
+  --on-surface: #2d2318;               /* warm cocoa ink */
+  --on-surface-variant: #5e4f3d;       /* soft earth text */
+
+  /* Outlines & dividers */
+  --outline: #2d2318;                  /* crisp storybook ink outline */
+  --outline-variant: #dccdae;          /* warm soft border */
+
+  /* Lego Brick Accents */
+  --primary: #d13628;                  /* Lego brick red (Xiluo Bridge) */
+  --primary-dark: #971f14;
+  --on-primary: #ffffff;
+  --primary-container: #ffe4df;
+  --on-primary-container: #6e150d;
+
+  --secondary: #1b65b8;                /* Lego brick blue (Taipei 101) */
+  --secondary-dark: #10437d;
+  --on-secondary: #ffffff;
+  --secondary-container: #e0effe;
+  --on-secondary-container: #0c3563;
+
+  --tertiary: #f4be18;                 /* Lego minifigure yellow */
+  --tertiary-dark: #ba8b00;
+  --on-tertiary: #2d2318;
+  --tertiary-container: #fff3c4;
+  --on-tertiary-container: #5c4300;
+
+  /* Semantic tokens */
+  --positive: #1f8a4c;                 /* Lego brick green */
+  --positive-dark: #135c31;
+  --positive-container: #dcf7e6;
+  --on-positive-container: #0f4a27;
+
+  --warning: #c8640a;                  /* Lego orange */
+  --warning-dark: #8f4302;
+  --warning-container: #ffeed9;
+
+  --error: #c53030;
+  --error-dark: #8c1d1d;
+  --on-error: #ffffff;
+  --error-container: #fde8e8;
+  --on-error-container: #741717;
+
+  /* Extra cute minifigure & illustration tokens */
+  --lego-skin: #ffd338;
+  --lego-skin-shade: #e8b417;
+  --lego-visor: #4fa8ff;
+  --lego-pants: #2d4c7a;
+  --lego-river: #5db8d6;
+  --lego-river-deep: #378fad;
+  --lego-glass: #7ec8e3;
+  --lego-glass-shine: #d9f3fc;
+  --lego-cloud: #ffffff;
+  --lego-highlight: rgba(255, 255, 255, 0.45);
+  --lego-highlight-strong: rgba(255, 255, 255, 0.72);
+
+  /* Data series */
+  --data-1: #d13628;
+  --data-2: #1b65b8;
+  --data-3: #1f8a4c;
+  --data-4: #c8640a;
+  --data-context: #c9bc9c;
+
+  /* Focus ring */
+  --focus: #1b65b8;
+
+  /* Typography — strictly offline native CJK friendly stack */
+  --font-headline: "PingFang TC", "Microsoft JhengHei", "Noto Sans TC", "Heiti TC", system-ui, -apple-system, sans-serif;
+  --font-body: "PingFang TC", "Microsoft JhengHei", "Noto Sans TC", "Heiti TC", system-ui, -apple-system, sans-serif;
+  --font-label: "PingFang TC", "Microsoft JhengHei", "Noto Sans TC", ui-monospace, monospace;
+
+  /* Type scale (tool / learning workspace, boosted for tablet & touch legibility) */
+  --display-size: clamp(1.85rem, 1.35rem + 1.8vw, 2.75rem);
+  --headline-size: clamp(1.35rem, 1.15rem + 0.7vw, 1.75rem);
+  --subhead-size: clamp(1.125rem, 1.02rem + 0.4vw, 1.35rem);
+  --body-size: clamp(1.0625rem, 1rem + 0.2vw, 1.1875rem);
+  --label-size: clamp(0.8125rem, 0.78rem + 0.12vw, 0.9375rem);
+
+  /* Radii (Sticker softness + Brick sturdiness) */
+  --rounded: 1.125rem;
+  --rounded-lg: 1.75rem;
+  --rounded-full: 9999px;
+
+  /* 3D Brick tactile shadows */
+  --brick-shadow-ink: 0 5px 0 var(--outline);
+  --brick-shadow-ink-lg: 0 7px 0 var(--outline);
+  --brick-shadow-red: 0 5px 0 var(--primary-dark);
+  --brick-shadow-blue: 0 5px 0 var(--secondary-dark);
+  --brick-shadow-yellow: 0 5px 0 var(--tertiary-dark);
+  --brick-shadow-green: 0 5px 0 var(--positive-dark);
+  --brick-shadow-pressed: 0 1px 0 var(--outline);
+  --soft-drop: 0 10px 24px rgba(45, 35, 24, 0.08);
+  --tint-drop-red: 0 8px 20px rgba(209, 54, 40, 0.16);
+  --tint-drop-blue: 0 8px 20px rgba(27, 101, 184, 0.16);
+  --tint-drop-green: 0 8px 20px rgba(31, 138, 76, 0.16);
+
+  /* Spacing scale */
+  --space-xs: 0.25rem;
+  --space-sm: 0.5rem;
+  --space-md: 1rem;
+  --space-lg: 1.5rem;
+  --space-xl: 2.25rem;
+  --space-2xl: 3.25rem;
+
+  /* Motion */
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --ease-bounce: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --dur-micro: 120ms;
+  --dur-short: 220ms;
+  --dur-long: 420ms;
+}
+
+/* Base reset */
+*, *::before, *::after { box-sizing: border-box; }
+html, body {
+  overflow-x: clip;
+  margin: 0;
+  padding: 0;
+  background-color: var(--background);
+  color: var(--on-surface);
+  font-family: var(--font-body);
+  font-size: var(--body-size);
+  line-height: 1.65;
+  -webkit-tap-highlight-color: transparent;
+}
+header { position: static !important; }
+button, input, select, textarea {
+  font-family: inherit;
+  font-size: inherit;
+}
+
+/* Subtle picture-book Lego baseplate dot pattern */
+body {
+  background-image: radial-gradient(var(--outline-variant) 1.5px, transparent 1.5px);
+  background-size: 28px 28px;
+}
+
+/* Focus ring */
+:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 3px;
+}
+
+.page-shell {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: var(--space-md) var(--space-lg) var(--space-2xl);
+  display: grid;
+  gap: var(--space-lg);
+}
+.page-shell * { min-width: 0; }
+
+/* Top Utility Bar with prominent Top-Left Back Button */
+.top-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-md);
+}
+
+.btn-back-catalog {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-sm);
+  min-height: 54px;
+  padding: var(--space-sm) var(--space-lg);
+  background: linear-gradient(180deg, var(--tertiary) 0%, var(--lego-skin-shade) 100%);
+  color: var(--on-tertiary);
+  font-weight: 800;
+  font-size: var(--subhead-size);
+  border: 3px solid var(--outline);
+  border-radius: var(--rounded);
+  box-shadow: var(--brick-shadow-ink);
+  cursor: pointer;
+  text-decoration: none;
+  transition: transform var(--dur-micro) var(--ease-bounce), box-shadow var(--dur-micro) var(--ease-out);
+  position: relative;
+}
+.btn-back-catalog::before {
+  content: "";
+  position: absolute;
+  top: 4px;
+  left: 10px;
+  right: 10px;
+  height: 5px;
+  border-radius: var(--rounded-full);
+  background: var(--lego-highlight-strong);
+  pointer-events: none;
+}
+.btn-back-catalog:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--brick-shadow-ink-lg);
+}
+.btn-back-catalog:active {
+  transform: translateY(4px);
+  box-shadow: var(--brick-shadow-pressed);
+}
+
+.progress-pills {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-sm);
+}
+
+.status-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-xs);
+  padding: var(--space-xs) var(--space-md);
+  min-height: 44px;
+  background: var(--surface-container-low);
+  border: 2px solid var(--outline);
+  border-radius: var(--rounded-full);
+  font-size: var(--label-size);
+  font-weight: 700;
+  color: var(--on-surface);
+  box-shadow: 0 3px 0 var(--outline-variant);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Inline Course Directory Drawer (triggered by Back to Catalog button) */
+.catalog-drawer {
+  background: var(--surface-container-low);
+  border: 3px solid var(--outline);
+  border-radius: var(--rounded-lg);
+  padding: var(--space-lg);
+  box-shadow: var(--brick-shadow-ink);
+  display: none;
+  gap: var(--space-md);
+}
+.catalog-drawer.is-open {
+  display: grid;
+  animation: brickPopIn var(--dur-short) var(--ease-bounce);
+}
+.catalog-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-md);
+  border-bottom: 2px dashed var(--outline-variant);
+  padding-bottom: var(--space-md);
+}
+.catalog-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
+  gap: var(--space-md);
+}
+.catalog-item {
+  background: var(--surface-container);
+  border: 2px solid var(--outline);
+  border-radius: var(--rounded);
+  padding: var(--space-md);
+  display: grid;
+  gap: var(--space-xs);
+  text-align: left;
+  cursor: pointer;
+  color: var(--on-surface);
+  transition: transform var(--dur-micro) var(--ease-bounce), background-color var(--dur-micro) var(--ease-out);
+}
+.catalog-item:hover {
+  transform: translateY(-2px);
+  background: var(--tertiary-container);
+}
+.catalog-item.is-current {
+  background: var(--tertiary-container);
+  box-shadow: 0 4px 0 var(--tertiary-dark);
+}
+
+/* 3D Brick Stud Header Banner */
+.hero-brick {
+  position: relative;
+  background: var(--surface-container-low);
+  border: 3px solid var(--outline);
+  border-radius: var(--rounded-lg);
+  padding: var(--space-xl);
+  box-shadow: var(--brick-shadow-ink-lg);
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+  gap: var(--space-lg);
+  align-items: center;
+  overflow: hidden;
+}
+.hero-studs {
+  display: flex;
+  gap: var(--space-md);
+  margin-bottom: var(--space-md);
+}
+.stud {
+  width: 28px;
+  height: 12px;
+  border-radius: 6px 6px 2px 2px;
+  border: 2px solid var(--outline);
+  position: relative;
+  box-shadow: inset 0 3px 0 var(--lego-highlight);
+}
+.stud-red { background: var(--primary); }
+.stud-blue { background: var(--secondary); }
+.stud-yellow { background: var(--tertiary); }
+.stud-green { background: var(--positive); }
+
+.hero-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-sm);
+  padding: var(--space-xs) var(--space-md);
+  background: var(--primary-container);
+  color: var(--on-primary-container);
+  border: 2px solid var(--primary);
+  border-radius: var(--rounded-full);
+  font-size: var(--label-size);
+  font-weight: 800;
+  margin-bottom: var(--space-sm);
+}
+.hero-title {
+  font-family: var(--font-headline);
+  font-size: var(--display-size);
+  font-weight: 900;
+  line-height: 1.15;
+  margin: 0 0 var(--space-sm);
+  color: var(--on-surface);
+}
+.hero-title em {
+  font-style: normal;
+  color: var(--primary);
+}
+.hero-subtitle {
+  margin: 0 0 var(--space-md);
+  color: var(--on-surface-variant);
+  max-width: 56ch;
+}
+.hero-meta-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+}
+.meta-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-xs);
+  padding: var(--space-xs) var(--space-md);
+  border-radius: var(--rounded-full);
+  font-size: var(--label-size);
+  font-weight: 700;
+  border: 2px solid var(--outline);
+  background: var(--surface-container);
+}
+.hero-scene {
+  background: linear-gradient(180deg, var(--secondary-container) 0%, var(--tertiary-container) 100%);
+  border: 3px solid var(--outline);
+  border-radius: var(--rounded);
+  padding: var(--space-md);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 220px;
+}
+
+/* Primary 3-Tab Brick Navigation */
+.tab-nav {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-md);
+}
+.brick-tab {
+  position: relative;
+  min-height: 64px;
+  padding: var(--space-md) var(--space-md);
+  background: var(--surface-container-low);
+  color: var(--on-surface);
+  border: 3px solid var(--outline);
+  border-radius: var(--rounded);
+  box-shadow: var(--brick-shadow-ink);
+  font-weight: 800;
+  font-size: var(--subhead-size);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-sm);
+  text-align: center;
+  transition: transform var(--dur-micro) var(--ease-bounce), box-shadow var(--dur-micro) var(--ease-out), background-color var(--dur-short) var(--ease-out);
+}
+.brick-tab::before {
+  content: "";
+  position: absolute;
+  top: 4px;
+  left: 14px;
+  right: 14px;
+  height: 4px;
+  border-radius: var(--rounded-full);
+  background: var(--lego-highlight);
+  pointer-events: none;
+}
+.brick-tab:hover {
+  transform: translateY(-2px);
+  background: var(--tertiary-container);
+}
+.brick-tab:active {
+  transform: translateY(4px);
+  box-shadow: var(--brick-shadow-pressed);
+}
+.brick-tab.is-active[data-tab="mod1"] {
+  background: var(--primary);
+  color: var(--on-primary);
+  box-shadow: var(--brick-shadow-red);
+  transform: translateY(2px);
+}
+.brick-tab.is-active[data-tab="mod2"] {
+  background: var(--secondary);
+  color: var(--on-secondary);
+  box-shadow: var(--brick-shadow-blue);
+  transform: translateY(2px);
+}
+.brick-tab.is-active[data-tab="mod3"] {
+  background: var(--positive);
+  color: var(--on-primary);
+  box-shadow: var(--brick-shadow-green);
+  transform: translateY(2px);
+}
+
+/* Module Sections */
+.module-panel {
+  display: none;
+  gap: var(--space-xl);
+}
+.module-panel.is-active {
+  display: grid;
+  animation: brickPopIn var(--dur-short) var(--ease-out);
+}
+
+/* Section Card Container */
+.brick-card {
+  background: var(--surface-container-low);
+  border: 3px solid var(--outline);
+  border-radius: var(--rounded-lg);
+  padding: var(--space-xl);
+  box-shadow: var(--soft-drop);
+  display: grid;
+  gap: var(--space-lg);
+}
+.section-heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-md);
+}
+.section-heading h2 {
+  margin: 0;
+  font-size: var(--headline-size);
+  font-weight: 900;
+  color: var(--on-surface);
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+}
+.section-desc {
+  margin: var(--space-xs) 0 0;
+  color: var(--on-surface-variant);
+}
+
+/* Brick Action Buttons */
+.brick-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-sm);
+  min-height: 48px;
+  padding: var(--space-sm) var(--space-lg);
+  border: 3px solid var(--outline);
+  border-radius: var(--rounded);
+  font-weight: 800;
+  font-size: var(--body-size);
+  cursor: pointer;
+  position: relative;
+  transition: transform var(--dur-micro) var(--ease-bounce), box-shadow var(--dur-micro) var(--ease-out), background-color var(--dur-micro) var(--ease-out);
+}
+.brick-btn::before {
+  content: "";
+  position: absolute;
+  top: 4px;
+  left: 10px;
+  right: 10px;
+  height: 4px;
+  border-radius: var(--rounded-full);
+  background: var(--lego-highlight);
+  pointer-events: none;
+}
+.brick-btn:hover { transform: translateY(-2px); }
+.brick-btn:active {
+  transform: translateY(4px);
+  box-shadow: var(--brick-shadow-pressed) !important;
+}
+.brick-btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+  transform: none;
+}
+.btn-red { background: var(--primary); color: var(--on-primary); box-shadow: var(--brick-shadow-red); }
+.btn-blue { background: var(--secondary); color: var(--on-secondary); box-shadow: var(--brick-shadow-blue); }
+.btn-yellow { background: var(--tertiary); color: var(--on-tertiary); box-shadow: var(--brick-shadow-yellow); }
+.btn-green { background: var(--positive); color: var(--on-primary); box-shadow: var(--brick-shadow-green); }
+.btn-cream { background: var(--surface-container); color: var(--on-surface); box-shadow: 0 4px 0 var(--outline); }
+
+.btn-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+  align-items: center;
+}
+
+/* =========================================
+   MODULE 1: FLIP CARDS & STRUCTURE MATCHING
+   ========================================= */
+.flip-progress-wrap {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-md);
+  background: var(--surface-container);
+  border: 2px solid var(--outline);
+  border-radius: var(--rounded);
+  padding: var(--space-md);
+}
+.progress-track {
+  flex: 1 1 220px;
+  height: 18px;
+  background: var(--surface-container-low);
+  border: 2px solid var(--outline);
+  border-radius: var(--rounded-full);
+  overflow: hidden;
+}
+.progress-fill {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, var(--primary) 0%, var(--tertiary) 50%, var(--positive) 100%);
+  border-radius: var(--rounded-full);
+  transition: width var(--dur-long) var(--ease-out);
+}
+
+.flip-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(290px, 100%), 1fr));
+  gap: var(--space-lg);
+}
+
+.flip-card {
+  perspective: 1100px;
+  min-height: 270px;
+  cursor: pointer;
+  background: transparent;
+  border: none;
+  padding: 0;
+  text-align: left;
+  display: block;
+  width: 100%;
+}
+.flip-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  min-height: 270px;
+  transform-style: preserve-3d;
+  transition: transform 0.55s var(--ease-bounce);
+}
+.flip-card.is-flipped .flip-inner {
+  transform: rotateY(180deg);
+}
+.flip-face {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  border: 3px solid var(--outline);
+  border-radius: var(--rounded);
+  padding: var(--space-lg);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: var(--space-sm);
+}
+.flip-front {
+  background: var(--surface-container-low);
+  box-shadow: var(--brick-shadow-ink);
+}
+.flip-card:hover .flip-front {
+  background: var(--tertiary-container);
+}
+.flip-back {
+  background: var(--surface-container-low);
+  transform: rotateY(180deg);
+  box-shadow: var(--brick-shadow-ink);
+  overflow-y: auto;
+}
+/* Theme color top stripes for flip cards */
+.flip-card[data-group="intro"] .flip-front { border-top: 10px solid var(--tertiary); }
+.flip-card[data-group="bridge"] .flip-front { border-top: 10px solid var(--primary); }
+.flip-card[data-group="tower"] .flip-front { border-top: 10px solid var(--secondary); }
+.flip-card[data-group="outro"] .flip-front { border-top: 10px solid var(--positive); }
+
+.flip-card[data-group="intro"] .flip-back { background: var(--tertiary-container); }
+.flip-card[data-group="bridge"] .flip-back { background: var(--primary-container); }
+.flip-card[data-group="tower"] .flip-back { background: var(--secondary-container); }
+.flip-card[data-group="outro"] .flip-back { background: var(--positive-container); }
+
+.para-badge-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-sm);
+}
+.para-num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-xs) var(--space-md);
+  background: var(--outline);
+  color: var(--surface-container-low);
+  border-radius: var(--rounded-full);
+  font-weight: 800;
+  font-size: var(--label-size);
+}
+.para-tag {
+  font-size: var(--label-size);
+  font-weight: 800;
+  padding: var(--space-xs) var(--space-sm);
+  border-radius: var(--rounded-full);
+  background: var(--surface-container);
+  border: 2px solid var(--outline-variant);
+  color: var(--on-surface);
+}
+.para-prompt {
+  font-weight: 800;
+  font-size: var(--subhead-size);
+  color: var(--on-surface);
+  margin: var(--space-xs) 0;
+}
+.para-hint {
+  font-size: var(--label-size);
+  color: var(--on-surface-variant);
+  font-weight: 600;
+}
+.flip-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-xs);
+  font-size: var(--label-size);
+  font-weight: 800;
+  color: var(--secondary);
+}
+.flip-summary {
+  margin: 0;
+  font-weight: 700;
+  font-size: var(--body-size);
+  color: var(--on-surface);
+  line-height: 1.6;
+}
+.flip-rhetoric {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-xs);
+}
+.rhetoric-pill {
+  font-size: var(--label-size);
+  font-weight: 700;
+  padding: 2px 10px;
+  border-radius: var(--rounded-full);
+  background: var(--surface-container-low);
+  border: 2px solid var(--outline);
+  color: var(--on-surface);
+}
+
+/* Part 2: Meaning Section Matching */
+.matching-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+  gap: var(--space-lg);
+}
+.match-slot {
+  background: var(--surface-container);
+  border: 3px solid var(--outline);
+  border-radius: var(--rounded);
+  padding: var(--space-lg);
+  display: grid;
+  gap: var(--space-md);
+  box-shadow: 0 4px 0 var(--outline);
+  transition: background-color var(--dur-short) var(--ease-out);
+}
+.match-slot.is-correct {
+  background: var(--positive-container);
+  border-color: var(--positive);
+  box-shadow: 0 4px 0 var(--positive-dark);
+}
+.match-slot.is-wrong {
+  background: var(--error-container);
+  border-color: var(--error);
+  box-shadow: 0 4px 0 var(--error-dark);
+}
+.slot-title {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-sm);
+  font-weight: 900;
+  font-size: var(--subhead-size);
+}
+.slot-badge {
+  padding: 2px 10px;
+  border-radius: var(--rounded-full);
+  font-size: var(--label-size);
+  font-weight: 800;
+  border: 2px solid var(--outline);
+  background: var(--tertiary);
+  color: var(--on-tertiary);
+}
+.field-group {
+  display: grid;
+  gap: var(--space-xs);
+}
+.field-label {
+  font-size: var(--label-size);
+  font-weight: 800;
+  color: var(--on-surface);
+}
+.brick-select {
+  width: 100%;
+  min-height: 48px;
+  padding: var(--space-sm) 2.25rem var(--space-sm) var(--space-md);
+  background: var(--surface-container-low);
+  color: var(--on-surface);
+  border: 2px solid var(--outline);
+  border-radius: var(--rounded);
+  font-weight: 700;
+  cursor: pointer;
+}
+.match-feedback {
+  font-size: var(--label-size);
+  font-weight: 700;
+  padding: var(--space-sm) var(--space-md);
+  border-radius: var(--rounded);
+  background: var(--surface-container-low);
+  border: 2px solid var(--outline);
+  display: none;
+}
+.match-feedback.is-visible { display: block; }
+
+.inline-banner {
+  padding: var(--space-md) var(--space-lg);
+  border-radius: var(--rounded);
+  border: 3px solid var(--outline);
+  font-weight: 800;
+  display: none;
+}
+.inline-banner.is-visible { display: block; }
+.banner-success { background: var(--positive-container); color: var(--on-positive-container); }
+.banner-warn { background: var(--warning-container); color: var(--on-surface); }
+
+/* =========================================
+   MODULE 2: 16-QUESTION 4-LEVEL QUIZ
+   ========================================= */
+.quiz-hud {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr));
+  gap: var(--space-md);
+}
+.hud-tile {
+  background: var(--surface-container);
+  border: 2px solid var(--outline);
+  border-radius: var(--rounded);
+  padding: var(--space-md);
+  display: grid;
+  gap: var(--space-xs);
+}
+.hud-label {
+  font-size: var(--label-size);
+  font-weight: 800;
+  color: var(--on-surface-variant);
+}
+.hud-value {
+  font-size: var(--headline-size);
+  font-weight: 900;
+  font-variant-numeric: tabular-nums;
+  color: var(--on-surface);
+}
+
+.level-filter-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+}
+.level-pill {
+  min-height: 44px;
+  padding: var(--space-xs) var(--space-md);
+  border-radius: var(--rounded-full);
+  border: 2px solid var(--outline);
+  background: var(--surface-container);
+  color: var(--on-surface);
+  font-weight: 800;
+  font-size: var(--label-size);
+  cursor: pointer;
+  transition: transform var(--dur-micro) var(--ease-bounce), background-color var(--dur-micro) var(--ease-out);
+}
+.level-pill:hover { transform: translateY(-2px); }
+.level-pill.is-active {
+  background: var(--outline);
+  color: var(--surface-container-low);
+}
+
+.quiz-level-group {
+  display: grid;
+  gap: var(--space-lg);
+}
+.quiz-level-group.is-hidden { display: none; }
+
+.level-header-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-sm);
+  padding: var(--space-md) var(--space-lg);
+  border: 3px solid var(--outline);
+  border-radius: var(--rounded);
+  font-weight: 900;
+  font-size: var(--subhead-size);
+}
+.level-bar-1 { background: var(--tertiary-container); }
+.level-bar-2 { background: var(--primary-container); }
+.level-bar-3 { background: var(--secondary-container); }
+.level-bar-4 { background: var(--positive-container); }
+
+.question-card {
+  background: var(--surface-container-low);
+  border: 3px solid var(--outline);
+  border-radius: var(--rounded);
+  padding: var(--space-lg);
+  box-shadow: 0 5px 0 var(--outline-variant);
+  display: grid;
+  gap: var(--space-md);
+}
+.q-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-sm);
+}
+.q-num-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-xs);
+  padding: var(--space-xs) var(--space-md);
+  border-radius: var(--rounded-full);
+  background: var(--outline);
+  color: var(--surface-container-low);
+  font-weight: 800;
+  font-size: var(--label-size);
+}
+.q-source-tag {
+  font-size: var(--label-size);
+  font-weight: 700;
+  color: var(--on-surface-variant);
+}
+.q-stem {
+  margin: 0;
+  font-weight: 800;
+  font-size: var(--subhead-size);
+  color: var(--on-surface);
+}
+.options-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
+  gap: var(--space-sm);
+}
+.option-btn {
+  min-height: 54px;
+  padding: var(--space-md);
+  border: 2px solid var(--outline);
+  border-radius: var(--rounded);
+  background: var(--surface-container);
+  color: var(--on-surface);
+  font-weight: 700;
+  text-align: left;
+  cursor: pointer;
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-sm);
+  box-shadow: 0 3px 0 var(--outline);
+  transition: transform var(--dur-micro) var(--ease-bounce), background-color var(--dur-micro) var(--ease-out);
+}
+.option-btn:hover {
+  transform: translateY(-2px);
+  background: var(--tertiary-container);
+}
+.option-btn:active {
+  transform: translateY(2px);
+  box-shadow: 0 1px 0 var(--outline);
+}
+.option-letter {
+  flex: 0 0 auto;
+  width: 30px;
+  height: 30px;
+  border-radius: var(--rounded-full);
+  background: var(--surface-container-low);
+  border: 2px solid var(--outline);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 900;
+  font-size: var(--label-size);
+}
+.option-btn.is-correct-choice {
+  background: var(--positive-container);
+  border-color: var(--positive);
+  box-shadow: 0 3px 0 var(--positive-dark);
+}
+.option-btn.is-correct-choice .option-letter {
+  background: var(--positive);
+  color: var(--on-primary);
+  border-color: var(--positive-dark);
+}
+.option-btn.is-wrong-choice {
+  background: var(--error-container);
+  border-color: var(--error);
+  box-shadow: 0 3px 0 var(--error-dark);
+}
+.option-btn.is-wrong-choice .option-letter {
+  background: var(--error);
+  color: var(--on-error);
+  border-color: var(--error-dark);
+}
+
+.q-explanation {
+  display: none;
+  padding: var(--space-md);
+  border-radius: var(--rounded);
+  border: 2px solid var(--outline);
+  gap: var(--space-xs);
+}
+.q-explanation.is-visible {
+  display: grid;
+  animation: brickPopIn var(--dur-short) var(--ease-out);
+}
+.q-explanation.is-right { background: var(--positive-container); border-color: var(--positive); }
+.q-explanation.is-wrong { background: var(--warning-container); border-color: var(--warning); }
+.exp-headline {
+  font-weight: 900;
+  font-size: var(--body-size);
+}
+.exp-detail {
+  margin: 0;
+  color: var(--on-surface);
+}
+
+/* Final Scoreboard Panel */
+.score-board {
+  background: linear-gradient(135deg, var(--tertiary-container) 0%, var(--surface-container-low) 100%);
+  border: 3px solid var(--outline);
+  border-radius: var(--rounded-lg);
+  padding: var(--space-xl);
+  box-shadow: var(--brick-shadow-ink-lg);
+  display: grid;
+  gap: var(--space-lg);
+}
+.score-result-box {
+  display: none;
+  grid-template-columns: minmax(0, auto) minmax(0, 1fr);
+  gap: var(--space-lg);
+  align-items: center;
+  background: var(--surface-container-low);
+  border: 3px solid var(--outline);
+  border-radius: var(--rounded);
+  padding: var(--space-lg);
+}
+.score-result-box.is-visible {
+  display: grid;
+  animation: brickPopIn var(--dur-short) var(--ease-bounce);
+}
+.score-big-circle {
+  width: 120px;
+  height: 120px;
+  border-radius: var(--rounded-full);
+  background: var(--tertiary);
+  border: 4px solid var(--outline);
+  box-shadow: var(--brick-shadow-ink);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  font-weight: 900;
+  font-variant-numeric: tabular-nums;
+}
+.score-num { font-size: 2.25rem; line-height: 1; }
+.score-unit { font-size: var(--label-size); }
+.level-breakdown {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(170px, 100%), 1fr));
+  gap: var(--space-sm);
+  margin-top: var(--space-sm);
+}
+.mini-bar-card {
+  background: var(--surface-container);
+  border: 2px solid var(--outline);
+  border-radius: var(--rounded);
+  padding: var(--space-sm) var(--space-md);
+  font-size: var(--label-size);
+  font-weight: 800;
+}
+
+/* =========================================
+   MODULE 3: MIND MAP, STRUCTURE & ANALYSIS
+   ========================================= */
+.mindmap-root {
+  display: grid;
+  gap: var(--space-lg);
+}
+.mindmap-core-banner {
+  background: var(--tertiary);
+  border: 3px solid var(--outline);
+  border-radius: var(--rounded);
+  padding: var(--space-lg);
+  box-shadow: var(--brick-shadow-ink);
+  text-align: center;
+  display: grid;
+  gap: var(--space-xs);
+}
+.mindmap-branches {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
+  gap: var(--space-lg);
+}
+.branch-card {
+  background: var(--surface-container-low);
+  border: 3px solid var(--outline);
+  border-radius: var(--rounded);
+  padding: var(--space-lg);
+  box-shadow: var(--brick-shadow-ink);
+  display: grid;
+  gap: var(--space-md);
+  align-content: start;
+}
+.branch-card.branch-red { border-top: 12px solid var(--primary); }
+.branch-card.branch-blue { border-top: 12px solid var(--secondary); }
+.branch-card.branch-green { border-top: 12px solid var(--positive); }
+
+.ladder-flow {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr));
+  gap: var(--space-md);
+}
+.ladder-step {
+  background: var(--surface-container);
+  border: 3px solid var(--outline);
+  border-radius: var(--rounded);
+  padding: var(--space-md);
+  display: grid;
+  gap: var(--space-xs);
+  position: relative;
+}
+.ladder-step.step-1 { background: var(--tertiary-container); }
+.ladder-step.step-2 { background: var(--primary-container); }
+.ladder-step.step-3 { background: var(--secondary-container); }
+.ladder-step.step-4 { background: var(--positive-container); }
+
+/* Interactive Toolbox chips for writing techniques */
+.technique-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+}
+.tech-btn {
+  min-height: 44px;
+  padding: var(--space-xs) var(--space-md);
+  border: 2px solid var(--outline);
+  border-radius: var(--rounded-full);
+  background: var(--surface-container);
+  color: var(--on-surface);
+  font-weight: 800;
+  cursor: pointer;
+  transition: transform var(--dur-micro) var(--ease-bounce), background-color var(--dur-micro) var(--ease-out);
+}
+.tech-btn:hover { transform: translateY(-2px); }
+.tech-btn.is-active {
+  background: var(--secondary);
+  color: var(--on-secondary);
+}
+.tech-detail-box {
+  background: var(--surface-container);
+  border: 3px solid var(--outline);
+  border-radius: var(--rounded);
+  padding: var(--space-lg);
+  display: grid;
+  gap: var(--space-sm);
+}
+
+/* Comparison Table & Brick Chart */
+.compare-table-wrap {
+  overflow-x: auto;
+  border: 3px solid var(--outline);
+  border-radius: var(--rounded);
+  background: var(--surface-container-low);
+}
+.compare-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+  font-size: var(--body-size);
+}
+.compare-table th, .compare-table td {
+  padding: var(--space-md);
+  border-bottom: 2px solid var(--outline-variant);
+}
+.compare-table thead th {
+  background: var(--surface-container);
+  border-bottom: 3px solid var(--outline);
+  font-weight: 900;
+}
+.compare-table tr:last-child td { border-bottom: none; }
+
+.scale-chart {
+  display: grid;
+  gap: var(--space-md);
+  background: var(--surface-container);
+  border: 2px solid var(--outline);
+  border-radius: var(--rounded);
+  padding: var(--space-lg);
+}
+.scale-bar-row {
+  display: grid;
+  gap: var(--space-xs);
+}
+.scale-bar-track {
+  height: 28px;
+  background: var(--surface-container-low);
+  border: 2px solid var(--outline);
+  border-radius: var(--rounded-full);
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+}
+.scale-bar-fill {
+  height: 100%;
+  border-radius: var(--rounded-full);
+  display: flex;
+  align-items: center;
+  padding-inline: var(--space-md);
+  color: var(--on-primary);
+  font-weight: 800;
+  font-size: var(--label-size);
+  font-variant-numeric: tabular-nums;
+}
+.bar-xiluo { width: 100%; background: var(--primary); }
+.bar-t101 { width: 26.2%; min-width: 120px; background: var(--secondary); }
+
+/* Deep Thinking Accordion Cards */
+.analysis-grid {
+  display: grid;
+  gap: var(--space-md);
+}
+.think-card {
+  background: var(--surface-container);
+  border: 3px solid var(--outline);
+  border-radius: var(--rounded);
+  overflow: hidden;
+}
+.think-trigger {
+  width: 100%;
+  min-height: 58px;
+  padding: var(--space-md) var(--space-lg);
+  background: var(--surface-container);
+  color: var(--on-surface);
+  border: none;
+  text-align: left;
+  font-weight: 900;
+  font-size: var(--subhead-size);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-md);
+  cursor: pointer;
+}
+.think-trigger:hover { background: var(--tertiary-container); }
+.think-body {
+  display: none;
+  padding: var(--space-lg);
+  background: var(--surface-container-low);
+  border-top: 2px solid var(--outline);
+}
+.think-card.is-open .think-body { display: block; }
+
+.footer-note {
+  text-align: center;
+  font-size: var(--label-size);
+  color: var(--on-surface-variant);
+  padding: var(--space-md);
+}
+
+@keyframes brickPopIn {
+  from { opacity: 0; transform: translateY(8px) scale(0.98); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@media (max-width: 760px) {
+  .hero-brick { grid-template-columns: 1fr; padding: var(--space-lg); }
+  .tab-nav { grid-template-columns: 1fr; }
+  .score-result-box { grid-template-columns: 1fr; text-align: center; justify-items: center; }
+}
+
+@media (max-width: 640px) {
+  .page-shell { padding: var(--space-sm) var(--space-sm) var(--space-xl); }
+  .brick-card { padding: var(--space-md); }
+  .btn-back-catalog { width: 100%; justify-content: center; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+</style>
+</head>
+<body>
+
+<div class="page-shell">
+  <!-- Top Bar with Prominent Top-Left Back Button -->
+  <div class="top-bar">
+    <button type="button" id="btn-back-catalog" class="btn-back-catalog" onclick="toggleCatalogDrawer()" aria-expanded="false" aria-controls="course-directory-drawer">
+      <span>🏠 返回課程目錄</span>
+    </button>
+
+    <div class="progress-pills" aria-label="學習進度摘要">
+      <div class="status-chip" id="hud-flip-chip">🧱 段落翻卡 0/10</div>
+      <div class="status-chip" id="hud-match-chip">🧩 結構配對 未檢查</div>
+      <div class="status-chip" id="hud-quiz-chip">🎯 閱讀測驗 0/16</div>
+    </div>
+  </div>
+
+  <!-- Inline Course Directory Drawer (no alert / no leaving page) -->
+  <section id="course-directory-drawer" class="catalog-drawer" aria-label="課程目錄與快速導覽">
+    <div class="catalog-header">
+      <div>
+        <strong style="font-size: var(--subhead-size);">📚 國語學習積木課程目錄</strong>
+        <div style="font-size: var(--label-size); color: var(--on-surface-variant);">
+          目前位置：第六課《臺灣的驕傲》（說明文本・作者：許傑）— 請選擇要前往的學習單元或切換課次總覽
+        </div>
+      </div>
+      <button type="button" class="brick-btn btn-cream" onclick="toggleCatalogDrawer()">收合目錄 ✕</button>
+    </div>
+    <div class="catalog-grid">
+      <button type="button" class="catalog-item is-current" onclick="jumpToModule('mod1')">
+        <strong>🧱 第六課・模組一</strong>
+        <span>段落大意翻轉卡（1–10段）與意義段結構配對</span>
+      </button>
+      <button type="button" class="catalog-item" onclick="jumpToModule('mod2')">
+        <strong>🎯 第六課・模組二</strong>
+        <span>閱讀理解四層次測驗（16 題＋積分稱號）</span>
+      </button>
+      <button type="button" class="catalog-item" onclick="jumpToModule('mod3')">
+        <strong>🗺️ 第六課・模組三</strong>
+        <span>課文心智圖、建築數據比較與寫作手法總表</span>
+      </button>
+    </div>
+    <div id="catalog-status-note" style="font-size: var(--label-size); color: var(--on-surface-variant);">
+      💡 提示：此互動教材支援完全離線運作；若於教學平臺開啟，可點擊上方頁籤隨時切換三個學習模組，學習進度會自動保留。
+    </div>
+  </section>
+
+  <!-- Hero Storybook Brick Banner -->
+  <header class="hero-brick">
+    <div>
+      <div class="hero-studs" aria-hidden="true">
+        <span class="stud stud-red"></span>
+        <span class="stud stud-yellow"></span>
+        <span class="stud stud-blue"></span>
+        <span class="stud stud-green"></span>
+      </div>
+      <div class="hero-kicker">📖 國語第六課・互動繪本積木教室</div>
+      <h1 class="hero-title">臺灣的<em>驕傲</em></h1>
+      <p class="hero-subtitle">
+        跟著愛旅行攝影的積木小導遊，一起認識橫跨濁水溪的鋼鐵紅龍「西螺大橋」，與曾經的世界第一高樓「臺北一○一」，探索它們讓世界看見臺灣的故事！
+      </p>
+      <div class="hero-meta-row">
+        <span class="meta-tag">✍️ 作者：許傑</span>
+        <span class="meta-tag">📐 文體：說明文本（事物類）</span>
+        <span class="meta-tag">🏗️ 結構：總｜分｜分｜總</span>
+      </div>
+    </div>
+
+    <!-- Cute 3D Lego Minifigure + Bridge & Tower Vector Illustration -->
+    <div class="hero-scene" aria-hidden="true">
+      <svg viewBox="0 0 360 220" width="100%" height="210" xmlns="http://www.w3.org/2000/svg" role="img">
+        <defs>
+          <linearGradient id="headGrad" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="var(--lego-skin)"/>
+            <stop offset="100%" stop-color="var(--lego-skin-shade)"/>
+          </linearGradient>
+          <linearGradient id="towerGrad" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0%" stop-color="var(--lego-glass)"/>
+            <stop offset="100%" stop-color="var(--secondary)"/>
+          </linearGradient>
+        </defs>
+
+        <!-- Soft clouds -->
+        <g fill="var(--lego-cloud)" stroke="var(--outline)" stroke-width="2">
+          <rect x="18" y="20" width="64" height="22" rx="11"/>
+          <circle cx="38" cy="20" r="11"/>
+          <circle cx="56" cy="18" r="13"/>
+          <rect x="272" y="26" width="58" height="20" rx="10"/>
+          <circle cx="292" cy="26" r="10"/>
+          <circle cx="310" cy="24" r="11"/>
+        </g>
+
+        <!-- Lego Baseplate Ground & Zhuoshui River -->
+        <rect x="8" y="176" width="344" height="34" rx="10" fill="var(--positive)" stroke="var(--outline)" stroke-width="3"/>
+        <rect x="16" y="186" width="150" height="20" rx="6" fill="var(--lego-river)" stroke="var(--outline)" stroke-width="2"/>
+        <path d="M28 196 Q50 190 72 196 T116 196 T156 196" fill="none" stroke="var(--lego-glass-shine)" stroke-width="3" stroke-linecap="round"/>
+
+        <!-- Mini Brick Xiluo Bridge (Left) -->
+        <g>
+          <!-- Concrete Piers -->
+          <rect x="28" y="156" width="14" height="32" rx="2" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="2.5"/>
+          <rect x="74" y="156" width="14" height="32" rx="2" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="2.5"/>
+          <rect x="120" y="156" width="14" height="32" rx="2" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="2.5"/>
+          <!-- Red Steel Arches -->
+          <path d="M22 156 Q44 118 66 156 Q88 118 110 156 Q132 118 154 156" fill="none" stroke="var(--primary)" stroke-width="7" stroke-linecap="round"/>
+          <path d="M22 156 Q44 118 66 156 Q88 118 110 156 Q132 118 154 156" fill="none" stroke="var(--outline)" stroke-width="2" stroke-linecap="round"/>
+          <!-- Bridge Deck -->
+          <rect x="16" y="152" width="144" height="10" rx="3" fill="var(--primary)" stroke="var(--outline)" stroke-width="2.5"/>
+        </g>
+
+        <!-- Mini Brick Taipei 101 (Right) -->
+        <g>
+          <!-- Base -->
+          <rect x="276" y="146" width="52" height="34" rx="4" fill="var(--secondary)" stroke="var(--outline)" stroke-width="2.5"/>
+          <!-- Stacked Trapezoid Segments (8-tier look) -->
+          <polygon points="280,146 324,146 328,128 276,128" fill="url(#towerGrad)" stroke="var(--outline)" stroke-width="2.5"/>
+          <polygon points="282,128 322,128 326,110 278,110" fill="url(#towerGrad)" stroke="var(--outline)" stroke-width="2.5"/>
+          <polygon points="284,110 320,110 324,92 280,92" fill="url(#towerGrad)" stroke="var(--outline)" stroke-width="2.5"/>
+          <polygon points="286,92 318,92 322,74 282,74" fill="url(#towerGrad)" stroke="var(--outline)" stroke-width="2.5"/>
+          <polygon points="288,74 316,74 320,56 284,56" fill="url(#towerGrad)" stroke="var(--outline)" stroke-width="2.5"/>
+          <!-- Spire -->
+          <rect x="296" y="42" width="12" height="14" rx="2" fill="var(--tertiary)" stroke="var(--outline)" stroke-width="2"/>
+          <line x1="302" y1="22" x2="302" y2="42" stroke="var(--outline)" stroke-width="3.5" stroke-linecap="round"/>
+          <circle cx="302" cy="21" r="4" fill="var(--primary)" stroke="var(--outline)" stroke-width="2"/>
+          <!-- Ruyi / Coin Accent -->
+          <circle cx="302" cy="137" r="5" fill="var(--tertiary)" stroke="var(--outline)" stroke-width="2"/>
+        </g>
+
+        <!-- Cute 3D Lego Minifigure Explorer (Center) -->
+        <g transform="translate(172, 62)">
+          <!-- Legs -->
+          <rect x="14" y="88" width="16" height="28" rx="3" fill="var(--lego-pants)" stroke="var(--outline)" stroke-width="2.5"/>
+          <rect x="34" y="88" width="16" height="28" rx="3" fill="var(--lego-pants)" stroke="var(--outline)" stroke-width="2.5"/>
+          <!-- Torso -->
+          <polygon points="12,52 52,52 56,88 8,88" fill="var(--primary)" stroke="var(--outline)" stroke-width="2.5" stroke-linejoin="round"/>
+          <!-- Torso Scarf / Collar -->
+          <rect x="22" y="54" width="20" height="8" rx="4" fill="var(--tertiary)" stroke="var(--outline)" stroke-width="2"/>
+          <!-- Camera on Chest (homage to Xu Jie) -->
+          <rect x="22" y="66" width="20" height="14" rx="3" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="2"/>
+          <circle cx="32" cy="73" r="4.5" fill="var(--secondary)" stroke="var(--outline)" stroke-width="2"/>
+          <!-- Arms & C-Hands -->
+          <path d="M12 56 Q2 66 5 80" fill="none" stroke="var(--primary)" stroke-width="10" stroke-linecap="round"/>
+          <path d="M12 56 Q2 66 5 80" fill="none" stroke="var(--outline)" stroke-width="2.5" stroke-linecap="round"/>
+          <circle cx="5" cy="84" r="6" fill="url(#headGrad)" stroke="var(--outline)" stroke-width="2.5"/>
+          <path d="M52 56 Q62 66 59 80" fill="none" stroke="var(--primary)" stroke-width="10" stroke-linecap="round"/>
+          <path d="M52 56 Q62 66 59 80" fill="none" stroke="var(--outline)" stroke-width="2.5" stroke-linecap="round"/>
+          <circle cx="59" cy="84" r="6" fill="url(#headGrad)" stroke="var(--outline)" stroke-width="2.5"/>
+          <!-- Little Taiwan Flag in Right Hand -->
+          <line x1="59" y1="48" x2="59" y2="88" stroke="var(--outline)" stroke-width="3" stroke-linecap="round"/>
+          <rect x="59" y="48" width="22" height="14" rx="2" fill="var(--tertiary)" stroke="var(--outline)" stroke-width="2"/>
+          <circle cx="70" cy="55" r="3" fill="var(--primary)"/>
+          <!-- Neck & Rounded Cylindrical Lego Head -->
+          <rect x="24" y="45" width="16" height="8" fill="var(--lego-skin-shade)" stroke="var(--outline)" stroke-width="2"/>
+          <rect x="13" y="14" width="38" height="33" rx="11" fill="url(#headGrad)" stroke="var(--outline)" stroke-width="2.5"/>
+          <!-- Head Stud -->
+          <rect x="23" y="6" width="18" height="9" rx="3" fill="var(--lego-skin)" stroke="var(--outline)" stroke-width="2.5"/>
+          <!-- Cute Cap Visor -->
+          <path d="M11 18 Q32 6 53 18 Z" fill="var(--secondary)" stroke="var(--outline)" stroke-width="2.5"/>
+          <rect x="10" y="16" width="44" height="5" rx="2.5" fill="var(--secondary)" stroke="var(--outline)" stroke-width="2"/>
+          <!-- Smiling Face -->
+          <circle cx="24" cy="29" r="3" fill="var(--outline)"/>
+          <circle cx="40" cy="29" r="3" fill="var(--outline)"/>
+          <circle cx="25" cy="28" r="1" fill="var(--lego-cloud)"/>
+          <circle cx="41" cy="28" r="1" fill="var(--lego-cloud)"/>
+          <circle cx="19" cy="34" r="3" fill="var(--primary-container)"/>
+          <circle cx="45" cy="34" r="3" fill="var(--primary-container)"/>
+          <path d="M25 36 Q32 42 39 36" fill="none" stroke="var(--outline)" stroke-width="2.5" stroke-linecap="round"/>
+        </g>
+      </svg>
+    </div>
+  </header>
+
+  <!-- Primary 3-Module Tab Navigation -->
+  <nav class="tab-nav" role="tablist" aria-label="學習模組切換">
+    <button type="button" role="tab" id="tab-mod1" class="brick-tab is-active" data-tab="mod1" aria-selected="true" aria-controls="panel-mod1" onclick="switchTab('mod1')">
+      <span>🧱 模組一：段落大意與結構</span>
+    </button>
+    <button type="button" role="tab" id="tab-mod2" class="brick-tab" data-tab="mod2" aria-selected="false" aria-controls="panel-mod2" onclick="switchTab('mod2')">
+      <span>🎯 模組二：閱讀四層次測驗</span>
+    </button>
+    <button type="button" role="tab" id="tab-mod3" class="brick-tab" data-tab="mod3" aria-selected="false" aria-controls="panel-mod3" onclick="switchTab('mod3')">
+      <span>🗺️ 模組三：心智圖與文本分析</span>
+    </button>
+  </nav>
+
+  <!-- =========================================================
+       MODULE 1: PARAGRAPH FLIP CARDS & STRUCTURE MATCHING
+       ========================================================= -->
+  <main id="panel-mod1" class="module-panel is-active" role="tabpanel" aria-labelledby="tab-mod1">
+    <!-- Part 1: Natural Paragraphs 1-10 Flip Cards -->
+    <section class="brick-card">
+      <div class="section-heading">
+        <div>
+          <h2>🧱 一、自然段整理：10 張積木翻轉卡（第 1～10 段）</h2>
+          <p class="section-desc">點一點積木卡片就能翻面查看各段核心大意與修辭祕密！試著先想想看，再翻開對答案喔。</p>
+        </div>
+        <div class="btn-row">
+          <button type="button" class="brick-btn btn-yellow" onclick="flipAllCards(true)">✨ 全部翻開看大意</button>
+          <button type="button" class="brick-btn btn-cream" onclick="flipAllCards(false)">🔄 全部蓋起來複習</button>
+        </div>
+      </div>
+
+      <div class="flip-progress-wrap">
+        <strong id="flip-progress-text">已翻閱複習：0 / 10 段</strong>
+        <div class="progress-track" aria-hidden="true">
+          <div id="flip-progress-bar" class="progress-fill"></div>
+        </div>
+      </div>
+
+      <div id="flip-grid" class="flip-grid"></div>
+    </section>
+
+    <!-- Part 2: Meaning Section Interactive Matching -->
+    <section class="brick-card">
+      <div class="section-heading">
+        <div>
+          <h2>🧩 二、意義段歸納：把自然段收進「總｜分｜分｜總」積木盒</h2>
+          <p class="section-desc">請為四個意義段挑選正確的「自然段範圍」與「核心主旨」，完成後按下檢查答案！</p>
+        </div>
+        <div class="btn-row">
+          <button type="button" class="brick-btn btn-red" onclick="checkMatching()">✅ 檢查答案</button>
+          <button type="button" class="brick-btn btn-cream" onclick="resetMatching()">🔄 清除重填</button>
+        </div>
+      </div>
+
+      <div id="match-summary-banner" class="inline-banner" role="status" aria-live="polite"></div>
+
+      <div id="matching-grid" class="matching-grid"></div>
+    </section>
+  </main>
+
+  <!-- =========================================================
+       MODULE 2: 4-LEVEL READING COMPREHENSION QUIZ (16 QUESTIONS)
+       ========================================================= -->
+  <section id="panel-mod2" class="module-panel" role="tabpanel" aria-labelledby="tab-mod2">
+    <div class="brick-card">
+      <div class="section-heading">
+        <div>
+          <h2>🎯 閱讀理解四層次挑戰（共 16 題）</h2>
+          <p class="section-desc">依序挑戰「提取訊息、推論訊息、詮釋整合、比較評估」四大關卡。每選一題都會立刻出現鼓勵與詳細解析！</p>
+        </div>
+        <div class="btn-row">
+          <button type="button" id="btn-reset-quiz-top" class="brick-btn btn-cream" onclick="handleResetQuiz(this)">🔄 重新測驗</button>
+        </div>
+      </div>
+
+      <!-- Live Quiz HUD -->
+      <div class="quiz-hud">
+        <div class="hud-tile">
+          <span class="hud-label">作答進度</span>
+          <span class="hud-value" id="quiz-answered-count">0 / 16 題</span>
+        </div>
+        <div class="hud-tile">
+          <span class="hud-label">目前答對題數</span>
+          <span class="hud-value" id="quiz-correct-count">0 題</span>
+        </div>
+        <div class="hud-tile">
+          <span class="hud-label">即時換算分數（滿分 100）</span>
+          <span class="hud-value" id="quiz-live-score">0 分</span>
+        </div>
+      </div>
+
+      <!-- Filter Pills -->
+      <div class="level-filter-row" role="group" aria-label="篩選測驗層次">
+        <button type="button" class="level-pill is-active" data-level="all" onclick="filterQuizLevel('all')">🌟 顯示全部 (16題)</button>
+        <button type="button" class="level-pill" data-level="extract" onclick="filterQuizLevel('extract')">🔍 1. 提取訊息 (4題)</button>
+        <button type="button" class="level-pill" data-level="infer" onclick="filterQuizLevel('infer')">💡 2. 推論訊息 (4題)</button>
+        <button type="button" class="level-pill" data-level="integrate" onclick="filterQuizLevel('integrate')">🧩 3. 詮釋整合 (4題)</button>
+        <button type="button" class="level-pill" data-level="evaluate" onclick="filterQuizLevel('evaluate')">⚖️ 4. 比較評估 (4題)</button>
+      </div>
+
+      <!-- Questions Container -->
+      <div id="quiz-container" style="display: grid; gap: var(--space-xl);"></div>
+
+      <!-- Final Score & Title Reward Panel -->
+      <div class="score-board">
+        <div class="section-heading">
+          <div>
+            <h2 style="margin:0;">🏆 測驗結算與稱號頒獎臺</h2>
+            <p class="section-desc" id="score-prompt-msg">作答完成後，點擊右側按鈕計算總分並領取專屬樂高積木人稱號！</p>
+          </div>
+          <div class="btn-row">
+            <button type="button" class="brick-btn btn-blue" onclick="calculateFinalScore()">🏆 計算總分與獲得稱號</button>
+            <button type="button" id="btn-reset-quiz-bottom" class="brick-btn btn-cream" onclick="handleResetQuiz(this)">🔄 重新測驗</button>
+          </div>
+        </div>
+
+        <div id="score-result-box" class="score-result-box" aria-live="polite">
+          <div class="score-big-circle">
+            <span class="score-num" id="final-score-num">0</span>
+            <span class="score-unit">分 / 100</span>
+          </div>
+          <div>
+            <div style="font-size: var(--label-size); font-weight: 800; color: var(--secondary);">🎉 獲得榮譽稱號</div>
+            <h3 id="final-rank-title" style="margin: var(--space-xs) 0; font-size: var(--headline-size);"></h3>
+            <p id="final-rank-desc" style="margin: 0 0 var(--space-sm); color: var(--on-surface-variant);"></p>
+            <div id="level-breakdown" class="level-breakdown"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       MODULE 3: MIND MAP, STRUCTURE & TEXT ANALYSIS
+       ========================================================= -->
+  <section id="panel-mod3" class="module-panel" role="tabpanel" aria-labelledby="tab-mod3">
+    <!-- Part 1: Visual Mind Map & Structure Ladder -->
+    <div class="brick-card">
+      <div class="section-heading">
+        <div>
+          <h2>🗺️ 一、課文重點心智圖與結構總表</h2>
+          <p class="section-desc">一張圖看懂《臺灣的驕傲》的文體、主旨、四段階梯結構與說明文寫作祕訣。</p>
+        </div>
+      </div>
+
+      <div class="mindmap-root">
+        <div class="mindmap-core-banner">
+          <span style="font-size: var(--label-size); font-weight: 900;">🌟 核心主題心智圖</span>
+          <strong style="font-size: var(--headline-size);">第六課《臺灣的驕傲》（作者：許傑）</strong>
+          <span>「認識家鄉建築，培養在地情懷，並以臺灣為傲」</span>
+        </div>
+
+        <div class="mindmap-branches">
+          <div class="branch-card branch-red">
+            <h3 style="margin:0;">📘 文本檔案與主旨</h3>
+            <ul style="margin:0; padding-left: 1.25rem; display: grid; gap: var(--space-xs);">
+              <li><strong>文本表述：</strong>說明文本（事物類）</li>
+              <li><strong>文章大意：</strong>臺灣雖小，卻有西螺大橋與臺北一○一兩大令人佩服的成就，曾讓世界看見臺灣，至今仍是臺灣人的驕傲。</li>
+              <li><strong>情感主旨：</strong>認識家鄉建築特色與功能，培養在地關懷與文化認同。</li>
+            </ul>
+          </div>
+
+          <div class="branch-card branch-blue">
+            <h3 style="margin:0;">🏗️ 空間順序對照</h3>
+            <ul style="margin:0; padding-left: 1.25rem; display: grid; gap: var(--space-xs);">
+              <li><strong>西螺大橋（由上而下）：</strong><br>第 3 段「大橋上」31 個鮮紅鋼拱 ➔ 第 4 段「大橋下」32 座水泥橋墩與觀光文化節。</li>
+              <li><strong>臺北一○一（由外而內）：</strong><br>第 7 段「大樓外」鼎字造型、八個梯形、吉祥紋飾 ➔ 第 8 段「大樓內」阻尼器、超高速電梯、觀景平臺。</li>
+            </ul>
+          </div>
+
+          <div class="branch-card branch-green">
+            <h3 style="margin:0;">✍️ 四大寫作手法</h3>
+            <ul style="margin:0; padding-left: 1.25rem; display: grid; gap: var(--space-xs);">
+              <li><strong>總分分總結構：</strong>總說開頭 ➔ 分說兩建築 ➔ 總結呼應首段。</li>
+              <li><strong>數據說明法：</strong>精確數據增強說服力，約略數據幫助想像。</li>
+              <li><strong>多元修辭：</strong>譬喻、擬人、映襯、雙關、頂真、視覺摹寫。</li>
+              <li><strong>四大複句：</strong>轉折、條件、遞進、因果複句。</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Step Ladder Structure -->
+        <div>
+          <h3 style="margin: 0 0 var(--space-sm);">🪜 「總｜分｜分｜總」文章階梯圖</h3>
+          <div class="ladder-flow">
+            <div class="ladder-step step-1">
+              <strong>1️⃣ 總說（第 1 段）</strong>
+              <span>臺灣雖是小島，卻有令人佩服的成就，讓世界看見臺灣。</span>
+            </div>
+            <div class="ladder-step step-2">
+              <strong>2️⃣ 分說一：西螺大橋（第 2–5 段）</strong>
+              <span>曾為亞洲第一長橋。上：紅鋼拱；下：巨人橋墩；今仍是最「紅」地標。</span>
+            </div>
+            <div class="ladder-step step-3">
+              <strong>3️⃣ 分說二：臺北一○一（第 6–9 段）</strong>
+              <span>曾為世界第一高樓。外：鼎字節節高升；內：阻尼器與電梯；跨年煙火全球矚目。</span>
+            </div>
+            <div class="ladder-step step-4">
+              <strong>4️⃣ 總結（第 10 段）</strong>
+              <span>雖放下第一名光環，仍守護臺灣、讓世界驚羨（首尾呼應）。</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Part 2: Interactive Writing Technique Explorer -->
+    <div class="brick-card">
+      <div class="section-heading">
+        <div>
+          <h2>🧰 二、說明文寫作手法百寶箱（點選標籤看課文實例）</h2>
+          <p class="section-desc">切換下方積木按鈕，查看課文如何活用「數據、修辭、句型」讓建築介紹變得生動又令人感動。</p>
+        </div>
+      </div>
+
+      <div class="technique-tabs" role="group" aria-label="寫作手法分類">
+        <button type="button" class="tech-btn is-active" data-tech="data" onclick="showTechnique('data')">📏 數據說明法</button>
+        <button type="button" class="tech-btn" data-tech="rhetoric" onclick="showTechnique('rhetoric')">🎨 修辭魔法師</button>
+        <button type="button" class="tech-btn" data-tech="sentences" onclick="showTechnique('sentences')">🔗 四大重點複句</button>
+      </div>
+
+      <div id="tech-detail-box" class="tech-detail-box" aria-live="polite"></div>
+    </div>
+
+    <!-- Part 3: Side-by-Side Comparison & Visual Data Scale -->
+    <div class="brick-card">
+      <div class="section-heading">
+        <div>
+          <h2>⚖️ 三、兩大臺灣之光超級比一比</h2>
+          <p class="section-desc">對照西螺大橋與臺北一○一的「建築身分證」數據與文化特色。</p>
+        </div>
+      </div>
+
+      <!-- Visual Proportional Brick Scale -->
+      <div class="scale-chart">
+        <strong>📐 尺度視覺比較（全長 vs 樓高）</strong>
+        <div class="scale-bar-row">
+          <span>🌉 雲林西螺大橋 全長：<strong>1,939 公尺</strong>（水平跨越濁水溪）</span>
+          <div class="scale-bar-track">
+            <div class="scale-bar-fill bar-xiluo">1,939 m</div>
+          </div>
+        </div>
+        <div class="scale-bar-row">
+          <span>🏙️ 臺北一○一 樓高：<strong>508 公尺</strong>（垂直挺立信義區）</span>
+          <div class="scale-bar-track">
+            <div class="scale-bar-fill bar-t101">508 m</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="compare-table-wrap">
+        <table class="compare-table">
+          <thead>
+            <tr>
+              <th>比較項目</th>
+              <th>🌉 雲林西螺大橋</th>
+              <th>🏙️ 臺北一○一</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>完工年代</strong></td>
+              <td>民國 41 年（12 月 25 日）</td>
+              <td>民國 93 年年底</td>
+            </tr>
+            <tr>
+              <td><strong>關鍵數據</strong></td>
+              <td>全長 1,939 公尺；31 個鋼拱；32 座約兩層樓高水泥橋墩</td>
+              <td>樓高 508 公尺；8 個梯形各 8 層樓；660 公噸阻尼器；37 秒超高速電梯</td>
+            </tr>
+            <tr>
+              <td><strong>歷史光環</strong></td>
+              <td>曾是「亞洲第一長橋」（遠東第一大橋）</td>
+              <td>曾是「世界第一高樓」</td>
+            </tr>
+            <tr>
+              <td><strong>說明順序</strong></td>
+              <td>空間順序：<strong>由上而下</strong>（大橋上 ➔ 大橋下）</td>
+              <td>空間順序：<strong>由外而內</strong>（大樓外觀 ➔ 大樓內部）</td>
+            </tr>
+            <tr>
+              <td><strong>造型寓意</strong></td>
+              <td>鮮紅鋼拱如「鋼鐵紅龍」，水泥橋墩如「高舉雙手的巨人」</td>
+              <td>「鼎」字與竹子「節節高升」造型；如意、古錢、雲紋祈求生意好、平安如意</td>
+            </tr>
+            <tr>
+              <td><strong>文化記憶</strong></td>
+              <td>曾印於紙鈔上；每年舉辦「西螺大橋觀光文化節」</td>
+              <td>從「仰望」到「俯視」；每年跨年煙火吸引全世界注意</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Part 4: Deep Text Analysis & Critical Thinking -->
+    <div class="brick-card">
+      <div class="section-heading">
+        <div>
+          <h2>🧠 四、深度文本分析與思辨練習</h2>
+          <p class="section-desc">點開每一道思考題，看看作者在說明文中藏了哪些巧思與深層價值觀。</p>
+        </div>
+      </div>
+
+      <div class="analysis-grid">
+        <div class="think-card is-open">
+          <button type="button" class="think-trigger" onclick="toggleThinkCard(this)">
+            <span>1. 多元文體特色：為什麼這篇「說明文」讀起來像溫暖的故事？</span>
+            <span>▾</span>
+          </button>
+          <div class="think-body">
+            說明文的核心任務是把事物的特徵、數據與功能說清楚，容易寫得像百科全書一樣生硬。但作者許傑在客觀介紹「1939 公尺」、「508 公尺」、「阻尼器」的同時，加入了<strong>視覺摹寫（火紅鋼拱）、譬喻（鋼鐵紅龍、巨人）和擬人（守護車輛、靜靜俯視街道）</strong>，讓冰冷的鋼鐵與水泥有了生命力與溫度，也更容易引發讀者對家鄉的情感。
+          </div>
+        </div>
+
+        <div class="think-card">
+          <button type="button" class="think-trigger" onclick="toggleThinkCard(this)">
+            <span>2. 因果推論：從「紙鈔身影」與「觀光文化節」可以推論出什麼？</span>
+            <span>▾</span>
+          </button>
+          <div class="think-body">
+            能登上國家發行的紙鈔，代表該建築對當時的經濟交通與國家榮譽具有無可取代的代表性；而當地居民每年自發舉辦「西螺大橋觀光文化節」感謝大橋多年守護，更說明了即使交通地位隨著時代改變，西螺大橋依然是凝聚地方情感與文化認同的重要精神地標。
+          </div>
+        </div>
+
+        <div class="think-card">
+          <button type="button" class="think-trigger" onclick="toggleThinkCard(this)">
+            <span>3. 觀點比較：「放下第一名的光環，依然是臺灣人的驕傲」代表什麼價值觀？</span>
+            <span>▾</span>
+          </button>
+          <div class="think-body">
+            世界紀錄總會不斷被新建築打破（例如課本補充圖卡中的杜拜哈里發塔、吉隆坡默迪卡 118、上海中心大廈等），但「第一名」只是一時的頭銜。真正讓臺灣人驕傲的，是建造過程中所展現的勇氣、工藝智慧，以及這兩座建築曾經讓世界看見臺灣、並世世代代陪伴居民生活的歷史記憶。
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer-note">
+    內容嚴格依據國語第六課《臺灣的驕傲》（許傑著）教學資料編製・完全離線單一檔案互動學習網頁
+  </footer>
+</div>
+
+<api-shim></api-shim>
+<script>
+// =========================================================
+// DATA DEFINITIONS (All strings use backtick literals)
+// =========================================================
+
+const PARAGRAPHS_DATA = [
+  {
+    num: 1,
+    group: `intro`,
+    groupLabel: `總說`,
+    prompt: `小小寶島臺灣，為什麼能讓全世界看見？`,
+    summary: `總說寶島臺灣雖小，卻有不少令人佩服的成就，讓世界看見臺灣。`,
+    tags: [`映襯：小小島 vs 成就`, `總說開頭`]
+  },
+  {
+    num: 2,
+    group: `bridge`,
+    groupLabel: `分說一・西螺大橋`,
+    prompt: `西螺大橋有多長、何時落成？作者把它比喻成什麼？`,
+    summary: `介紹雲林西螺大橋的建造年代（民國四十一年）、全長（一千九百三十九公尺）與曾為亞洲第一長橋的歷史，形容如一條不怕挑戰的鋼鐵紅龍。`,
+    tags: [`譬喻：鋼鐵紅龍`, `精確數據：1939公尺`]
+  },
+  {
+    num: 3,
+    group: `bridge`,
+    groupLabel: `分說一・大橋上`,
+    prompt: `走到「大橋上」，會看到什麼樣的結構守護往來車輛？`,
+    summary: `描述西螺大橋上有三十一個鮮紅鋼拱隧道的特徵，數十年來度過無數地震及大水，保護往來的車子。`,
+    tags: [`空間：大橋上`, `視覺摹寫：鮮紅、火紅`, `擬人：保護`]
+  },
+  {
+    num: 4,
+    group: `bridge`,
+    groupLabel: `分說一・大橋下`,
+    prompt: `「大橋下」有什麼巨型結構？當地人每年還會舉辦什麼活動？`,
+    summary: `描述橋下有三十二座約兩層樓高的水泥橋墩，如同巨人高舉雙手撐住橋身，以及當地每年舉辦「西螺大橋觀光文化節」感謝大橋守護。`,
+    tags: [`空間：大橋下`, `譬喻：高舉雙手的巨人`, `約略數據：約兩層樓`]
+  },
+  {
+    num: 5,
+    group: `bridge`,
+    groupLabel: `分說一・地標意義`,
+    prompt: `紙鈔上曾出現什麼？為什麼現在它仍是最「紅」的地標？`,
+    summary: `提到以前發行的紙鈔上有大橋身影記錄重要地位，如今雖然已不是第一長橋，仍是西螺最「紅」的地標。`,
+    tags: [`雙關：最「紅」的地標`, `轉折複句：雖然……但……`]
+  },
+  {
+    num: 6,
+    group: `tower`,
+    groupLabel: `分說二・臺北一○一`,
+    prompt: `臺北一○一有多高、何時完工？帶給人們什麼感受？`,
+    summary: `介紹臺北一○一的樓高（五百零八公尺）、完工年代（民國九十三年年底）與曾為世界第一高樓，無論白天黑夜都是人們仰望的臺灣驕傲。`,
+    tags: [`條件複句：無論……都……`, `精確數據：508公尺`]
+  },
+  {
+    num: 7,
+    group: `tower`,
+    groupLabel: `分說二・大樓外觀`,
+    prompt: `「大樓外觀」是什麼造型？表面的圖案有什麼吉祥祝福？`,
+    summary: `詳細說明臺北一○一的「鼎」字造型、中間八個梯形往上堆（各八層樓，節節高升）及如意、古錢、雲紋圖案意涵（生意好、平安如意）。`,
+    tags: [`空間：大樓外`, `譬喻：像竹子節節高升`]
+  },
+  {
+    num: 8,
+    group: `tower`,
+    groupLabel: `分說二・大樓內部`,
+    prompt: `走進「大樓內部」，有哪些曾經創下世界紀錄的設施？`,
+    summary: `介紹大樓內部的阻尼器（減輕地震和巨風搖晃）、超高速電梯與高處的室內觀景平臺，都曾創下當時的世界紀錄。`,
+    tags: [`空間：大樓內`, `科技防災：阻尼器`]
+  },
+  {
+    num: 9,
+    group: `tower`,
+    groupLabel: `分說二・觀光魅力`,
+    prompt: `臺北一○一如何像人一樣看著街道？每年什麼活動最吸引全球？`,
+    summary: `描述臺北一○一擬人化靜靜俯視街道看著人們來去，以及每年跨年煙火更是吸引全世界的注意。`,
+    tags: [`擬人：靜靜俯視`, `遞進複句：除了……更……`]
+  },
+  {
+    num: 10,
+    group: `outro`,
+    groupLabel: `總結`,
+    prompt: `雖然不再是世界或亞洲第一，為什麼它們仍是臺灣人的驕傲？`,
+    summary: `總結西螺大橋與臺北一○一雖放下第一名光環，至今仍守在臺灣一角，因為它們曾讓全世界看見令人驚羨的臺灣，仍是臺灣人的驕傲。`,
+    tags: [`頂真：看見，看見臺灣`, `因果複句：因為……`]
+  }
+];
+
+const MATCHING_SLOTS = [
+  {
+    id: `slot_intro`,
+    title: `總說`,
+    badge: `開頭`,
+    correctRange: `1`,
+    correctTheme: `theme_intro`,
+    explain: `第 1 自然段利用「小小島」與「令人佩服的成就」對比作為總說開頭，點出文章要介紹的兩個讓世界看見臺灣的成就。`
+  },
+  {
+    id: `slot_bridge`,
+    title: `分說一（西螺大橋）`,
+    badge: `空間：上 ➔ 下`,
+    correctRange: `2-5`,
+    correctTheme: `theme_bridge`,
+    explain: `第 2～5 自然段依序介紹西螺大橋的歷史數據（第2段）、大橋上鋼拱（第3段）、大橋下橋墩與文化節（第4段）及最「紅」地標地位（第5段）。`
+  },
+  {
+    id: `slot_tower`,
+    title: `分說二（臺北一○一）`,
+    badge: `空間：外 ➔ 內`,
+    correctRange: `6-9`,
+    correctTheme: `theme_tower`,
+    explain: `第 6～9 自然段依序介紹臺北一○一的高度與紀錄（第6段）、大樓外觀造型（第7段）、大樓內部設施（第8段）及跨年煙火魅力（第9段）。`
+  },
+  {
+    id: `slot_outro`,
+    title: `總結`,
+    badge: `首尾呼應`,
+    correctRange: `10`,
+    correctTheme: `theme_outro`,
+    explain: `第 10 自然段總結兩座建築雖然卸下第一名光環，卻讓世界看見令人驚羨的臺灣，與第 1 段首尾呼應。`
+  }
+];
+
+const RANGE_OPTIONS = [
+  { value: ``, label: `-- 請選擇自然段範圍 --` },
+  { value: `1`, label: `第 1 自然段` },
+  { value: `2-5`, label: `第 2～5 自然段` },
+  { value: `6-9`, label: `第 6～9 自然段` },
+  { value: `10`, label: `第 10 自然段` }
+];
+
+const THEME_OPTIONS = [
+  { value: ``, label: `-- 請選擇意義段主旨 --` },
+  { value: `theme_tower`, label: `曾是世界第一高樓，從外觀造型、內部阻尼器到跨年煙火皆吸引全球注目` },
+  { value: `theme_outro`, label: `雖已放下第一名光環，曾讓全世界看見臺灣，至今仍是臺灣人的驕傲` },
+  { value: `theme_intro`, label: `寶島臺灣雖然小，卻有不少令人佩服的成就，讓世界看見臺灣` },
+  { value: `theme_bridge`, label: `曾是亞洲第一長橋，從橋上鋼拱到橋下橋墩守護來往車輛，仍是最「紅」地標` }
+];
+
+// 16 Questions across 4 levels (4 each). Correct choices balanced: A=4, B=4, C=4, D=4
+const QUIZ_QUESTIONS = [
+  // Level 1: 提取訊息 (B, D, A, C)
+  {
+    id: 1,
+    level: `extract`,
+    levelName: `提取訊息`,
+    source: `出自第 2 自然段`,
+    stem: `雲林西螺大橋全長是多少公尺？又是在民國幾年落成？`,
+    options: [
+      `全長五百零八公尺，民國九十三年落成`,
+      `全長一千九百三十九公尺，民國四十一年落成`,
+      `全長一千三百九十公尺，民國五十一年落成`,
+      `全長二千零一十公尺，民國三十九年落成`
+    ],
+    answer: 1, // B
+    explain: `根據第 2 自然段：「雲林有座西螺大橋，全長一千九百三十九公尺。它在民國四十一年落成時，曾是亞洲第一長橋。」（508 公尺與民國 93 年是臺北一○一的數據。）`
+  },
+  {
+    id: 2,
+    level: `extract`,
+    levelName: `提取訊息`,
+    source: `出自第 3、4 自然段`,
+    stem: `關於西螺大橋「大橋上」與「大橋下」的構造數量，下列敘述哪一項正確？`,
+    options: [
+      `橋上有八個鋼拱隧道，橋下有八座水泥橋墩`,
+      `橋上有三十二個鋼拱隧道，橋下有三十一座水泥橋墩`,
+      `橋上有二十一個鋼拱隧道，橋下有三十座水泥橋墩`,
+      `橋上有三十一個鮮紅鋼拱隧道，橋下有三十二座水泥橋墩`
+    ],
+    answer: 3, // D
+    explain: `根據第 3 自然段「大橋上，有三十一個鮮紅鋼拱隧道」以及第 4 自然段「大橋下，有三十二座約兩層樓高的水泥橋墩」，兩組數字不可弄混喔！`
+  },
+  {
+    id: 3,
+    level: `extract`,
+    levelName: `提取訊息`,
+    source: `出自第 6 自然段`,
+    stem: `臺北一○一在民國九十三年年底完工時，樓高是多少公尺，成為當時的世界第一高樓？`,
+    options: [
+      `五百零八公尺`,
+      `六百六十公尺`,
+      `八百零八公尺`,
+      `一千九百三十九公尺`
+    ],
+    answer: 0, // A
+    explain: `根據第 6 自然段：「臺北一○一，樓高五百零八公尺，在民國九十三年年底完工時，成為世界第一高樓。」（660 公噸則是阻尼器的重量。）`
+  },
+  {
+    id: 4,
+    level: `extract`,
+    levelName: `提取訊息`,
+    source: `出自第 8 自然段`,
+    stem: `臺北一○一大樓內部裝有什麼重要裝置，能減輕地震和巨風帶來的搖晃，讓人們更加安全？`,
+    options: [
+      `鮮紅鋼拱隧道`,
+      `兩層樓高水泥橋墩`,
+      `曾是世界最大的「阻尼器」`,
+      `太陽能發電風車`
+    ],
+    answer: 2, // C
+    explain: `根據第 8 自然段：「大樓的內部裝有曾是世界最大的『阻尼器』，這顆大球能減輕地震和巨風帶來的搖晃，讓人們更加安全。」`
+  },
+
+  // Level 2: 推論訊息 (C, A, D, B)
+  {
+    id: 5,
+    level: `infer`,
+    levelName: `推論訊息`,
+    source: `出自第 4 自然段`,
+    stem: `作者為什麼將橋下約兩層樓高的水泥橋墩形容成「高舉雙手的巨人」？`,
+    options: [
+      `因為橋墩上面雕刻了許多古代巨人的石像`,
+      `因為橋墩會自己左右移動，和遊客招手打招呼`,
+      `因為橋墩約兩層樓高十分高大堅固，彷彿巨人用大手穩穩撐住巨大的橋身`,
+      `因為每年觀光文化節都會在橋墩上舉辦舉重比賽`
+    ],
+    answer: 2, // C
+    explain: `從第 4 自然段「有三十二座約兩層樓高的水泥橋墩，如同一個個巨人高舉雙手，撐住橋身」可推論，作者用比喻與擬人來突顯橋墩高大有力、守護橋身的作用。`
+  },
+  {
+    id: 6,
+    level: `infer`,
+    levelName: `推論訊息`,
+    source: `出自第 5 自然段`,
+    stem: `作者說西螺大橋至今仍是西螺最「紅」的地標，這裡的「紅」運用了雙關修辭，包含哪兩層含意？`,
+    options: [
+      `指橋身鮮紅色的外貌，也指它在當地深受喜愛、顯耀且極具代表性`,
+      `指橋上曾經發生過大火，也指太陽下山時的夕陽顏色`,
+      `指橋身是用紅磚頭蓋成的，也指每年跨年都會放紅色煙火`,
+      `指橋下種滿了紅色櫻花，也指以前紙鈔是用紅紙印製的`
+    ],
+    answer: 0, // A
+    explain: `根據第 5 自然段賞析，最「紅」的地標是雙關語：一層指大橋鮮紅色的外觀，另一層指西螺大橋承載在地居民情感，是當地最著名、最有魅力的代表地標。`
+  },
+  {
+    id: 7,
+    level: `infer`,
+    levelName: `推論訊息`,
+    source: `出自第 6 自然段`,
+    stem: `為什麼作者會在課文中說臺北一○一是人們「仰望」的臺灣驕傲？`,
+    options: [
+      `因為大樓只開放給鳥類在屋頂築巢觀賞`,
+      `因為人們必須爬到山頂才能往下看到這座大樓`,
+      `因為大樓的觀景平臺規定旅客只能抬頭看天花板`,
+      `因為臺北一○一非常高大宏偉，人們站在地面觀賞時必須抬頭往上看`
+    ],
+    answer: 3, // D
+    explain: `「仰望」指抬頭向上看。臺北一○一樓高五百零八公尺，非常高聳宏偉，人們在街道上自然會抬頭欣賞，同時也帶有敬佩、引以為傲的情感。`
+  },
+  {
+    id: 8,
+    level: `infer`,
+    levelName: `推論訊息`,
+    source: `出自第 7 自然段`,
+    stem: `臺北一○一大樓的表面外觀為什麼要特別設計「如意、古錢及雲紋」的圖案造型？`,
+    options: [
+      `為了讓超高速電梯在運作時能夠減少風阻`,
+      `因為它是金融大樓，這些吉祥紋飾象徵生意興隆、財運亨通與平安如意`,
+      `為了遮住大樓外牆破損的水泥和鋼筋`,
+      `因為這是參考西螺大橋鋼拱隧道的設計而來的`
+    ],
+    answer: 1, // B
+    explain: `根據第 6、7 自然段，臺北一○一是「金融大樓」，表面設計古代錢幣（古錢）、如意與雲紋造型，正是為了寄託「希望生意好、平安如意」的美好祝福。`
+  },
+
+  // Level 3: 詮釋整合 (D, B, C, A)
+  {
+    id: 9,
+    level: `integrate`,
+    levelName: `詮釋整合`,
+    source: `出自全課結構（第 1～10 自然段）`,
+    stem: `整體來看，《臺灣的驕傲》這篇文章主要採用了哪一種寫作架構？`,
+    options: [
+      `依照春夏秋冬的時間先後順序描寫景色變化`,
+      `先寫自己的旅遊心情，最後才揭曉答案的記敘文`,
+      `採用自問自答的設問法貫穿全文的童詩`,
+      `「總—分—分—總」結構：先總說臺灣成就，再分述兩座建築，最後總結呼應`
+    ],
+    answer: 3, // D
+    explain: `本課為事物類說明文，嚴謹採用「總｜分｜分｜總」結構：第 1 段總說 ➔ 第 2～5 段分說一（西螺大橋）➔ 第 6～9 段分說二（臺北一○一）➔ 第 10 段總結並呼應首段。`
+  },
+  {
+    id: 10,
+    level: `integrate`,
+    levelName: `詮釋整合`,
+    source: `整合第 2～10 自然段`,
+    stem: `根據課文內容，雲林西螺大橋與臺北一○一這兩座建築有什麼共同點？`,
+    options: [
+      `兩座建築都位於臺灣北部，且外觀都是鮮紅色`,
+      `兩座建築都曾擁有「第一名」的榮耀光環，也都是讓世界看見臺灣的重要地標`,
+      `兩座建築都在內部裝有六百六十公噸的阻尼器`,
+      `兩座建築都是由同一位建築師在民國四十一年設計完工`
+    ],
+    answer: 1, // B
+    explain: `整合課文內容：西螺大橋曾是亞洲第一長橋，臺北一○一曾是世界第一高樓，兩者都曾獲得第一名的光環、都是當地重要地標，且都曾讓全世界看見臺灣。`
+  },
+  {
+    id: 11,
+    level: `integrate`,
+    levelName: `詮釋整合`,
+    source: `整合第 3～4 段與第 7～8 段`,
+    stem: `作者在分別說明「西螺大橋」與「臺北一○一」時，所使用的「空間說明順序」有什麼不同？`,
+    options: [
+      `西螺大橋是由內而外；臺北一○一是由下而上`,
+      `西螺大橋是由東到西；臺北一○一是由北到南`,
+      `西螺大橋是「由上而下」（大橋上 ➔ 大橋下）；臺北一○一是「由外而內」（外觀 ➔ 內部）`,
+      `兩座建築都沒有按照空間順序，而是隨意跳躍介紹`
+    ],
+    answer: 2, // C
+    explain: `對照課文：第 3 段寫「大橋上」鋼拱、第 4 段寫「大橋下」橋墩，是「由上而下」；第 7 段寫「大樓外觀」、第 8 段寫「大樓內部」，則是「由外而內」，條理非常分明！`
+  },
+  {
+    id: 12,
+    level: `integrate`,
+    levelName: `詮釋整合`,
+    source: `出自全課主旨（第 1、10 自然段）`,
+    stem: `作者許傑撰寫《臺灣的驕傲》一文，最想帶給讀者什麼核心啟發？`,
+    options: [
+      `透過認識家鄉代表建築的成就與故事，培養在地情懷並珍愛臺灣這塊土地`,
+      `鼓勵大家長大後一定要蓋出比世界第一高樓更矮的橋梁`,
+      `提醒觀光客出國旅遊時不要忘記收集各國舊紙鈔`,
+      `說明臺灣因為島嶼面積太小，所以很難建造大型公共建設`
+    ],
+    answer: 0, // A
+    explain: `本課主旨在引導學生認識家鄉建築的歷史與特色，明白它們曾讓世界看見臺灣，進而激發本土意識，珍愛臺灣這塊土地並以臺灣為傲。`
+  },
+
+  // Level 4: 比較評估 (A, C, B, D)
+  {
+    id: 13,
+    level: `evaluate`,
+    levelName: `比較評估`,
+    source: `評估第 2、4、6 段寫作手法`,
+    stem: `課文中同時使用了「精確數字」（如 1939 公尺、508 公尺）與「約略數字」（如約兩層樓高），這樣搭配有什麼效果？`,
+    options: [
+      `精確數字給人真實感與說服力，約略數字則能連結生活經驗，讓讀者輕鬆想像大小`,
+      `作者忘記橋墩的實際高度，只好隨便猜一個大約的樓層數`,
+      `這兩種數字功能完全相同，只是為了讓文章字數看起來比較多`,
+      `約略數字比較精準可靠，精確數字反而會讓讀者覺得難以理解`
+    ],
+    answer: 0, // A
+    explain: `在說明文中，「1939 公尺、508 公尺」等精確數字能展現客觀專業與說服力；而「約兩層樓高」這種約略生活化比較，能幫助小讀者立刻在腦海想像橋墩有多高！`
+  },
+  {
+    id: 14,
+    level: `evaluate`,
+    levelName: `比較評估`,
+    source: `比較第 6 段與第 9 段寫法`,
+    stem: `第 6 段寫人們「仰望」臺北一○一，第 9 段卻寫臺北一○一「靜靜俯視」街道，作者這樣運用視角對比與擬人有什麼好處？`,
+    options: [
+      `讓讀者以為臺北一○一是一棟會走路的機器人大樓`,
+      `說明站在大樓頂端看街道的人全都感到頭暈害怕`,
+      `生動展現大樓的巍峨高度，並賦予建築溫柔守護街道與人們的情感，前後呼應`,
+      `代表大樓已經老舊，無法再像以前一樣讓人抬頭欣賞`
+    ],
+    answer: 2, // C
+    explain: `「仰望」（從下往上看）與「俯視」（從高處往下看）形成空間視角的完美呼應；將大樓擬人化為「靜靜俯視、看著人們來去」，更讓建築像長輩或守護者般充滿溫情。`
+  },
+  {
+    id: 15,
+    level: `evaluate`,
+    levelName: `比較評估`,
+    source: `評估第 10 自然段核心價值觀`,
+    stem: `西螺大橋與臺北一○一如今都已不再是「第一名」，為什麼作者在結尾仍堅持稱它們為臺灣人的驕傲？`,
+    options: [
+      `因為外國媒體不知道已經有其他國家蓋出更高的建築`,
+      `因為真正的榮耀不只在於永遠占據第一名，而在於它們曾讓世界看見臺灣，並長久陪伴與守護土地`,
+      `因為只要把大樓和橋梁重新漆成鮮紅色，就能重回世界第一名`,
+      `因為全臺灣只有這兩座建築物曾經拿過建築設計獎項`
+    ],
+    answer: 1, // B
+    explain: `第 10 段傳達了成熟的價值觀：世界之最的頭銜終會被超越，但建築曾經展現的突破勇氣、讓世界看見臺灣的歷史意義，以及在地的文化記憶，才是永不褪色的驕傲。`
+  },
+  {
+    id: 16,
+    level: `evaluate`,
+    levelName: `比較評估`,
+    source: `延伸連結第 4、5 段與生活經驗`,
+    stem: `讀完西螺大橋與「西螺大橋觀光文化節」的故事，你認為一座家鄉地標對當地居民最重要的價值是什麼？`,
+    options: [
+      `只能印在舊紙鈔上當作骨董高價賣出`,
+      `讓外地遊客拍照打卡後就立刻離開，不需要有任何互動`,
+      `一定要不斷加高或加長，才能得到家鄉居民的尊重`,
+      `不只是交通或商業設施，更是凝聚社區感情、承載共同記憶與在地認同的文化象徵`
+    ],
+    answer: 3, // D
+    explain: `課文賞析指出，舉辦「西螺大橋觀光文化節」能凝聚社區民眾感情、展現橋梁之美。這啟發我們：家鄉地標最大的力量，是連結人與土地的情感與共同回憶！`
+  }
+];
+
+const TECHNIQUE_DETAILS = {
+  data: {
+    title: `📏 數據說明法：精確數字 × 約略數字的完美搭配`,
+    desc: `說明事物時，數據能讓人感受到真實性，不會只是空泛的形容。課文中巧妙使用了兩種數據：`,
+    items: [
+      `<strong>精確數字（具說服力與真實感）：</strong>西螺大橋全長 <strong>1,939 公尺</strong>、民國 <strong>41 年</strong>落成、橋上 <strong>31 個</strong>鋼拱隧道、橋下 <strong>32 座</strong>橋墩；臺北一○一樓高 <strong>508 公尺</strong>、民國 <strong>93 年</strong>底完工、<strong>8 個</strong>梯形各 <strong>8 層樓</strong>。`,
+      `<strong>約略數字（貼近生活、容易想像）：</strong>水泥橋墩「<strong>約兩層樓高</strong>」，不用複雜測量就能立刻想像它有多巨大！`
+    ]
+  },
+  rhetoric: {
+    title: `🎨 修辭魔法師：讓鋼鐵與高樓活起來的 6 大修辭`,
+    desc: `許傑在客觀的說明文中放入豐富的文學修辭，讓閱讀就像看一場精彩的繪本電影：`,
+    items: [
+      `<strong>譬喻：</strong>把西螺大橋比作「不怕挑戰的<strong>鋼鐵紅龍</strong>」、橋墩比作「<strong>高舉雙手的巨人</strong>」、臺北一○一的梯形比作「<strong>竹子一節一節往上升</strong>」。`,
+      `<strong>擬人：</strong>大橋「<strong>度過</strong>無數地震及大水」、「<strong>保護</strong>」往來車輛；臺北一○一「<strong>靜靜俯視</strong>著街道，看著人們來來去去」。`,
+      `<strong>雙關：</strong>西螺最「<strong>紅</strong>」的地標（既指鮮紅外觀，也指高人氣與顯耀地位）。`,
+      `<strong>映襯：</strong>「<strong>小小的島</strong>」對比「令人佩服的成就」；人們「<strong>仰望</strong>」與大樓「<strong>俯視</strong>」。`,
+      `<strong>頂真：</strong>「因為它們曾讓全世界<strong>看見，看見</strong>臺灣是如此令人驚羨。」（語氣連貫、情感更強烈）`,
+      `<strong>視覺摹寫：</strong>「<strong>鮮紅</strong>鋼拱隧道」、「<strong>火紅</strong>的鋼拱」，讓色彩躍然紙上。`
+    ]
+  },
+  sentences: {
+    title: `🔗 四大重點複句：把道理說得層次分明`,
+    desc: `課文運用四種常見的複句句型，串起邏輯清晰、情感飽滿的句子：`,
+    items: [
+      `<strong>轉折複句（雖然……但……）：</strong>「西螺大橋<strong>雖然</strong>已不是第一長橋，<strong>但</strong>仍是西螺最『紅』的地標。」（前面提出事實，後面轉折強調不變的價值）`,
+      `<strong>條件複句（無論……都……）：</strong>「這座金融大樓，<strong>無論</strong>白天或黑夜，它<strong>都</strong>是人們仰望的臺灣驕傲。」（在任何條件下結果都成立）`,
+      `<strong>遞進複句（除了……更……）：</strong>「它<strong>除了</strong>是重要地標，每年跨年煙火<strong>更</strong>是吸引全世界的注意。」（後句意思比前句更進一層）`,
+      `<strong>因果複句（因為……）：</strong>「仍然是臺灣人的驕傲。<strong>因為</strong>它們曾讓全世界看見……」`
+    ]
+  }
+};
+
+// =========================================================
+// APPLICATION STATE & PERSISTENCE (notebookAppApi + fallback)
+// =========================================================
+
+const appState = {
+  activeTab: `mod1`,
+  flippedCards: {},      // { 1: true, 2: true ... }
+  matching: {
+    slot_intro: { range: ``, theme: `` },
+    slot_bridge: { range: ``, theme: `` },
+    slot_tower: { range: ``, theme: `` },
+    slot_outro: { range: ``, theme: `` }
+  },
+  matchChecked: false,
+  quizAnswers: {},       // { qId: chosenIndex }
+  quizFilter: `all`,
+  scoreRevealed: false,
+  activeTech: `data`
+};
+
+async function saveAppState() {
+  try {
+    if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+      await window.notebookAppApi.setAppState(appState);
+    }
+  } catch (err) {
+    // Graceful no-op when running completely offline outside host shim
+  }
+}
+
+function updateTopHudChips() {
+  const flippedCount = Object.values(appState.flippedCards).filter(Boolean).length;
+  const flipChip = document.getElementById(`hud-flip-chip`);
+  if (flipChip) flipChip.textContent = `🧱 段落翻卡 ${flippedCount}/10`;
+
+  const flipText = document.getElementById(`flip-progress-text`);
+  if (flipText) flipText.textContent = `已翻閱複習：${flippedCount} / 10 段`;
+
+  const flipBar = document.getElementById(`flip-progress-bar`);
+  if (flipBar) flipBar.style.width = `${(flippedCount / 10) * 100}%`;
+
+  const matchChip = document.getElementById(`hud-match-chip`);
+  if (matchChip) {
+    if (!appState.matchChecked) {
+      matchChip.textContent = `🧩 結構配對 未檢查`;
+    } else {
+      let ok = 0;
+      MATCHING_SLOTS.forEach(s => {
+        const val = appState.matching[s.id];
+        if (val && val.range === s.correctRange && val.theme === s.correctTheme) ok++;
+      });
+      matchChip.textContent = `🧩 結構配對 ${ok}/4 槽位正確`;
+    }
+  }
+
+  const answeredCount = Object.keys(appState.quizAnswers).length;
+  let correctCount = 0;
+  QUIZ_QUESTIONS.forEach(q => {
+    if (appState.quizAnswers[q.id] === q.answer) correctCount++;
+  });
+  const liveScore = Math.round((correctCount / QUIZ_QUESTIONS.length) * 100);
+
+  const quizChip = document.getElementById(`hud-quiz-chip`);
+  if (quizChip) quizChip.textContent = `🎯 閱讀測驗 ${answeredCount}/16`;
+
+  const ansEl = document.getElementById(`quiz-answered-count`);
+  if (ansEl) ansEl.textContent = `${answeredCount} / 16 題`;
+
+  const corEl = document.getElementById(`quiz-correct-count`);
+  if (corEl) corEl.textContent = `${correctCount} 題`;
+
+  const scrEl = document.getElementById(`quiz-live-score`);
+  if (scrEl) scrEl.textContent = `${liveScore} 分`;
+}
+
+// =========================================================
+// NAVIGATION & CATALOG DRAWER
+// =========================================================
+
+function toggleCatalogDrawer() {
+  const drawer = document.getElementById(`course-directory-drawer`);
+  const btn = document.getElementById(`btn-back-catalog`);
+  if (!drawer || !btn) return;
+  const isOpen = drawer.classList.toggle(`is-open`);
+  btn.setAttribute(`aria-expanded`, isOpen ? `true` : `false`);
+}
+
+function jumpToModule(tabId) {
+  switchTab(tabId);
+  const drawer = document.getElementById(`course-directory-drawer`);
+  const btn = document.getElementById(`btn-back-catalog`);
+  if (drawer) drawer.classList.remove(`is-open`);
+  if (btn) btn.setAttribute(`aria-expanded`, `false`);
+}
+
+function switchTab(tabId) {
+  appState.activeTab = tabId;
+  const tabs = document.querySelectorAll(`.brick-tab`);
+  const panels = document.querySelectorAll(`.module-panel`);
+
+  tabs.forEach(t => {
+    const active = t.dataset.tab === tabId;
+    t.classList.toggle(`is-active`, active);
+    t.setAttribute(`aria-selected`, active ? `true` : `false`);
+  });
+
+  panels.forEach(p => {
+    const active = p.id === `panel-${tabId}`;
+    p.classList.toggle(`is-active`, active);
+  });
+
+  saveAppState();
+}
+
+// =========================================================
+// MODULE 1: FLIP CARDS & MATCHING
+// =========================================================
+
+function renderFlipCards() {
+  const container = document.getElementById(`flip-grid`);
+  if (!container) return;
+
+  container.innerHTML = PARAGRAPHS_DATA.map(p => {
+    const flipped = !!appState.flippedCards[p.num];
+    const tagsHtml = p.tags.map(t => `<span class="rhetoric-pill">${t}</span>`).join(``);
+    return `
+      <button type="button"
+        class="flip-card ${flipped ? `is-flipped` : ``}"
+        data-num="${p.num}"
+        data-group="${p.group}"
+        aria-pressed="${flipped ? `true` : `false`}"
+        onclick="toggleFlipCard(${p.num})">
+        <div class="flip-inner">
+          <div class="flip-face flip-front">
+            <div class="para-badge-row">
+              <span class="para-num">第 ${p.num} 自然段</span>
+              <span class="para-tag">${p.groupLabel}</span>
+            </div>
+            <div>
+              <p class="para-prompt">${p.prompt}</p>
+              <span class="para-hint">先在心裡想一想本段重點，再點卡片對答案！</span>
+            </div>
+            <span class="flip-cta">↻ 點擊翻開看段落大意</span>
+          </div>
+          <div class="flip-face flip-back">
+            <div class="para-badge-row">
+              <span class="para-num">第 ${p.num} 段大意</span>
+              <span class="para-tag">${p.groupLabel}</span>
+            </div>
+            <p class="flip-summary">${p.summary}</p>
+            <div class="flip-rhetoric">${tagsHtml}</div>
+          </div>
+        </div>
+      </button>
+    `;
+  }).join(``);
+
+  updateTopHudChips();
+}
+
+function toggleFlipCard(num) {
+  appState.flippedCards[num] = !appState.flippedCards[num];
+  const card = document.querySelector(`.flip-card[data-num="${num}"]`);
+  if (card) {
+    const flipped = !!appState.flippedCards[num];
+    card.classList.toggle(`is-flipped`, flipped);
+    card.setAttribute(`aria-pressed`, flipped ? `true` : `false`);
+  }
+  updateTopHudChips();
+  saveAppState();
+}
+
+function flipAllCards(openState) {
+  PARAGRAPHS_DATA.forEach(p => {
+    appState.flippedCards[p.num] = openState;
+  });
+  renderFlipCards();
+  saveAppState();
+}
+
+function renderMatchingSlots() {
+  const container = document.getElementById(`matching-grid`);
+  if (!container) return;
+
+  container.innerHTML = MATCHING_SLOTS.map(slot => {
+    const saved = appState.matching[slot.id] || { range: ``, theme: `` };
+    const rangeOptsHtml = RANGE_OPTIONS.map(o =>
+      `<option value="${o.value}" ${saved.range === o.value ? `selected` : ``}>${o.label}</option>`
+    ).join(``);
+    const themeOptsHtml = THEME_OPTIONS.map(o =>
+      `<option value="${o.value}" ${saved.theme === o.value ? `selected` : ``}>${o.label}</option>`
+    ).join(``);
+
+    return `
+      <div class="match-slot" id="wrap-${slot.id}">
+        <div class="slot-title">
+          <span>${slot.title}</span>
+          <span class="slot-badge">${slot.badge}</span>
+        </div>
+        <div class="field-group">
+          <label class="field-label" for="sel-range-${slot.id}">1. 對應自然段範圍</label>
+          <select id="sel-range-${slot.id}" class="brick-select" onchange="updateMatchingChoice('${slot.id}', 'range', this.value)">
+            ${rangeOptsHtml}
+          </select>
+        </div>
+        <div class="field-group">
+          <label class="field-label" for="sel-theme-${slot.id}">2. 對應核心主旨</label>
+          <select id="sel-theme-${slot.id}" class="brick-select" onchange="updateMatchingChoice('${slot.id}', 'theme', this.value)">
+            ${themeOptsHtml}
+          </select>
+        </div>
+        <div id="fb-${slot.id}" class="match-feedback"></div>
+      </div>
+    `;
+  }).join(``);
+
+  if (appState.matchChecked) {
+    applyMatchingCheckUI();
+  }
+}
+
+function updateMatchingChoice(slotId, field, value) {
+  if (!appState.matching[slotId]) appState.matching[slotId] = { range: ``, theme: `` };
+  appState.matching[slotId][field] = value;
+  appState.matchChecked = false;
+  const wrap = document.getElementById(`wrap-${slotId}`);
+  const fb = document.getElementById(`fb-${slotId}`);
+  const banner = document.getElementById(`match-summary-banner`);
+  if (wrap) wrap.classList.remove(`is-correct`, `is-wrong`);
+  if (fb) fb.classList.remove(`is-visible`);
+  if (banner) banner.classList.remove(`is-visible`);
+  updateTopHudChips();
+  saveAppState();
+}
+
+function applyMatchingCheckUI() {
+  let correctSlots = 0;
+  let incomplete = 0;
+
+  MATCHING_SLOTS.forEach(slot => {
+    const val = appState.matching[slot.id] || { range: ``, theme: `` };
+    const wrap = document.getElementById(`wrap-${slot.id}`);
+    const fb = document.getElementById(`fb-${slot.id}`);
+    if (!wrap || !fb) return;
+
+    wrap.classList.remove(`is-correct`, `is-wrong`);
+
+    if (!val.range || !val.theme) {
+      incomplete++;
+      wrap.classList.add(`is-wrong`);
+      fb.textContent = `⚠️ 這一格還沒選完喔！請把「自然段範圍」與「核心主旨」都選好。`;
+      fb.classList.add(`is-visible`);
+      return;
+    }
+
+    const rangeOk = val.range === slot.correctRange;
+    const themeOk = val.theme === slot.correctTheme;
+
+    if (rangeOk && themeOk) {
+      correctSlots++;
+      wrap.classList.add(`is-correct`);
+      fb.textContent = `✅ 完全正確！${slot.explain}`;
+    } else {
+      wrap.classList.add(`is-wrong`);
+      const rangeHint = rangeOk ? `自然段正確` : `自然段應為「第 ${slot.correctRange} 自然段」`;
+      const themeHint = themeOk ? `主旨正確` : `主旨配對再想一想喔`;
+      fb.textContent = `💡 再調整一下（${rangeHint}；${themeHint}）：${slot.explain}`;
+    }
+    fb.classList.add(`is-visible`);
+  });
+
+  const banner = document.getElementById(`match-summary-banner`);
+  if (banner) {
+    banner.className = `inline-banner is-visible ${correctSlots === 4 ? `banner-success` : `banner-warn`}`;
+    if (correctSlots === 4) {
+      banner.textContent = `🎉 太厲害了！4 個意義段全部配對成功，你已經完全掌握「總｜分｜分｜總」文章架構！`;
+    } else if (incomplete > 0) {
+      banner.textContent = `🧱 目前答對 ${correctSlots} / 4 個意義段，還有 ${incomplete} 格未完成作答，請補齊後再檢查看看！`;
+    } else {
+      banner.textContent = `🧱 目前答對 ${correctSlots} / 4 個意義段，請參考下方紅色格子裡的解析再微調！`;
+    }
+  }
+}
+
+function checkMatching() {
+  appState.matchChecked = true;
+  applyMatchingCheckUI();
+  updateTopHudChips();
+  saveAppState();
+}
+
+function resetMatching() {
+  MATCHING_SLOTS.forEach(s => {
+    appState.matching[s.id] = { range: ``, theme: `` };
+  });
+  appState.matchChecked = false;
+  const banner = document.getElementById(`match-summary-banner`);
+  if (banner) banner.classList.remove(`is-visible`);
+  renderMatchingSlots();
+  updateTopHudChips();
+  saveAppState();
+}
+
+// =========================================================
+// MODULE 2: 16-QUESTION 4-LEVEL QUIZ
+// =========================================================
+
+const QUIZ_LEVEL_META = [
+  { key: `extract`, title: `🔍 第一關：提取訊息（共 4 題）`, barClass: `level-bar-1`, hint: `從課文句子中直接找出關鍵數字與事實` },
+  { key: `infer`, title: `💡 第二關：推論訊息（共 4 題）`, barClass: `level-bar-2`, hint: `根據課文線索，推想作者背後的用意與雙關含意` },
+  { key: `integrate`, title: `🧩 第三關：詮釋整合（共 4 題）`, barClass: `level-bar-3`, hint: `統整全文架構、兩大建築的異同與核心主旨` },
+  { key: `evaluate`, title: `⚖️ 第四關：比較評估（共 4 題）`, barClass: `level-bar-4`, hint: `評估寫作手法的效果並反思文化與生活價值` }
+];
+
+const LETTERS = [`A`, `B`, `C`, `D`];
+
+function renderQuiz() {
+  const container = document.getElementById(`quiz-container`);
+  if (!container) return;
+
+  container.innerHTML = QUIZ_LEVEL_META.map(meta => {
+    const qs = QUIZ_QUESTIONS.filter(q => q.level === meta.key);
+    const hidden = appState.quizFilter !== `all` && appState.quizFilter !== meta.key;
+
+    const qHtml = qs.map(q => {
+      const chosen = appState.quizAnswers[q.id];
+      const hasAnswered = chosen !== undefined;
+      const isRight = chosen === q.answer;
+
+      const optsHtml = q.options.map((optText, idx) => {
+        let stateClass = ``;
+        if (hasAnswered) {
+          if (idx === q.answer) stateClass = `is-correct-choice`;
+          else if (idx === chosen) stateClass = `is-wrong-choice`;
+        }
+        return `
+          <button type="button" class="option-btn ${stateClass}" onclick="selectQuizOption(${q.id}, ${idx})">
+            <span class="option-letter">${LETTERS[idx]}</span>
+            <span>${optText}</span>
+          </button>
+        `;
+      }).join(``);
+
+      let expClass = ``;
+      let expHeadline = ``;
+      if (hasAnswered) {
+        expClass = `is-visible ${isRight ? `is-right` : `is-wrong`}`;
+        expHeadline = isRight
+          ? `🎉 答對了！積木精準卡榫！（正解：${LETTERS[q.answer]}）`
+          : `💡 差一點點！別灰心，正確答案是 ${LETTERS[q.answer]}，來看看線索：`;
+      }
+
+      return `
+        <article class="question-card" id="q-card-${q.id}">
+          <div class="q-top">
+            <span class="q-num-badge">第 ${q.id} 題・${q.levelName}</span>
+            <span class="q-source-tag">📖 ${q.source}</span>
+          </div>
+          <p class="q-stem">${q.stem}</p>
+          <div class="options-grid">
+            ${optsHtml}
+          </div>
+          <div class="q-explanation ${expClass}" id="q-exp-${q.id}" role="status" aria-live="polite">
+            <div class="exp-headline">${expHeadline}</div>
+            <p class="exp-detail">${q.explain}</p>
+          </div>
+        </article>
+      `;
+    }).join(``);
+
+    return `
+      <div class="quiz-level-group ${hidden ? `is-hidden` : ``}" data-level="${meta.key}">
+        <div class="level-header-bar ${meta.barClass}">
+          <span>${meta.title}</span>
+          <span style="font-size: var(--label-size); font-weight: 700;">${meta.hint}</span>
+        </div>
+        ${qHtml}
+      </div>
+    `;
+  }).join(``);
+
+  updateTopHudChips();
+  if (appState.scoreRevealed) {
+    renderFinalScoreBox();
+  }
+}
+
+function selectQuizOption(qId, optIdx) {
+  appState.quizAnswers[qId] = optIdx;
+  const q = QUIZ_QUESTIONS.find(item => item.id === qId);
+  const card = document.getElementById(`q-card-${qId}`);
+  if (q && card) {
+    const btns = card.querySelectorAll(`.option-btn`);
+    btns.forEach((btn, idx) => {
+      btn.classList.remove(`is-correct-choice`, `is-wrong-choice`);
+      if (idx === q.answer) btn.classList.add(`is-correct-choice`);
+      else if (idx === optIdx) btn.classList.add(`is-wrong-choice`);
+    });
+
+    const exp = document.getElementById(`q-exp-${qId}`);
+    if (exp) {
+      const isRight = optIdx === q.answer;
+      exp.className = `q-explanation is-visible ${isRight ? `is-right` : `is-wrong`}`;
+      const headline = exp.querySelector(`.exp-headline`);
+      if (headline) {
+        headline.textContent = isRight
+          ? `🎉 答對了！積木精準卡榫！（正解：${LETTERS[q.answer]}）`
+          : `💡 差一點點！別灰心，正確答案是 ${LETTERS[q.answer]}，來看看線索：`;
+      }
+    }
+  }
+  updateTopHudChips();
+  if (appState.scoreRevealed) {
+    renderFinalScoreBox();
+  }
+  saveAppState();
+}
+
+function filterQuizLevel(levelKey) {
+  appState.quizFilter = levelKey;
+  const pills = document.querySelectorAll(`.level-pill`);
+  pills.forEach(p => {
+    p.classList.toggle(`is-active`, p.dataset.level === levelKey);
+  });
+
+  const groups = document.querySelectorAll(`.quiz-level-group`);
+  groups.forEach(g => {
+    const hide = levelKey !== `all` && g.dataset.level !== levelKey;
+    g.classList.toggle(`is-hidden`, hide);
+  });
+  saveAppState();
+}
+
+function renderFinalScoreBox() {
+  const box = document.getElementById(`score-result-box`);
+  const scoreEl = document.getElementById(`final-score-num`);
+  const titleEl = document.getElementById(`final-rank-title`);
+  const descEl = document.getElementById(`final-rank-desc`);
+  const breakdownEl = document.getElementById(`level-breakdown`);
+  const promptEl = document.getElementById(`score-prompt-msg`);
+  if (!box || !scoreEl || !titleEl || !descEl || !breakdownEl) return;
+
+  let totalCorrect = 0;
+  const levelStats = { extract: 0, infer: 0, integrate: 0, evaluate: 0 };
+
+  QUIZ_QUESTIONS.forEach(q => {
+    if (appState.quizAnswers[q.id] === q.answer) {
+      totalCorrect++;
+      levelStats[q.level]++;
+    }
+  });
+
+  const answered = Object.keys(appState.quizAnswers).length;
+  const score = Math.round((totalCorrect / QUIZ_QUESTIONS.length) * 100);
+  scoreEl.textContent = String(score);
+
+  let rankTitle = ``;
+  let rankDesc = ``;
+  if (score >= 90) {
+    rankTitle = `👑 樂高積木閱讀大宗師・臺灣之光領航員`;
+    rankDesc = `太神啦！你不只精準提取了建築數據，更完全掌握了課文的空間順序與在地情懷！`;
+  } else if (score >= 75) {
+    rankTitle = `🏗️ 小小建築觀察家・臺灣地標通`;
+    rankDesc = `表現非常優秀！你對西螺大橋與臺北一○一的特色瞭若指掌，再檢查一下錯題就能拿滿分囉！`;
+  } else if (score >= 60) {
+    rankTitle = `🧱 熱血積木探險家・在地文化小尖兵`;
+    rankDesc = `順利過關！建議回到模組一複習一下空間順序與雙關修辭，實力會更上一層樓！`;
+  } else {
+    rankTitle = `🌱 潛力積木初心者・繼續加油小夥伴`;
+    rankDesc = `還沒全部完成或有些題目卡關嗎？快去模組一翻開 10 張積木卡片，讀完再回來挑戰吧！`;
+  }
+
+  titleEl.textContent = rankTitle;
+  descEl.textContent = `${rankDesc}（目前作答 ${answered}/16 題，答對 ${totalCorrect} 題）`;
+
+  breakdownEl.innerHTML = `
+    <div class="mini-bar-card">🔍 提取訊息：${levelStats.extract} / 4 題</div>
+    <div class="mini-bar-card">💡 推論訊息：${levelStats.infer} / 4 題</div>
+    <div class="mini-bar-card">🧩 詮釋整合：${levelStats.integrate} / 4 題</div>
+    <div class="mini-bar-card">⚖️ 比較評估：${levelStats.evaluate} / 4 題</div>
+  `;
+
+  if (promptEl) {
+    promptEl.textContent = answered < 16
+      ? `提醒：你目前還有 ${16 - answered} 題未作答，全部答完後再按一次「計算總分」會更準確喔！`
+      : `太棒了，16 題已全部完成！以下是你的最終成績單：`;
+  }
+
+  box.classList.add(`is-visible`);
+}
+
+function calculateFinalScore() {
+  appState.scoreRevealed = true;
+  renderFinalScoreBox();
+  saveAppState();
+}
+
+// Two-step inline reset (never uses confirm())
+function handleResetQuiz(btn) {
+  if (!btn) return;
+  if (btn.dataset.armed !== `true`) {
+    btn.dataset.armed = `true`;
+    btn.textContent = `⚠️ 再按一次確定清空重測`;
+    setTimeout(() => {
+      if (btn.dataset.armed === `true`) {
+        btn.dataset.armed = `false`;
+        btn.textContent = `🔄 重新測驗`;
+      }
+    }, 4000);
+    return;
+  }
+
+  btn.dataset.armed = `false`;
+  btn.textContent = `🔄 重新測驗`;
+  appState.quizAnswers = {};
+  appState.scoreRevealed = false;
+
+  const topBtn = document.getElementById(`btn-reset-quiz-top`);
+  const botBtn = document.getElementById(`btn-reset-quiz-bottom`);
+  if (topBtn) { topBtn.dataset.armed = `false`; topBtn.textContent = `🔄 重新測驗`; }
+  if (botBtn) { botBtn.dataset.armed = `false`; botBtn.textContent = `🔄 重新測驗`; }
+
+  const box = document.getElementById(`score-result-box`);
+  if (box) box.classList.remove(`is-visible`);
+
+  const promptEl = document.getElementById(`score-prompt-msg`);
+  if (promptEl) promptEl.textContent = `作答完成後，點擊右側按鈕計算總分並領取專屬樂高積木人稱號！`;
+
+  renderQuiz();
+  saveAppState();
+}
+
+// =========================================================
+// MODULE 3: WRITING TECHNIQUES & ACCORDIONS
+// =========================================================
+
+function showTechnique(techKey) {
+  appState.activeTech = techKey;
+  const btns = document.querySelectorAll(`.tech-btn`);
+  btns.forEach(b => {
+    b.classList.toggle(`is-active`, b.dataset.tech === techKey);
+  });
+
+  const box = document.getElementById(`tech-detail-box`);
+  const info = TECHNIQUE_DETAILS[techKey];
+  if (!box || !info) return;
+
+  const listHtml = info.items.map(item => `<li>${item}</li>`).join(``);
+  box.innerHTML = `
+    <strong style="font-size: var(--subhead-size);">${info.title}</strong>
+    <p style="margin:0; color: var(--on-surface-variant);">${info.desc}</p>
+    <ul style="margin:0; padding-left: 1.35rem; display: grid; gap: var(--space-xs);">${listHtml}</ul>
+  `;
+  saveAppState();
+}
+
+function toggleThinkCard(btn) {
+  if (!btn) return;
+  const card = btn.closest(`.think-card`);
+  if (card) card.classList.toggle(`is-open`);
+}
+
+// =========================================================
+// INITIALIZATION
+// =========================================================
+
+async function initApp() {
+  try {
+    if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+      const saved = await window.notebookAppApi.getAppState();
+      if (saved && typeof saved === `object`) {
+        if (saved.activeTab) appState.activeTab = saved.activeTab;
+        if (saved.flippedCards) appState.flippedCards = saved.flippedCards;
+        if (saved.matching) appState.matching = saved.matching;
+        if (typeof saved.matchChecked === `boolean`) appState.matchChecked = saved.matchChecked;
+        if (saved.quizAnswers) appState.quizAnswers = saved.quizAnswers;
+        if (saved.quizFilter) appState.quizFilter = saved.quizFilter;
+        if (typeof saved.scoreRevealed === `boolean`) appState.scoreRevealed = saved.scoreRevealed;
+        if (saved.activeTech) appState.activeTech = saved.activeTech;
+      }
+    }
+  } catch (err) {
+    // Fallback cleanly in offline standalone mode
+  }
+
+  renderFlipCards();
+  renderMatchingSlots();
+  renderQuiz();
+  showTechnique(appState.activeTech || `data`);
+  filterQuizLevel(appState.quizFilter || `all`);
+  switchTab(appState.activeTab || `mod1`);
+  updateTopHudChips();
+
+  try {
+    if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+      window.notebookAppApi.notifyAppReady();
+    }
+  } catch (err) {
+    // Ignore when offline
+  }
+}
+
+document.addEventListener(`DOMContentLoaded`, initApp);
+</script>
+</body>
+</html>

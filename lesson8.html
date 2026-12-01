@@ -1,0 +1,2613 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="tool">
+  <meta name="design-style" content="sticker">
+  <title>第八課《四季的頭髮》互動預習與複習樂園｜林世仁</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700;900&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Warm eye-care educational picture-book surfaces + Sticker playful pop */
+      --background: #fdf6e9;
+      --surface-container-low: #ffffff;
+      --surface-container: #f5ecdc;
+      --surface-container-high: #ebe0cc;
+
+      /* Ink (high contrast warm cocoa) */
+      --on-surface: #2b211b;
+      --on-surface-variant: #5e4f45;
+
+      /* Borders & outlines */
+      --outline: #9e8a78;
+      --outline-variant: #e0d2be;
+
+      /* Lego-inspired vibrant accents */
+      --primary: #c9332b;
+      --primary-ledge: #921e18;
+      --on-primary: #ffffff;
+      --primary-container: #ffe2dc;
+      --on-primary-container: #7a1712;
+
+      --secondary: #6c439c;
+      --secondary-ledge: #492870;
+      --on-secondary: #ffffff;
+      --secondary-container: #efe6fa;
+      --on-secondary-container: #3e1e66;
+
+      --tertiary: #0077a8;
+      --tertiary-ledge: #005275;
+      --on-tertiary: #ffffff;
+      --tertiary-container: #dff3fc;
+      --on-tertiary-container: #004666;
+
+      /* Season & Lego brick accents */
+      --lego-yellow: #f4b400;
+      --lego-yellow-ledge: #c28800;
+      --lego-yellow-soft: #fff4cc;
+      --lego-yellow-ink: #5c3d00;
+
+      --season-summer: #c9332b;
+      --season-summer-bg: #ffe5e2;
+      --season-summer-ink: #7a1712;
+
+      --season-autumn: #b36200;
+      --season-autumn-bg: #fff0d4;
+      --season-autumn-ink: #663600;
+
+      --season-winter: #0077a8;
+      --season-winter-bg: #e0f3fc;
+      --season-winter-ink: #004666;
+
+      --season-spring: #257a45;
+      --season-spring-ledge: #17542e;
+      --season-spring-bg: #e1f5e8;
+      --season-spring-ink: #134a28;
+
+      /* Semantic */
+      --positive: #257a45;
+      --positive-bg: #e1f5e8;
+      --warning: #b36200;
+      --warning-bg: #fff0d4;
+      --error: #c53030;
+      --error-bg: #fde8e8;
+      --on-error: #ffffff;
+      --neutral-ledge: #cbbba4;
+
+      /* Focus */
+      --focus: #0077a8;
+
+      /* Fonts */
+      --font-headline: 'Noto Sans TC', 'DM Sans', sans-serif;
+      --font-body: 'Noto Sans TC', 'DM Sans', sans-serif;
+      --font-label: 'Noto Sans TC', 'DM Sans', sans-serif;
+
+      /* Touch-friendly enlarged typography */
+      --display-size: clamp(1.85rem, 1.45rem + 1.5vw, 2.5rem);
+      --headline-size: clamp(1.375rem, 1.15rem + 0.75vw, 1.75rem);
+      --subhead-size: clamp(1.125rem, 1.05rem + 0.35vw, 1.3125rem);
+      --body-size: clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem);
+      --label-size: clamp(0.875rem, 0.82rem + 0.15vw, 0.95rem);
+
+      /* Shape */
+      --rounded-sm: 0.75rem;
+      --rounded: 1.25rem;
+      --rounded-lg: 1.75rem;
+      --rounded-full: 9999px;
+
+      /* Spacing scale */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.25rem;
+      --space-2xl: 3.5rem;
+
+      /* Tinted Shadows & Effects */
+      --shadow-red: 0 6px 18px rgb(201 51 43 / 0.14);
+      --shadow-amber: 0 6px 18px rgb(179 98 0 / 0.14);
+      --shadow-blue: 0 6px 18px rgb(0 119 168 / 0.14);
+      --shadow-green: 0 6px 18px rgb(37 122 69 / 0.14);
+      --shadow-grape: 0 6px 18px rgb(108 67 156 / 0.14);
+      --shadow-warm: 0 8px 24px rgb(94 79 69 / 0.12);
+      --shadow-stud: inset 0 2px 0 rgb(255 255 255 / 0.45), 0 3px 0 rgb(43 33 27 / 0.14);
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --ease-bounce: cubic-bezier(0.34, 1.56, 0.64, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body { overflow-x: clip; margin: 0; padding: 0; }
+    header { position: static !important; }
+
+    body {
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.65;
+      color: var(--on-surface);
+      background-color: var(--background);
+      background-image:
+        radial-gradient(circle at 12% 10%, var(--lego-yellow-soft) 0%, transparent 28%),
+        radial-gradient(circle at 88% 18%, var(--tertiary-container) 0%, transparent 26%),
+        radial-gradient(circle at 82% 85%, var(--season-spring-bg) 0%, transparent 30%);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      font-size: inherit;
+      letter-spacing: 0;
+    }
+
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .page-grid {
+      display: grid;
+      gap: var(--space-lg);
+      padding: var(--space-lg);
+      max-width: 1160px;
+      margin: 0 auto;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Top utility bar with prominent 3D back button */
+    .top-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+
+    .back-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-sm);
+      min-height: 48px;
+      padding: var(--space-sm) var(--space-lg);
+      border-radius: var(--rounded-full);
+      background: var(--lego-yellow);
+      color: var(--on-surface);
+      font-weight: 900;
+      font-size: var(--body-size);
+      text-decoration: none;
+      border: 2px solid var(--lego-yellow-ledge);
+      box-shadow: 0 5px 0 var(--lego-yellow-ledge), var(--shadow-amber);
+      transition: transform var(--dur-short) var(--ease-bounce), box-shadow var(--dur-micro) var(--ease-out);
+    }
+    .back-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 7px 0 var(--lego-yellow-ledge), var(--shadow-amber);
+    }
+    .back-btn:active {
+      transform: translateY(3px);
+      box-shadow: 0 2px 0 var(--lego-yellow-ledge);
+    }
+
+    .progress-pill {
+      display: inline-flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+      padding: var(--space-sm) var(--space-md);
+      background: var(--surface-container-low);
+      border: 2px solid var(--outline-variant);
+      border-radius: var(--rounded-full);
+      box-shadow: var(--shadow-warm);
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--on-surface-variant);
+    }
+    .progress-dot {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded-full);
+      background: var(--surface-container);
+      color: var(--on-surface);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* 3D Lego Brick Hero Banner */
+    .hero-brick {
+      position: relative;
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-xl) var(--space-xl) var(--space-lg);
+      border: 3px solid var(--outline-variant);
+      box-shadow: 0 8px 0 var(--outline-variant), var(--shadow-warm);
+      margin-top: var(--space-sm);
+    }
+
+    .brick-studs {
+      position: absolute;
+      top: -12px;
+      left: var(--space-xl);
+      display: flex;
+      gap: var(--space-md);
+      pointer-events: none;
+    }
+    .brick-stud {
+      width: 34px;
+      height: 12px;
+      border-radius: 6px 6px 0 0;
+      background: var(--lego-yellow);
+      border: 2px solid var(--lego-yellow-ledge);
+      border-bottom: none;
+      box-shadow: inset 0 3px 0 rgb(255 255 255 / 0.5);
+    }
+    .brick-stud.stud-red { background: var(--primary); border-color: var(--primary-ledge); }
+    .brick-stud.stud-blue { background: var(--tertiary); border-color: var(--tertiary-ledge); }
+    .brick-stud.stud-green { background: var(--season-spring); border-color: var(--season-spring-ledge); }
+
+    .hero-layout {
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: center;
+    }
+
+    .hero-avatar-box {
+      width: 112px;
+      height: 128px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--lego-yellow-soft);
+      border-radius: var(--rounded);
+      border: 2px solid var(--lego-yellow-ledge);
+      box-shadow: 0 4px 0 var(--lego-yellow-ledge);
+      padding: var(--space-xs);
+    }
+
+    .hero-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      font-size: var(--label-size);
+      font-weight: 700;
+      margin-bottom: var(--space-xs);
+    }
+
+    .hero-title {
+      font-family: var(--font-headline);
+      font-size: var(--display-size);
+      font-weight: 900;
+      line-height: 1.15;
+      margin: 0 0 var(--space-xs);
+      color: var(--on-surface);
+    }
+    .hero-title em {
+      font-style: normal;
+      color: var(--primary);
+    }
+
+    .hero-meta {
+      margin: 0 0 var(--space-md);
+      color: var(--on-surface-variant);
+      font-weight: 500;
+    }
+
+    .season-ribbon {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+    .season-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      font-size: var(--label-size);
+      font-weight: 700;
+    }
+    .chip-summer { background: var(--season-summer-bg); color: var(--season-summer-ink); }
+    .chip-autumn { background: var(--season-autumn-bg); color: var(--season-autumn-ink); }
+    .chip-winter { background: var(--season-winter-bg); color: var(--season-winter-ink); }
+    .chip-spring { background: var(--season-spring-bg); color: var(--season-spring-ink); }
+
+    /* Top Tabs Navigation (3D Lego Switcher) */
+    .tabs-nav {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-md);
+      background: var(--surface-container);
+      padding: var(--space-sm);
+      border-radius: var(--rounded-lg);
+      border: 2px solid var(--outline-variant);
+    }
+
+    .tab-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      min-height: 56px;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      border: 2px solid var(--outline-variant);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      font-weight: 700;
+      font-size: var(--body-size);
+      cursor: pointer;
+      text-align: center;
+      box-shadow: 0 5px 0 var(--neutral-ledge);
+      transition: transform var(--dur-short) var(--ease-bounce), box-shadow var(--dur-micro) var(--ease-out), background-color var(--dur-short) var(--ease-out);
+    }
+    .tab-btn:hover {
+      transform: translateY(-2px);
+      background: var(--lego-yellow-soft);
+    }
+    .tab-btn:active {
+      transform: translateY(3px);
+      box-shadow: 0 2px 0 var(--neutral-ledge);
+    }
+    .tab-btn[aria-selected="true"] {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary-ledge);
+      box-shadow: 0 5px 0 var(--primary-ledge), var(--shadow-red);
+      transform: translateY(-1px);
+    }
+    .tab-btn[aria-selected="true"]:active {
+      transform: translateY(3px);
+      box-shadow: 0 2px 0 var(--primary-ledge);
+    }
+
+    .tab-panel {
+      display: none;
+      animation: panelPop var(--dur-long) var(--ease-out);
+    }
+    .tab-panel.is-active {
+      display: grid;
+      gap: var(--space-xl);
+    }
+
+    @keyframes panelPop {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Section Header */
+    .section-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+    .section-title {
+      font-family: var(--font-headline);
+      font-size: var(--headline-size);
+      font-weight: 900;
+      margin: 0;
+      color: var(--on-surface);
+    }
+    .section-desc {
+      margin: var(--space-xs) 0 0;
+      color: var(--on-surface-variant);
+      max-width: 65ch;
+    }
+
+    /* Reusable 3D Tactile Buttons */
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+
+    .btn-3d {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      min-height: 48px;
+      padding: var(--space-sm) var(--space-lg);
+      border-radius: var(--rounded-full);
+      border: 2px solid transparent;
+      font-weight: 700;
+      font-size: var(--body-size);
+      cursor: pointer;
+      transition: transform var(--dur-short) var(--ease-bounce), box-shadow var(--dur-micro) var(--ease-out), background-color var(--dur-short) var(--ease-out);
+    }
+    .btn-3d:hover { transform: translateY(-2px); }
+    .btn-3d:active { transform: translateY(3px); }
+
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary-ledge);
+      box-shadow: 0 5px 0 var(--primary-ledge), var(--shadow-red);
+    }
+    .btn-primary:active { box-shadow: 0 2px 0 var(--primary-ledge); }
+
+    .btn-secondary {
+      background: var(--secondary);
+      color: var(--on-secondary);
+      border-color: var(--secondary-ledge);
+      box-shadow: 0 5px 0 var(--secondary-ledge), var(--shadow-grape);
+    }
+    .btn-secondary:active { box-shadow: 0 2px 0 var(--secondary-ledge); }
+
+    .btn-blue {
+      background: var(--tertiary);
+      color: var(--on-tertiary);
+      border-color: var(--tertiary-ledge);
+      box-shadow: 0 5px 0 var(--tertiary-ledge), var(--shadow-blue);
+    }
+    .btn-blue:active { box-shadow: 0 2px 0 var(--tertiary-ledge); }
+
+    .btn-green {
+      background: var(--season-spring);
+      color: var(--on-primary);
+      border-color: var(--season-spring-ledge);
+      box-shadow: 0 5px 0 var(--season-spring-ledge), var(--shadow-green);
+    }
+    .btn-green:active { box-shadow: 0 2px 0 var(--season-spring-ledge); }
+
+    .btn-soft {
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      border-color: var(--outline-variant);
+      box-shadow: 0 4px 0 var(--neutral-ledge);
+    }
+    .btn-soft:active { box-shadow: 0 1px 0 var(--neutral-ledge); }
+
+    /* MODULE 1: Paragraph Cards (2x2 Lego Brick Grid) */
+    .para-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(340px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+
+    .para-card {
+      position: relative;
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      border: 3px solid var(--outline-variant);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+      margin-top: var(--space-sm);
+      transition: transform var(--dur-short) var(--ease-bounce), box-shadow var(--dur-short) var(--ease-out);
+    }
+    .para-card:hover { transform: translateY(-3px); }
+
+    .para-card.card-summer { border-color: var(--season-summer); box-shadow: 0 7px 0 var(--season-summer-bg), var(--shadow-red); }
+    .para-card.card-autumn { border-color: var(--season-autumn); box-shadow: 0 7px 0 var(--season-autumn-bg), var(--shadow-amber); }
+    .para-card.card-winter { border-color: var(--season-winter); box-shadow: 0 7px 0 var(--season-winter-bg), var(--shadow-blue); }
+    .para-card.card-spring { border-color: var(--season-spring); box-shadow: 0 7px 0 var(--season-spring-bg), var(--shadow-green); }
+
+    .card-studs {
+      position: absolute;
+      top: -11px;
+      left: var(--space-lg);
+      display: flex;
+      gap: var(--space-sm);
+      pointer-events: none;
+    }
+    .card-stud {
+      width: 26px;
+      height: 10px;
+      border-radius: 5px 5px 0 0;
+      border: 2px solid;
+      border-bottom: none;
+    }
+    .card-summer .card-stud { background: var(--season-summer); border-color: var(--primary-ledge); }
+    .card-autumn .card-stud { background: var(--lego-yellow); border-color: var(--season-autumn); }
+    .card-winter .card-stud { background: var(--season-winter); border-color: var(--tertiary-ledge); }
+    .card-spring .card-stud { background: var(--season-spring); border-color: var(--season-spring-ledge); }
+
+    .para-head {
+      display: flex;
+      align-items: center;
+      gap: var(--space-md);
+    }
+
+    .lego-mini-frame {
+      flex-shrink: 0;
+      width: 82px;
+      height: 92px;
+      border-radius: var(--rounded);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: var(--space-xs);
+    }
+    .card-summer .lego-mini-frame { background: var(--season-summer-bg); }
+    .card-autumn .lego-mini-frame { background: var(--season-autumn-bg); }
+    .card-winter .lego-mini-frame { background: var(--season-winter-bg); }
+    .card-spring .lego-mini-frame { background: var(--season-spring-bg); }
+
+    .para-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+      margin-bottom: var(--space-xs);
+    }
+    .pill-badge {
+      display: inline-flex;
+      align-items: center;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded-full);
+      font-size: var(--label-size);
+      font-weight: 700;
+    }
+    .badge-num { background: var(--surface-container); color: var(--on-surface); }
+    .card-summer .badge-season { background: var(--season-summer-bg); color: var(--season-summer-ink); }
+    .card-autumn .badge-season { background: var(--season-autumn-bg); color: var(--season-autumn-ink); }
+    .card-winter .badge-season { background: var(--season-winter-bg); color: var(--season-winter-ink); }
+    .card-spring .badge-season { background: var(--season-spring-bg); color: var(--season-spring-ink); }
+
+    .para-title {
+      font-size: var(--subhead-size);
+      font-weight: 900;
+      margin: 0;
+      color: var(--on-surface);
+    }
+
+    .poem-box {
+      background: var(--surface-container);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      font-weight: 500;
+      line-height: 1.75;
+    }
+    .poem-box p { margin: 0; }
+
+    .flip-trigger {
+      width: 100%;
+      justify-content: space-between;
+    }
+
+    .para-summary-drawer {
+      display: none;
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      background: var(--lego-yellow-soft);
+      border: 2px dashed var(--lego-yellow-ledge);
+      animation: panelPop var(--dur-short) var(--ease-out);
+    }
+    .para-card.is-expanded .para-summary-drawer {
+      display: grid;
+      gap: var(--space-sm);
+    }
+
+    .summary-label {
+      display: inline-block;
+      font-size: var(--label-size);
+      font-weight: 900;
+      color: var(--lego-yellow-ink);
+      background: var(--surface-container-low);
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded-full);
+      width: fit-content;
+    }
+    .summary-text {
+      margin: 0;
+      font-weight: 700;
+      color: var(--on-surface);
+    }
+    .summary-note {
+      margin: 0;
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+    }
+
+    /* MODULE 1B: Interactive Structure & Main Idea Panel */
+    .workbench-card {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-xl);
+      border: 3px solid var(--outline-variant);
+      box-shadow: 0 8px 0 var(--outline-variant), var(--shadow-warm);
+      display: grid;
+      gap: var(--space-lg);
+    }
+
+    .matching-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(290px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+
+    .field-block {
+      display: grid;
+      gap: var(--space-xs);
+      align-content: start;
+      background: var(--surface-container);
+      padding: var(--space-md);
+      border-radius: var(--rounded);
+      border: 2px solid var(--outline-variant);
+      transition: border-color var(--dur-short) var(--ease-out), background-color var(--dur-short) var(--ease-out);
+    }
+    .field-block.is-correct {
+      background: var(--positive-bg);
+      border-color: var(--positive);
+    }
+    .field-block.is-wrong {
+      background: var(--error-bg);
+      border-color: var(--error);
+    }
+
+    .field-label {
+      display: block;
+      font-weight: 700;
+      font-size: var(--label-size);
+      color: var(--on-surface);
+      margin-bottom: var(--space-xs);
+    }
+
+    .brick-select {
+      width: 100%;
+      min-height: 48px;
+      padding: var(--space-sm) var(--space-xl) var(--space-sm) var(--space-md);
+      border-radius: var(--rounded-full);
+      border: 2px solid var(--outline);
+      background-color: var(--surface-container-low);
+      color: var(--on-surface);
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .theme-fieldset {
+      border: 2px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      padding: var(--space-lg);
+      margin: 0;
+      background: var(--surface-container);
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .theme-legend {
+      font-weight: 900;
+      font-size: var(--subhead-size);
+      padding: 0 var(--space-sm);
+      color: var(--on-surface);
+    }
+
+    .radio-pill {
+      display: flex;
+      align-items: center;
+      gap: var(--space-md);
+      min-height: 52px;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      background: var(--surface-container-low);
+      border: 2px solid var(--outline-variant);
+      cursor: pointer;
+      font-weight: 500;
+      transition: transform var(--dur-short) var(--ease-bounce), border-color var(--dur-short) var(--ease-out), background-color var(--dur-short) var(--ease-out);
+    }
+    .radio-pill:hover {
+      transform: translateY(-2px);
+      border-color: var(--tertiary);
+    }
+    .radio-pill input[type="radio"] {
+      width: 22px;
+      height: 22px;
+      accent-color: var(--primary);
+      flex-shrink: 0;
+    }
+
+    .feedback-banner {
+      display: none;
+      padding: var(--space-md) var(--space-lg);
+      border-radius: var(--rounded);
+      font-weight: 700;
+      border: 2px solid transparent;
+    }
+    .feedback-banner.is-visible { display: block; }
+    .feedback-banner.is-pass {
+      background: var(--positive-bg);
+      border-color: var(--positive);
+      color: var(--season-spring-ink);
+    }
+    .feedback-banner.is-warn {
+      background: var(--warning-bg);
+      border-color: var(--warning);
+      color: var(--season-autumn-ink);
+    }
+
+    /* MODULE 2: PIRLS 16-Question Quiz */
+    .quiz-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      background: var(--surface-container-low);
+      padding: var(--space-md) var(--space-lg);
+      border-radius: var(--rounded-lg);
+      border: 2px solid var(--outline-variant);
+      box-shadow: var(--shadow-warm);
+    }
+
+    .filter-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+    .filter-pill {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      border: 2px solid var(--outline-variant);
+      background: var(--surface-container);
+      color: var(--on-surface);
+      font-weight: 700;
+      font-size: var(--label-size);
+      cursor: pointer;
+      transition: transform var(--dur-short) var(--ease-bounce), background-color var(--dur-short) var(--ease-out);
+    }
+    .filter-pill:hover { transform: translateY(-2px); }
+    .filter-pill.is-selected {
+      background: var(--secondary);
+      color: var(--on-secondary);
+      border-color: var(--secondary-ledge);
+      box-shadow: 0 3px 0 var(--secondary-ledge);
+    }
+
+    .quiz-list {
+      display: grid;
+      gap: var(--space-lg);
+    }
+
+    .quiz-card {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      border: 3px solid var(--outline-variant);
+      box-shadow: 0 6px 0 var(--outline-variant), var(--shadow-warm);
+      display: grid;
+      gap: var(--space-md);
+    }
+    .quiz-card.is-hidden { display: none; }
+    .quiz-card.answered-correct { border-color: var(--positive); box-shadow: 0 6px 0 var(--positive-bg), var(--shadow-green); }
+    .quiz-card.answered-wrong { border-color: var(--error); box-shadow: 0 6px 0 var(--error-bg), var(--shadow-red); }
+
+    .quiz-meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+
+    .tier-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      font-size: var(--label-size);
+      font-weight: 700;
+    }
+    .tier-retrieve { background: var(--tertiary-container); color: var(--on-tertiary-container); }
+    .tier-infer { background: var(--season-autumn-bg); color: var(--season-autumn-ink); }
+    .tier-interpret { background: var(--secondary-container); color: var(--on-secondary-container); }
+    .tier-evaluate { background: var(--season-spring-bg); color: var(--season-spring-ink); }
+
+    .q-num {
+      font-weight: 900;
+      font-variant-numeric: tabular-nums;
+      color: var(--on-surface-variant);
+    }
+
+    .q-stem {
+      margin: 0;
+      font-size: var(--subhead-size);
+      font-weight: 700;
+      color: var(--on-surface);
+    }
+
+    .options-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
+      gap: var(--space-sm);
+    }
+
+    .opt-btn {
+      display: flex;
+      align-items: center;
+      gap: var(--space-md);
+      min-height: 54px;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      border: 2px solid var(--outline-variant);
+      background: var(--surface-container);
+      color: var(--on-surface);
+      font-weight: 500;
+      text-align: left;
+      cursor: pointer;
+      box-shadow: 0 4px 0 var(--neutral-ledge);
+      transition: transform var(--dur-short) var(--ease-bounce), box-shadow var(--dur-micro) var(--ease-out), background-color var(--dur-short) var(--ease-out);
+    }
+    .opt-btn:hover:not(:disabled) {
+      transform: translateY(-2px);
+      background: var(--lego-yellow-soft);
+      border-color: var(--lego-yellow-ledge);
+    }
+    .opt-btn:active:not(:disabled) {
+      transform: translateY(2px);
+      box-shadow: 0 2px 0 var(--neutral-ledge);
+    }
+    .opt-btn:disabled { cursor: default; }
+
+    .opt-letter {
+      flex-shrink: 0;
+      width: 34px;
+      height: 34px;
+      border-radius: var(--rounded-full);
+      background: var(--surface-container-low);
+      border: 2px solid var(--outline-variant);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 900;
+      color: var(--on-surface);
+    }
+
+    .opt-btn.is-correct-choice {
+      background: var(--positive-bg);
+      border-color: var(--positive);
+      box-shadow: 0 4px 0 var(--positive);
+      font-weight: 700;
+    }
+    .opt-btn.is-correct-choice .opt-letter {
+      background: var(--positive);
+      color: var(--on-primary);
+      border-color: var(--positive);
+    }
+
+    .opt-btn.is-wrong-choice {
+      background: var(--error-bg);
+      border-color: var(--error);
+      box-shadow: 0 4px 0 var(--error);
+      font-weight: 700;
+    }
+    .opt-btn.is-wrong-choice .opt-letter {
+      background: var(--error);
+      color: var(--on-error);
+      border-color: var(--error);
+    }
+
+    .q-explanation {
+      display: none;
+      padding: var(--space-md);
+      border-radius: var(--rounded);
+      font-size: var(--label-size);
+      line-height: 1.6;
+      border: 2px solid transparent;
+    }
+    .q-explanation.is-visible { display: block; }
+    .q-explanation.exp-correct {
+      background: var(--positive-bg);
+      border-color: var(--positive);
+      color: var(--season-spring-ink);
+    }
+    .q-explanation.exp-wrong {
+      background: var(--warning-bg);
+      border-color: var(--warning);
+      color: var(--season-autumn-ink);
+    }
+
+    /* Bottom Quiz Actions & Lego Medal Card */
+    .quiz-footer-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-md);
+      justify-content: center;
+      padding: var(--space-md) 0;
+    }
+
+    .medal-showcase {
+      display: none;
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-xl);
+      border: 3px solid var(--lego-yellow-ledge);
+      box-shadow: 0 8px 0 var(--lego-yellow-ledge), var(--shadow-amber);
+      gap: var(--space-lg);
+    }
+    .medal-showcase.is-visible { display: grid; }
+
+    .medal-top {
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: center;
+    }
+    .medal-badge-box {
+      width: 120px;
+      height: 120px;
+      border-radius: var(--rounded-lg);
+      background: var(--lego-yellow-soft);
+      border: 3px solid var(--lego-yellow-ledge);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .score-big {
+      font-size: clamp(2.25rem, 1.8rem + 2vw, 3.25rem);
+      font-weight: 900;
+      font-variant-numeric: tabular-nums;
+      color: var(--primary);
+      line-height: 1.1;
+      margin: 0;
+    }
+    .medal-title {
+      font-size: var(--headline-size);
+      font-weight: 900;
+      margin: var(--space-xs) 0;
+      color: var(--on-surface);
+    }
+
+    .tier-bars {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .tier-bar-card {
+      background: var(--surface-container);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .tier-bar-head {
+      display: flex;
+      justify-content: space-between;
+      font-weight: 700;
+      font-size: var(--label-size);
+      font-variant-numeric: tabular-nums;
+    }
+    .progress-track {
+      height: 14px;
+      background: var(--surface-container-high);
+      border-radius: var(--rounded-full);
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      border-radius: var(--rounded-full);
+      background: var(--tertiary);
+      transition: width var(--dur-long) var(--ease-out);
+    }
+    .fill-retrieve { background: var(--tertiary); }
+    .fill-infer { background: var(--season-autumn); }
+    .fill-interpret { background: var(--secondary); }
+    .fill-evaluate { background: var(--season-spring); }
+
+    /* MODULE 3: Mind Map / Ladder Diagram / Rhetoric Tree */
+    .mindmap-root-wrap {
+      display: grid;
+      gap: var(--space-lg);
+    }
+
+    .mindmap-center {
+      justify-self: center;
+      text-align: center;
+      background: var(--primary);
+      color: var(--on-primary);
+      padding: var(--space-md) var(--space-xl);
+      border-radius: var(--rounded-lg);
+      border: 3px solid var(--primary-ledge);
+      box-shadow: 0 7px 0 var(--primary-ledge), var(--shadow-red);
+      max-width: 560px;
+      width: 100%;
+    }
+    .mindmap-center h3 {
+      margin: 0;
+      font-size: var(--headline-size);
+      font-weight: 900;
+    }
+    .mindmap-center p {
+      margin: var(--space-xs) 0 0;
+      font-size: var(--label-size);
+      opacity: 0.95;
+    }
+
+    .trunk-connector {
+      width: 4px;
+      height: 28px;
+      background: var(--outline);
+      margin: 0 auto;
+      border-radius: var(--rounded-full);
+    }
+
+    .dual-branch-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+
+    .tree-card {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      border: 3px solid var(--outline-variant);
+      box-shadow: 0 6px 0 var(--outline-variant), var(--shadow-warm);
+      display: grid;
+      gap: var(--space-sm);
+      align-content: start;
+    }
+    .tree-card.branch-genre { border-color: var(--tertiary); box-shadow: 0 6px 0 var(--tertiary-container), var(--shadow-blue); }
+    .tree-card.branch-theme { border-color: var(--season-spring); box-shadow: 0 6px 0 var(--season-spring-bg), var(--shadow-green); }
+
+    .tree-badge {
+      display: inline-flex;
+      width: fit-content;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      font-size: var(--label-size);
+      font-weight: 900;
+    }
+    .branch-genre .tree-badge { background: var(--tertiary-container); color: var(--on-tertiary-container); }
+    .branch-theme .tree-badge { background: var(--season-spring-bg); color: var(--season-spring-ink); }
+
+    /* Stepped Ascending Ladder Diagram */
+    .ladder-wrapper {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-xl);
+      border: 3px solid var(--outline-variant);
+      box-shadow: 0 7px 0 var(--outline-variant), var(--shadow-warm);
+      display: grid;
+      gap: var(--space-lg);
+    }
+
+    .ladder-steps {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: var(--space-md);
+      align-items: end;
+    }
+
+    .ladder-step {
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      border: 3px solid;
+      display: grid;
+      gap: var(--space-xs);
+      align-content: start;
+    }
+    .step-1 {
+      min-height: 220px;
+      background: var(--season-summer-bg);
+      border-color: var(--season-summer);
+      box-shadow: 0 5px 0 var(--season-summer);
+    }
+    .step-2 {
+      min-height: 265px;
+      background: var(--season-autumn-bg);
+      border-color: var(--season-autumn);
+      box-shadow: 0 5px 0 var(--season-autumn);
+    }
+    .step-3 {
+      min-height: 310px;
+      background: var(--season-winter-bg);
+      border-color: var(--season-winter);
+      box-shadow: 0 5px 0 var(--season-winter);
+    }
+    .step-4 {
+      min-height: 360px;
+      background: var(--season-spring-bg);
+      border-color: var(--season-spring);
+      box-shadow: 0 5px 0 var(--season-spring);
+    }
+
+    .step-tag {
+      display: inline-flex;
+      width: fit-content;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded-full);
+      background: var(--surface-container-low);
+      font-size: var(--label-size);
+      font-weight: 900;
+    }
+    .step-heading {
+      margin: var(--space-xs) 0 0;
+      font-size: var(--subhead-size);
+      font-weight: 900;
+    }
+    .step-list {
+      margin: var(--space-xs) 0 0;
+      padding-left: var(--space-lg);
+      font-size: var(--label-size);
+      line-height: 1.55;
+    }
+
+    /* Rhetoric Cards Grid */
+    .rhetoric-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+
+    .rhetoric-card {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      border: 3px solid var(--secondary);
+      box-shadow: 0 6px 0 var(--secondary-container), var(--shadow-grape);
+      display: grid;
+      gap: var(--space-sm);
+      align-content: start;
+    }
+    .rhetoric-card:nth-child(3n+2) {
+      border-color: var(--tertiary);
+      box-shadow: 0 6px 0 var(--tertiary-container), var(--shadow-blue);
+    }
+    .rhetoric-card:nth-child(3n+3) {
+      border-color: var(--season-autumn);
+      box-shadow: 0 6px 0 var(--season-autumn-bg), var(--shadow-amber);
+    }
+
+    .rhetoric-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+    .rhetoric-title {
+      margin: 0;
+      font-size: var(--subhead-size);
+      font-weight: 900;
+    }
+
+    .example-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+    }
+    .example-chip {
+      display: inline-block;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded-sm);
+      background: var(--surface-container);
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--on-surface);
+    }
+
+    .rhetoric-detail {
+      display: none;
+      margin-top: var(--space-xs);
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      background: var(--lego-yellow-soft);
+      font-size: var(--label-size);
+    }
+    .rhetoric-card.is-open .rhetoric-detail { display: block; }
+
+    /* Footer */
+    .page-footer {
+      text-align: center;
+      color: var(--on-surface-variant);
+      font-size: var(--label-size);
+      padding: var(--space-lg) 0 var(--space-md);
+    }
+
+    /* SVG token fills */
+    .svg-yellow { fill: var(--lego-yellow); }
+    .svg-yellow-dark { fill: var(--lego-yellow-ledge); }
+    .svg-ink { fill: var(--on-surface); }
+    .svg-ink-stroke { stroke: var(--on-surface); }
+    .svg-white { fill: var(--surface-container-low); }
+    .svg-red { fill: var(--season-summer); }
+    .svg-red-soft { fill: var(--season-summer-bg); }
+    .svg-blue { fill: var(--season-winter); }
+    .svg-blue-soft { fill: var(--season-winter-bg); }
+    .svg-amber { fill: var(--season-autumn); }
+    .svg-amber-soft { fill: var(--season-autumn-bg); }
+    .svg-green { fill: var(--season-spring); }
+    .svg-green-soft { fill: var(--season-spring-bg); }
+    .svg-purple { fill: var(--secondary); }
+
+    /* Responsive breakpoints */
+    @media (max-width: 860px) {
+      .ladder-steps {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .step-1, .step-2, .step-3, .step-4 {
+        min-height: 0;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-md);
+        gap: var(--space-md);
+      }
+      .hero-brick {
+        padding: var(--space-lg) var(--space-md);
+      }
+      .hero-layout {
+        grid-template-columns: 1fr;
+        justify-items: start;
+      }
+      .tabs-nav {
+        grid-template-columns: 1fr;
+      }
+      .ladder-steps {
+        grid-template-columns: 1fr;
+      }
+      .medal-top {
+        grid-template-columns: 1fr;
+        justify-items: center;
+        text-align: center;
+      }
+      .workbench-card, .ladder-wrapper {
+        padding: var(--space-md);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-grid">
+    <!-- Top Bar -->
+    <div class="top-bar">
+      <a href="index.html" class="back-btn">🏠 返回課程目錄</a>
+      <div class="progress-pill" aria-live="polite">
+        <span class="progress-dot" id="status-para">📖 段落探索 0/4</span>
+        <span class="progress-dot" id="status-match">🧩 結構配對 未檢查</span>
+        <span class="progress-dot" id="status-quiz">🎯 測驗進度 0/16</span>
+      </div>
+    </div>
+
+    <!-- Hero Brick Banner -->
+    <header class="hero-brick">
+      <div class="brick-studs" aria-hidden="true">
+        <span class="brick-stud stud-red"></span>
+        <span class="brick-stud"></span>
+        <span class="brick-stud stud-blue"></span>
+        <span class="brick-stud stud-green"></span>
+      </div>
+      <div class="hero-layout">
+        <div class="hero-avatar-box" aria-hidden="true">
+          <!-- Cute 3D Lego Poet Minifigure SVG -->
+          <svg viewBox="0 0 100 115" width="94" height="108" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <rect x="38" y="6" width="24" height="9" rx="3" class="svg-yellow-dark"/>
+            <rect x="40" y="7" width="20" height="7" rx="2" class="svg-yellow"/>
+            <rect x="26" y="14" width="48" height="40" rx="13" class="svg-yellow"/>
+            <path d="M24 22 C24 10, 76 10, 76 22 C76 27, 68 23, 50 23 C32 23, 24 27, 24 22 Z" class="svg-red"/>
+            <circle cx="40" cy="34" r="3.5" class="svg-ink"/>
+            <circle cx="60" cy="34" r="3.5" class="svg-ink"/>
+            <circle cx="33" cy="40" r="4" class="svg-red-soft"/>
+            <circle cx="67" cy="40" r="4" class="svg-red-soft"/>
+            <path d="M41 43 Q50 51 59 43" fill="none" stroke-width="3" stroke-linecap="round" class="svg-ink-stroke"/>
+            <rect x="42" y="54" width="16" height="6" class="svg-yellow-dark"/>
+            <path d="M26 60 L74 60 L82 96 L18 96 Z" class="svg-blue"/>
+            <rect x="36" y="68" width="28" height="20" rx="5" class="svg-white"/>
+            <circle cx="44" cy="78" r="3.5" class="svg-red"/>
+            <circle cx="56" cy="78" r="3.5" class="svg-green"/>
+            <circle cx="17" cy="84" r="8" class="svg-yellow"/>
+            <circle cx="83" cy="84" r="8" class="svg-yellow"/>
+            <rect x="26" y="96" width="21" height="14" rx="4" class="svg-purple"/>
+            <rect x="53" y="96" width="21" height="14" rx="4" class="svg-purple"/>
+          </svg>
+        </div>
+        <div>
+          <span class="hero-kicker">國語預習與複習樂園・時間式童詩</span>
+          <h1 class="hero-title">第八課《<em>四季</em>的頭髮》</h1>
+          <p class="hero-meta">作者：林世仁（改寫自《陽光 空氣 花和水》）｜課文第一句：「夏天的頭髮在哪裡？」</p>
+          <div class="season-ribbon">
+            <span class="season-chip chip-summer">第1段 夏・南風・西北雨</span>
+            <span class="season-chip chip-autumn">第2段 秋・西風・芒草</span>
+            <span class="season-chip chip-winter">第3段 冬・北風・白雪</span>
+            <span class="season-chip chip-spring">第4段 春・東風・小青草</span>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- 3 Main Module Tabs -->
+    <nav class="tabs-nav" role="tablist" aria-label="學習模組切換">
+      <button type="button" class="tab-btn" role="tab" id="tab-mod1" aria-selected="true" aria-controls="panel-mod1" onclick="switchTab('mod1')">
+        🧱 模組一：段落大意與結構釐清
+      </button>
+      <button type="button" class="tab-btn" role="tab" id="tab-mod2" aria-selected="false" aria-controls="panel-mod2" onclick="switchTab('mod2')">
+        🎯 模組二：PIRLS 閱讀理解測驗
+      </button>
+      <button type="button" class="tab-btn" role="tab" id="tab-mod3" aria-selected="false" aria-controls="panel-mod3" onclick="switchTab('mod3')">
+        🌳 模組三：課文重點心智圖總表
+      </button>
+    </nav>
+
+    <!-- ==================== MODULE 1 ==================== -->
+    <section id="panel-mod1" class="tab-panel is-active" role="tabpanel" aria-labelledby="tab-mod1">
+      <div class="section-head">
+        <div>
+          <h2 class="section-title">一、全課自然段（第 1～4 小節）大意積木卡</h2>
+          <p class="section-desc">點選每張季節積木卡下方的按鈕，展開「段落大意」與「詩人聯想重點」，仔細比較四個季節的風向與頭髮造型！</p>
+        </div>
+        <div class="btn-row">
+          <button type="button" class="btn-3d btn-soft" onclick="toggleAllParagraphs(true)">📖 全部展開大意</button>
+          <button type="button" class="btn-3d btn-soft" onclick="toggleAllParagraphs(false)">📦 全部收合</button>
+        </div>
+      </div>
+
+      <div class="para-grid" id="para-grid"></div>
+
+      <!-- Module 1B: Meaning Paragraphs & Theme Check -->
+      <div class="workbench-card">
+        <div class="section-head">
+          <div>
+            <h2 class="section-title">二、意義段（季節時間順序與結構）互動配對與主旨檢查</h2>
+            <p class="section-desc">請根據課文「夏 → 秋 → 冬 → 春」的順序，為每個意義段配對正確的風向與頭髮意象，並選出最準確的課文主旨。</p>
+          </div>
+        </div>
+
+        <div class="matching-grid">
+          <div class="field-block" id="match-block-1">
+            <label class="field-label" for="match-s1">第 1 意義段（序幕・夏天）</label>
+            <select class="brick-select" id="match-s1" onchange="onMatchChange()">
+              <option value="">-- 請選擇對應的風向與頭髮 --</option>
+              <option value="summer">吹南風｜頭髮是又急又長的西北雨</option>
+              <option value="autumn">吹西風｜頭髮是滿山搖曳的芒草</option>
+              <option value="winter">吹北風｜頭髮是山頂上冰涼的白雪</option>
+              <option value="spring">吹東風｜頭髮是剛冒出來的小青草</option>
+            </select>
+          </div>
+
+          <div class="field-block" id="match-block-2">
+            <label class="field-label" for="match-s2">第 2 意義段（發展・秋天）</label>
+            <select class="brick-select" id="match-s2" onchange="onMatchChange()">
+              <option value="">-- 請選擇對應的風向與頭髮 --</option>
+              <option value="summer">吹南風｜頭髮是又急又長的西北雨</option>
+              <option value="autumn">吹西風｜頭髮是滿山搖曳的芒草</option>
+              <option value="winter">吹北風｜頭髮是山頂上冰涼的白雪</option>
+              <option value="spring">吹東風｜頭髮是剛冒出來的小青草</option>
+            </select>
+          </div>
+
+          <div class="field-block" id="match-block-3">
+            <label class="field-label" for="match-s3">第 3 意義段（轉折・冬天）</label>
+            <select class="brick-select" id="match-s3" onchange="onMatchChange()">
+              <option value="">-- 請選擇對應的風向與頭髮 --</option>
+              <option value="summer">吹南風｜頭髮是又急又長的西北雨</option>
+              <option value="autumn">吹西風｜頭髮是滿山搖曳的芒草</option>
+              <option value="winter">吹北風｜頭髮是山頂上冰涼的白雪</option>
+              <option value="spring">吹東風｜頭髮是剛冒出來的小青草</option>
+            </select>
+          </div>
+
+          <div class="field-block" id="match-block-4">
+            <label class="field-label" for="match-s4">第 4 意義段（高潮・春天）</label>
+            <select class="brick-select" id="match-s4" onchange="onMatchChange()">
+              <option value="">-- 請選擇對應的風向與頭髮 --</option>
+              <option value="summer">吹南風｜頭髮是又急又長的西北雨</option>
+              <option value="autumn">吹西風｜頭髮是滿山搖曳的芒草</option>
+              <option value="winter">吹北風｜頭髮是山頂上冰涼的白雪</option>
+              <option value="spring">吹東風｜頭髮是剛冒出來的小青草</option>
+            </select>
+          </div>
+
+          <div class="field-block" id="match-block-order">
+            <label class="field-label" for="match-order">全詩「時間式結構」為何把春天放最後？</label>
+            <select class="brick-select" id="match-order" onchange="onMatchChange()">
+              <option value="">-- 請選擇結構安排的原因 --</option>
+              <option value="wrong1">因為春天天氣最冷，只能排在最後面</option>
+              <option value="correct">與前三季長髮對比，借春草生機把全詩帶向蓬勃高潮</option>
+              <option value="wrong2">因為作者忘記春天的風向是什麼</option>
+            </select>
+          </div>
+        </div>
+
+        <fieldset class="theme-fieldset" id="theme-fieldset">
+          <legend class="theme-legend">💡 課文主旨檢查：讀完《四季的頭髮》後，這首童詩最想傳達什麼？</legend>
+          <label class="radio-pill">
+            <input type="radio" name="lesson-theme" value="wrongA" onchange="onMatchChange()">
+            <span>提醒大家不同季節要更換不同的洗髮精和髮型。</span>
+          </label>
+          <label class="radio-pill">
+            <input type="radio" name="lesson-theme" value="correct" onchange="onMatchChange()">
+            <span>透過觀察四季風向與自然景物變化，感受四季之美與生生不息的生命力。</span>
+          </label>
+          <label class="radio-pill">
+            <input type="radio" name="lesson-theme" value="wrongB" onchange="onMatchChange()">
+            <span>介紹台灣高山滑雪場的正確滑雪技巧與安全規則。</span>
+          </label>
+          <label class="radio-pill">
+            <input type="radio" name="lesson-theme" value="wrongC" onchange="onMatchChange()">
+            <span>說明夏季午後雷陣雨形成的原因與氣象預報方法。</span>
+          </label>
+        </fieldset>
+
+        <div class="btn-row">
+          <button type="button" class="btn-3d btn-green" onclick="checkStructureAndTheme()">✅ 檢查意義段與主旨</button>
+          <button type="button" class="btn-3d btn-soft" onclick="resetStructureAndTheme()">🔄 重設配對</button>
+        </div>
+
+        <div id="match-feedback" class="feedback-banner" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <!-- ==================== MODULE 2 ==================== -->
+    <section id="panel-mod2" class="tab-panel" role="tabpanel" aria-labelledby="tab-mod2">
+      <div class="section-head">
+        <div>
+          <h2 class="section-title">PIRLS 閱讀理解四層次測驗（共 16 題）</h2>
+          <p class="section-desc">包含「提取訊息、推論訊息、詮釋整合、比較評估」各 4 題。點選答案立即顯示對錯與課文出處解析，完成後計算總分領取樂高勳章！</p>
+        </div>
+      </div>
+
+      <div class="quiz-toolbar">
+        <div class="filter-pills" role="group" aria-label="篩選測驗層次">
+          <button type="button" class="filter-pill is-selected" data-tier="all" onclick="filterQuizTier('all')">全部 16 題</button>
+          <button type="button" class="filter-pill" data-tier="retrieve" onclick="filterQuizTier('retrieve')">🔎 提取訊息 (4)</button>
+          <button type="button" class="filter-pill" data-tier="infer" onclick="filterQuizTier('infer')">💭 推論訊息 (4)</button>
+          <button type="button" class="filter-pill" data-tier="interpret" onclick="filterQuizTier('interpret')">🧩 詮釋整合 (4)</button>
+          <button type="button" class="filter-pill" data-tier="evaluate" onclick="filterQuizTier('evaluate')">⚖️ 比較評估 (4)</button>
+        </div>
+        <div class="progress-dot" id="quiz-mini-stat">已作答 0 / 16 題・答對 0 題</div>
+      </div>
+
+      <div class="quiz-list" id="quiz-list"></div>
+
+      <div class="quiz-footer-actions">
+        <button type="button" class="btn-3d btn-primary" onclick="calculateQuizScore()">🏆 計算總分（滿分100分）與樂高勳章稱號</button>
+        <button type="button" class="btn-3d btn-soft" id="btn-reset-quiz" onclick="resetQuiz(this)">🔄 重新測驗</button>
+      </div>
+
+      <div id="quiz-warning" class="feedback-banner" aria-live="polite"></div>
+
+      <div id="medal-showcase" class="medal-showcase" aria-live="polite">
+        <div class="medal-top">
+          <div class="medal-badge-box" id="medal-svg-container" aria-hidden="true"></div>
+          <div>
+            <p class="score-big" id="score-big">0 分</p>
+            <h3 class="medal-title" id="medal-title">準備挑戰樂高勳章！</h3>
+            <p class="section-desc" id="medal-desc">完成所有題目後，即可在此查看各層次表現。</p>
+          </div>
+        </div>
+        <div class="tier-bars" id="tier-bars"></div>
+      </div>
+    </section>
+
+    <!-- ==================== MODULE 3 ==================== -->
+    <section id="panel-mod3" class="tab-panel" role="tabpanel" aria-labelledby="tab-mod3">
+      <div class="section-head">
+        <div>
+          <h2 class="section-title">課文重點心智圖與結構總表</h2>
+          <p class="section-desc">用積木樹狀圖與季節階梯圖，一次看懂《四季的頭髮》的文體、主旨、時間式結構與五大修辭手法。</p>
+        </div>
+      </div>
+
+      <div class="mindmap-root-wrap">
+        <!-- Root -->
+        <div class="mindmap-center">
+          <h3>🧱 核心主題：《四季的頭髮》</h3>
+          <p>作者：林世仁（改寫自《陽光 空氣 花和水》）｜以「頭髮」比喻四季自然景物</p>
+        </div>
+
+        <div class="trunk-connector" aria-hidden="true"></div>
+
+        <!-- Dual Branches: Genre & Theme -->
+        <div class="dual-branch-grid">
+          <article class="tree-card branch-genre">
+            <span class="tree-badge">📜 文體（文本表述）：童詩</span>
+            <h3 class="para-title">充滿想像力與節奏韻律的現代童詩</h3>
+            <p>作者透過日常細心「觀察」，結合「聯想」與「想像」，將風吹過的自然景物化身為四季的頭髮。每段皆以相似的類句反覆出現，讓朗讀時充滿音樂般的節奏感。</p>
+          </article>
+
+          <article class="tree-card branch-theme">
+            <span class="tree-badge">🌈 課文主旨：感受四季變化之美</span>
+            <h3 class="para-title">時間循環・生生不息的生命高潮</h3>
+            <p>隨季節遞移展現各時節獨特的風貌與生命力。把「春天剛冒出的小青草」放在最後，象徵大地重新萌芽，將全詩推向朝氣蓬勃的高潮，帶給讀者對未來的期待與希望。</p>
+          </article>
+        </div>
+
+        <!-- Stepped Ascending Ladder Diagram -->
+        <div class="ladder-wrapper">
+          <div class="section-head">
+            <div>
+              <h3 class="section-title">🪜 時間式結構階梯圖（夏 → 秋 → 冬 → 春高潮）</h3>
+              <p class="section-desc">林世仁老師打破「春夏秋冬」傳統順序，從夏天的長髮一路堆疊至春天充滿朝氣的短髮高潮！</p>
+            </div>
+          </div>
+
+          <div class="ladder-steps">
+            <div class="ladder-step step-1">
+              <span class="step-tag">第 1 階・序幕</span>
+              <h4 class="step-heading">夏天｜吹南風</h4>
+              <ul class="step-list">
+                <li><strong>頭髮：</strong>又急又長的西北雨</li>
+                <li><strong>聲音／動態：</strong>響聲陣陣、一披下來遮住天空</li>
+                <li><strong>趣味結果：</strong>嚇得大地一下溼了眼眶</li>
+              </ul>
+            </div>
+
+            <div class="ladder-step step-2">
+              <span class="step-tag">第 2 階・發展</span>
+              <h4 class="step-heading">秋天｜吹西風</h4>
+              <ul class="step-list">
+                <li><strong>頭髮：</strong>滿山的芒草</li>
+                <li><strong>聲音／動態：</strong>「咻！咻！咻！」乘風搖、學雲舞</li>
+                <li><strong>趣味結果：</strong>一根根比高比美，比誰先親到天空的臉龐</li>
+              </ul>
+            </div>
+
+            <div class="ladder-step step-3">
+              <span class="step-tag">第 3 階・轉折</span>
+              <h4 class="step-heading">冬天｜吹北風</h4>
+              <ul class="step-list">
+                <li><strong>頭髮：</strong>山頂上的白雪</li>
+                <li><strong>觸覺／動態：</strong>冰涼涼、冷絲絲；滑雪板來幫忙</li>
+                <li><strong>趣味結果：</strong>梳出一條一條彎曲的長辮子</li>
+              </ul>
+            </div>
+
+            <div class="ladder-step step-4">
+              <span class="step-tag">第 4 階・蓬勃高潮！</span>
+              <h4 class="step-heading">春天｜吹東風</h4>
+              <ul class="step-list">
+                <li><strong>頭髮：</strong>剛冒出來的小青草（短髮對比前三季長髮）</li>
+                <li><strong>姿態／空間：</strong>踮起腳尖、挺起腰、一散千里……</li>
+                <li><strong>宣言：</strong>「短短的頭髮最好看！」展現無限生機</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <!-- Rhetoric & Writing Techniques Tree Cards -->
+        <div class="section-head">
+          <div>
+            <h3 class="section-title">✨ 寫作手法與修辭樹狀卡片</h3>
+            <p class="section-desc">點擊每張修辭卡片的「查看解析與課文例句」，複習考試最常出現的修辭重點！</p>
+          </div>
+        </div>
+
+        <div class="rhetoric-grid" id="rhetoric-grid"></div>
+      </div>
+    </section>
+
+    <footer class="page-footer">
+      資料來源：國語第八課《四季的頭髮》（作者：林世仁，改寫自《陽光 空氣 花和水》）課文內容、教材分析與課文賞析整理
+    </footer>
+  </div>
+
+  <api-shim></api-shim>
+  <script>
+    const PARAGRAPHS = [
+      {
+        id: `p1`,
+        numLabel: `第 1 自然段（第一小節）`,
+        season: `夏天・吹南風`,
+        cardClass: `card-summer`,
+        title: `夏天的頭髮是西北雨！`,
+        poemLines: [
+          `夏天的頭髮在哪裡？`,
+          `南風吹來，找哇找……`,
+          `啊—`,
+          `夏天的頭髮是西北雨！`,
+          `又急又長，響聲陣陣。`,
+          `一披下來，就遮住天空，`,
+          `嚇得大地一下溼了眼眶。`
+        ],
+        summary: `夏天的頭髮是又急又長的西北雨，響聲陣陣，嚇得大地一下溼了眼眶。`,
+        note: `結構筆記：夏天吹南風，西北雨從天空傾瀉而下，就像披散的烏黑長髮；運用「設問」、「擬人」與疊字「陣陣」表現雨勢突如其來又猛烈。`,
+        avatarSvg: `<svg viewBox="0 0 90 100" width="76" height="86" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <rect x="34" y="5" width="22" height="8" rx="3" class="svg-yellow-dark"/>
+          <rect x="22" y="13" width="46" height="36" rx="12" class="svg-yellow"/>
+          <path d="M18 22 C18 7, 72 7, 72 22 L75 56 L66 52 L64 25 L26 25 L24 52 L15 56 Z" class="svg-blue"/>
+          <circle cx="37" cy="31" r="3" class="svg-ink"/>
+          <circle cx="53" cy="31" r="3" class="svg-ink"/>
+          <path d="M38 40 Q45 46 52 40" fill="none" stroke-width="2.6" stroke-linecap="round" class="svg-ink-stroke"/>
+          <path d="M24 52 L66 52 L72 86 L18 86 Z" class="svg-red"/>
+          <circle cx="45" cy="68" r="7" class="svg-blue-soft"/>
+          <circle cx="15" cy="74" r="7" class="svg-yellow"/>
+          <circle cx="75" cy="74" r="7" class="svg-yellow"/>
+        </svg>`
+      },
+      {
+        id: `p2`,
+        numLabel: `第 2 自然段（第二小節）`,
+        season: `秋天・吹西風`,
+        cardClass: `card-autumn`,
+        title: `秋天的頭髮是滿山的芒草！`,
+        poemLines: [
+          `秋天的頭髮在哪裡？`,
+          `西風吹來，找哇找……`,
+          `啊—`,
+          `秋天的頭髮是滿山的芒草！`,
+          `「咻！咻！咻！」`,
+          `乘著風搖，學著雲舞，`,
+          `一根根在比高、比美，`,
+          `比誰先親到天空的臉龐。`
+        ],
+        summary: `秋天的頭髮是滿山的芒草，乘風搖，學雲舞，一根根在比誰先親到天空的臉龐。`,
+        note: `結構筆記：秋天吹西風，滿坑滿谷的芒草像迎風搖曳的銀白頭髮；「咻！咻！咻！」為聽覺摹寫，「比高、比美、親到天空的臉龐」充滿擬人童趣。`,
+        avatarSvg: `<svg viewBox="0 0 90 100" width="76" height="86" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <rect x="34" y="5" width="22" height="8" rx="3" class="svg-yellow-dark"/>
+          <rect x="22" y="13" width="46" height="36" rx="12" class="svg-yellow"/>
+          <path d="M16 24 Q28 4 45 12 Q62 4 74 24 Q70 28 58 22 Q45 26 32 22 Q20 28 16 24 Z" class="svg-amber-soft"/>
+          <path d="M18 23 Q30 7 45 13 Q60 7 72 23" fill="none" stroke-width="3" class="svg-ink-stroke"/>
+          <circle cx="37" cy="32" r="3" class="svg-ink"/>
+          <circle cx="53" cy="32" r="3" class="svg-ink"/>
+          <path d="M38 41 Q45 47 52 41" fill="none" stroke-width="2.6" stroke-linecap="round" class="svg-ink-stroke"/>
+          <path d="M24 52 L66 52 L72 86 L18 86 Z" class="svg-amber"/>
+          <circle cx="45" cy="68" r="7" class="svg-amber-soft"/>
+          <circle cx="15" cy="74" r="7" class="svg-yellow"/>
+          <circle cx="75" cy="74" r="7" class="svg-yellow"/>
+        </svg>`
+      },
+      {
+        id: `p3`,
+        numLabel: `第 3 自然段（第三小節）`,
+        season: `冬天・吹北風`,
+        cardClass: `card-winter`,
+        title: `冬天的頭髮是山頂上的白雪！`,
+        poemLines: [
+          `冬天的頭髮在哪裡？`,
+          `北風吹來，找哇找……`,
+          `啊—`,
+          `冬天的頭髮是山頂上的白雪！`,
+          `冰涼涼、冷絲絲，`,
+          `最愛滑雪板來幫它`,
+          `梳出一條一條長辮子。`
+        ],
+        summary: `冬天的頭髮是山頂上冰涼涼、冷絲絲的白雪，最愛滑雪板幫它梳出一條條的長辮子。`,
+        note: `結構筆記：冬天吹北風，白雪覆蓋山頂就像頭髮，用觸覺疊字「冰涼涼、冷絲絲」描寫；滑雪板滑過的彎曲痕跡比喻為「長辮子」。`,
+        avatarSvg: `<svg viewBox="0 0 90 100" width="76" height="86" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <rect x="34" y="5" width="22" height="8" rx="3" class="svg-yellow-dark"/>
+          <rect x="22" y="13" width="46" height="36" rx="12" class="svg-yellow"/>
+          <path d="M20 22 C20 8, 70 8, 70 22 L66 24 L24 24 Z" class="svg-white"/>
+          <rect x="17" y="24" width="7" height="30" rx="3.5" class="svg-blue-soft"/>
+          <rect x="66" y="24" width="7" height="30" rx="3.5" class="svg-blue-soft"/>
+          <circle cx="37" cy="32" r="3" class="svg-ink"/>
+          <circle cx="53" cy="32" r="3" class="svg-ink"/>
+          <path d="M38 41 Q45 47 52 41" fill="none" stroke-width="2.6" stroke-linecap="round" class="svg-ink-stroke"/>
+          <path d="M24 52 L66 52 L72 86 L18 86 Z" class="svg-blue"/>
+          <circle cx="45" cy="68" r="7" class="svg-white"/>
+          <circle cx="15" cy="74" r="7" class="svg-yellow"/>
+          <circle cx="75" cy="74" r="7" class="svg-yellow"/>
+        </svg>`
+      },
+      {
+        id: `p4`,
+        numLabel: `第 4 自然段（第四小節）`,
+        season: `春天・吹東風`,
+        cardClass: `card-spring`,
+        title: `春天的頭髮是冒出來的小青草！`,
+        poemLines: [
+          `春天的頭髮在哪裡？`,
+          `東風吹來，找哇找……`,
+          `啊—`,
+          `春天的頭髮是冒出來的小青草！`,
+          `踮起腳尖，挺起腰，`,
+          `一散千里……`,
+          `聽，它們在說：`,
+          `「短短的頭髮最好看！」`
+        ],
+        summary: `春天的頭髮是剛冒出的小青草，它們努力踮起腳尖，挺起腰，說著：「短短的頭髮最好看！」`,
+        note: `結構筆記：春天吹東風，剛冒出的小青草是充滿生機的「短髮」，與前三個季節的長髮形成對比；「一散千里……」的刪節號營造綿延不絕的生命力。`,
+        avatarSvg: `<svg viewBox="0 0 90 100" width="76" height="86" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <path d="M45 14 Q36 2 28 8 Q34 16 45 16 Q56 16 62 8 Q54 2 45 14 Z" class="svg-green"/>
+          <rect x="22" y="16" width="46" height="35" rx="12" class="svg-yellow"/>
+          <path d="M24 22 L32 14 L38 21 L45 13 L52 21 L58 14 L66 22 Z" class="svg-green"/>
+          <circle cx="37" cy="34" r="3" class="svg-ink"/>
+          <circle cx="53" cy="34" r="3" class="svg-ink"/>
+          <path d="M38 42 Q45 48 52 42" fill="none" stroke-width="2.6" stroke-linecap="round" class="svg-ink-stroke"/>
+          <path d="M24 52 L66 52 L72 86 L18 86 Z" class="svg-green"/>
+          <circle cx="45" cy="68" r="7" class="svg-green-soft"/>
+          <circle cx="15" cy="74" r="7" class="svg-yellow"/>
+          <circle cx="75" cy="74" r="7" class="svg-yellow"/>
+        </svg>`
+      }
+    ];
+
+    /* 16 PIRLS Questions: 4 Retrieve, 4 Infer, 4 Interpret, 4 Evaluate.
+       Answer distribution: exactly 4 A, 4 B, 4 C, 4 D (and 1 each per tier). */
+    const QUIZ_QUESTIONS = [
+      {
+        id: 1,
+        tier: `retrieve`,
+        tierLabel: `🔎 提取訊息`,
+        stem: `詩中描寫「秋天的頭髮」是什麼？`,
+        options: [
+          `滿山的芒草`,
+          `飄落的楓葉`,
+          `天上的雲朵`,
+          `金黃的稻穗`
+        ],
+        answer: 0,
+        explanation: `【出處：第 2 自然段（第二小節）】課文寫道：「秋天的頭髮是滿山的芒草！」秋天是芒草的季節，滿山搖曳的芒草就像銀白色的頭髮。`
+      },
+      {
+        id: 2,
+        tier: `retrieve`,
+        tierLabel: `🔎 提取訊息`,
+        stem: `課文中，作者運用哪一種感官來形容冬天的白雪？`,
+        options: [
+          `味覺（甜滋滋）`,
+          `觸覺（冰涼涼、冷絲絲）`,
+          `視覺（亮晶晶）`,
+          `嗅覺（香噴噴）`
+        ],
+        answer: 1,
+        explanation: `【出處：第 3 自然段（第三小節）】課文寫道：「冬天的頭髮是山頂上的白雪！／冰涼涼、冷絲絲」，是運用皮膚感覺到的「觸覺」來描寫白雪。`
+      },
+      {
+        id: 3,
+        tier: `retrieve`,
+        tierLabel: `🔎 提取訊息`,
+        stem: `課文四個季節吹來的風向順序，下列哪一組完全正確？`,
+        options: [
+          `夏天吹東風、春天吹南風`,
+          `秋天吹北風、冬天吹西風`,
+          `夏天吹南風、秋天吹西風、冬天吹北風、春天吹東風`,
+          `四個季節都寫成「微風吹來」`
+        ],
+        answer: 2,
+        explanation: `【出處：第 1～4 自然段】課文依序為：第 1 段「南風吹來」（夏）、第 2 段「西風吹來」（秋）、第 3 段「北風吹來」（冬）、第 4 段「東風吹來」（春）。`
+      },
+      {
+        id: 4,
+        tier: `retrieve`,
+        tierLabel: `🔎 提取訊息`,
+        stem: `課文第 4 自然段中，「春天的頭髮」指的是什麼景物？`,
+        options: [
+          `盛開的櫻花`,
+          `剛發芽的柳條`,
+          `細細的春雨`,
+          `剛冒出來的小青草`
+        ],
+        answer: 3,
+        explanation: `【出處：第 4 自然段（第四小節）】課文寫道：「春天的頭髮是冒出來的小青草！」表現出春天充滿新生命與朝氣的樣子。`
+      },
+      {
+        id: 5,
+        tier: `infer`,
+        tierLabel: `💭 推論訊息`,
+        stem: `為什麼作者會說「夏天的頭髮是西北雨」？`,
+        options: [
+          `因為夏天的太陽太刺眼，作者想躲雨`,
+          `因為西北雨大致發生在夏季，從天空傾瀉而下時就像柔順烏黑的髮絲披散開來`,
+          `因為只有夏天才能聽到雷聲`,
+          `因為夏天的雨滴形狀長得像梳子`
+        ],
+        answer: 1,
+        explanation: `【出處：第 1 自然段課文提問與賞析】西北雨常發生在夏季午後，從天際傾瀉而下、「一披下來」遮住天空的模樣，就像長髮披散開來。`
+      },
+      {
+        id: 6,
+        tier: `infer`,
+        tierLabel: `💭 推論訊息`,
+        stem: `第 1 自然段寫道：「一披下來，就遮住天空，／嚇得大地一下溼了眼眶。」這句話想表達什麼意思？`,
+        options: [
+          `大地非常討厭夏天的南風`,
+          `天空和大地正在玩躲貓貓`,
+          `夏天夜晚常起濃霧，看不見天空`,
+          `西北雨突如其來，而且雨勢非常猛烈`
+        ],
+        answer: 3,
+        explanation: `【出處：第 1 自然段課文提問】「一披下來」遮住天空、「嚇得大地一下溼了眼眶」，生動推論出西北雨來得急促、雨勢十分猛烈。`
+      },
+      {
+        id: 7,
+        tier: `infer`,
+        tierLabel: `💭 推論訊息`,
+        stem: `為什麼第 3 自然段說冬天「最愛滑雪板來幫它／梳出一條一條長辮子」？`,
+        options: [
+          `滑雪板在雪地上滑過留下的彎曲痕跡，就像在大地上梳出一條條辮子`,
+          `因為去滑雪的人頭上都喜歡綁兩條長辮子`,
+          `因為雪花飄落時會自動結成麻花辮`,
+          `因為滑雪板原本就是用來幫人梳頭髮的`
+        ],
+        answer: 0,
+        explanation: `【出處：第 3 自然段課文賞析與提問】作者把滑雪板滑過雪地留下的彎彎曲曲軌跡，比喻成幫冬天梳理出一條條長辮子，畫面很有童趣。`
+      },
+      {
+        id: 8,
+        tier: `infer`,
+        tierLabel: `💭 推論訊息`,
+        stem: `第 4 自然段描寫春天的頭髮時，「一散千里……」句尾的刪節號有什麼用意？`,
+        options: [
+          `表示作者忘記後面要寫什麼詩句`,
+          `暗示小青草很快就會被太陽曬乾`,
+          `讓讀者感受到青青草原綿延不絕、生機無限的延續感`,
+          `代表東風一下子就停止吹動了`
+        ],
+        answer: 2,
+        explanation: `【出處：第 4 自然段課文提問與賞析】「一散千里……」表現東風吹過遼闊草原的模樣，刪節號能讓讀者產生綿延不絕、生機無限的想像。`
+      },
+      {
+        id: 9,
+        tier: `interpret`,
+        tierLabel: `🧩 詮釋整合`,
+        stem: `讀完這首詩後，可以從哪些地方區分出四季的差異？`,
+        options: [
+          `只能從太陽升起的高度來區分`,
+          `只能從作者心情的好壞來區分`,
+          `可以從風向（南、西、北、東風）、景色變化與人類活動（如滑雪）來區分`,
+          `詩中沒有寫出任何四季的差別`
+        ],
+        answer: 2,
+        explanation: `【出處：全課第 1～4 自然段統整】本詩透過每段的風向變化、四季代表景物（西北雨、芒草、白雪、小青草）與冬季滑雪活動，清晰展現四時差異。`
+      },
+      {
+        id: 10,
+        tier: `interpret`,
+        tierLabel: `🧩 詮釋整合`,
+        stem: `每一自然段開頭都反覆出現「……的頭髮在哪裡？／……風吹來，找哇找……」，這種寫法有什麼效果？`,
+        options: [
+          `運用設問引發好奇心，並以相似類句反覆營造詩的節奏與韻律`,
+          `因為作者想不出新的開頭，只好重複一樣的句子`,
+          `為了增加課文字數，讓讀者背起來更辛苦`,
+          `提醒大家每天出門都要記得整理頭髮`
+        ],
+        answer: 0,
+        explanation: `【出處：課文賞析總評】每段首句使用「設問」引導讀者一起尋找四季的頭髮，相似類句反覆出現能營造童詩的節奏與韻律感，加深印象。`
+      },
+      {
+        id: 11,
+        tier: `interpret`,
+        tierLabel: `🧩 詮釋整合`,
+        stem: `整合第 2 自然段：「『咻！咻！咻！』／乘著風搖，學著雲舞，／一根根在比高、比美，／比誰先親到天空的臉龐。」呈現出秋天什麼樣的氛圍？`,
+        options: [
+          `陰暗潮溼、讓人感到害怕的氣氛`,
+          `萬物靜止、毫無聲音的安靜景象`,
+          `大家互相推擠爭吵的緊張氣氛`,
+          `不冷不熱、芒草隨風舞動、悠閒且充滿童趣的溫柔畫面`
+        ],
+        answer: 3,
+        explanation: `【出處：第 2 自然段課文賞析與提問】結合聽覺摹寫「咻！咻！咻！」與擬人動作「乘風搖、學雲舞、親到天空的臉龐」，展現秋天悠閒動感又溫柔親密的氛圍。`
+      },
+      {
+        id: 12,
+        tier: `interpret`,
+        tierLabel: `🧩 詮釋整合`,
+        stem: `關於全詩的修辭與寫作技巧配對，下列哪一項完全正確？`,
+        options: [
+          `「嚇得大地一下溼了眼眶」——設問修辭`,
+          `「秋天的頭髮在哪裡？」——設問修辭；「學著雲舞」——擬人修辭`,
+          `「冰涼涼、冷絲絲」——聽覺摹寫`,
+          `「夏天的頭髮是西北雨！」——倒裝修辭`
+        ],
+        answer: 1,
+        explanation: `【出處：課文修辭整理】自問自答的「秋天的頭髮在哪裡？」是設問；讓芒草「學著雲舞」是擬人。「嚇得大地一下溼了眼眶」是擬人，「冰涼涼、冷絲絲」是觸覺疊字。`
+      },
+      {
+        id: 13,
+        tier: `evaluate`,
+        tierLabel: `⚖️ 比較評估`,
+        stem: `一般人常按「春、夏、秋、冬」順序寫四季，作者林世仁卻將「春天」放在最後（夏、秋、冬、春），最主要的用意是什麼？`,
+        options: [
+          `作者不小心把段落順序放錯了`,
+          `因為作者最不喜歡春天的天氣`,
+          `因為春天的東風比較晚吹來`,
+          `詩貴創新，藉春天小青草的朝氣把全詩帶向蓬勃的高潮，象徵生命循環生生不息`
+        ],
+        answer: 3,
+        explanation: `【出處：第 4 自然段課文提問與作者想法】林世仁老師認為按傳統四季寫太死板，把春天放最後既可與前三季長髮對比，又能以朝氣生機把全詩帶向高潮，令人充滿希望。`
+      },
+      {
+        id: 14,
+        tier: `evaluate`,
+        tierLabel: `⚖️ 比較評估`,
+        stem: `比較第 1 段的「嚇得大地一下溼了眼眶」與第 2 段的「比誰先親到天空的臉龐」，兩者的情感與語氣有何不同？`,
+        options: [
+          `夏天顯得溫柔害羞，秋天顯得兇猛可怕`,
+          `兩者都在形容暴風雨來襲的危險情況`,
+          `夏天展現突如其來、聲勢猛烈的震撼；秋天則用「親」字表現溫柔親密的互動`,
+          `兩者都只寫出靜態的風景，沒有任何動作`
+        ],
+        answer: 2,
+        explanation: `【出處：第 1、2 自然段比較評估】夏天的「嚇」與「溼了眼眶」凸顯西北雨猛烈；秋天的「親」則傳達出芒草與天空之間溫柔又親密的互動感。`
+      },
+      {
+        id: 15,
+        tier: `evaluate`,
+        tierLabel: `⚖️ 比較評估`,
+        stem: `比較四個季節的頭髮造型，為什麼只有第 4 自然段的小青草自豪地說：「短短的頭髮最好看！」？`,
+        options: [
+          `因為小青草不喜歡其他季節的風景`,
+          `因為夏雨、秋芒草與冬雪痕都像長髮或長辮子，唯有春草是剛冒出頭的短髮，形成趣味對比`,
+          `因為春天的東風會把長頭髮吹斷`,
+          `因為作者只喜歡短頭髮的造型`
+        ],
+        answer: 1,
+        explanation: `【出處：第 4 自然段課文提問】夏天的西北雨、秋天的芒草與冬天的滑雪板長辮子都屬「長髮」，唯有春天剛冒出的小青草是充滿活力的新生「短髮」，對比鮮明。`
+      },
+      {
+        id: 16,
+        tier: `evaluate`,
+        tierLabel: `⚖️ 比較評估`,
+        stem: `綜合整課的表現手法，下列哪一項評價最能說明《四季的頭髮》這首童詩的特色？`,
+        options: [
+          `結合對四時景物的細心觀察、創意聯想與擬人想像，讓大自然變得生動可愛`,
+          `這是一篇用精確科學數據記錄台灣各季雨量的說明文`,
+          `全詩主要在教導小朋友如何正確在雪地上使用滑雪板`,
+          `這首詩只描寫植物的生長過程，完全沒提到天氣變化`
+        ],
+        answer: 0,
+        explanation: `【出處：教材分析與課文賞析】本篇童詩透過悉心觀察時間與空間的變化，結合「聯想」與「想像」，將四季景物比擬為頭髮，帶領讀者感受四季變化之美。`
+      }
+    ];
+
+    const RHETORIC_CARDS = [
+      {
+        id: `r1`,
+        title: `1. 時間式結構（類句反覆）`,
+        tag: `文章結構`,
+        summary: `依「夏 → 秋 → 冬 → 春」時間順序分段，每段反覆出現「……的頭髮在哪裡？／……風吹來，找哇找……／啊—／……的頭髮是……！」的相似類句。`,
+        examples: [`夏（南風）→ 秋（西風）→ 冬（北風）→ 春（東風）`],
+        detail: `好處：隨著季節遞移彰顯四季變化，不僅營造詩的節奏與韻律，更能加深讀者的閱讀印象；並用春天的生機收尾，象徵循環不息。`
+      },
+      {
+        id: `r2`,
+        title: `2. 設問修辭（自問自答・提問）`,
+        tag: `修辭技巧`,
+        summary: `講話行文不用直述，刻意先提出問題，再自己附上答案，藉以凸顯重點、引起讀者注意與好奇心。`,
+        examples: [`夏天的頭髮在哪裡？`, `秋天的頭髮在哪裡？`, `冬天的頭髮在哪裡？`, `春天的頭髮在哪裡？`],
+        detail: `課文每段第一句都用提問開頭，接著寫「……風吹來，找哇找……」，邀請讀者跟作者一起進入情境尋找答案。`
+      },
+      {
+        id: `r3`,
+        title: `3. 擬人修辭`,
+        tag: `修辭技巧`,
+        summary: `把沒有感情、沒有思想的自然事物，當作會說話、有感情和動作的人來描寫，使畫面充滿童趣與生命力。`,
+        examples: [
+          `嚇得大地一下溼了眼眶`,
+          `乘著風搖，學著雲舞`,
+          `比誰先親到天空的臉龐`,
+          `最愛滑雪板來幫它梳出一條一條長辮子`,
+          `踮起腳尖，挺起腰，說著：「短短的頭髮最好看！」`
+        ],
+        detail: `重點：不僅把四季擬人化為「擁有頭髮的人」，還賦予大地、芒草、天空、滑雪板和小青草人類般的動作與心情！`
+      },
+      {
+        id: `r4`,
+        title: `4. 譬喻修辭（想像聯想）`,
+        tag: `修辭技巧`,
+        summary: `運用觀察與聯想，將大自然中不同季節的代表景物或痕跡，比喻成各式各樣的頭髮與辮子。`,
+        examples: [
+          `夏天的頭髮是西北雨`,
+          `秋天的頭髮是滿山的芒草`,
+          `冬天的頭髮是山頂上的白雪`,
+          `滑雪痕跡 → 一條一條長辮子`,
+          `春天的頭髮是冒出來的小青草`
+        ],
+        detail: `句型練習：「名詞＋的＋名詞（想像）＋是＋名詞（真實）！」例如：「夜空的眼睛是星星！」`
+      },
+      {
+        id: `r5`,
+        title: `5. 疊字與摹寫（感官描寫）`,
+        tag: `字詞與感官`,
+        summary: `運用疊字增加詩句的音韻美感與形象感，並結合聽覺與觸覺摹寫，讓季節感受更立體。`,
+        examples: [
+          `響聲「陣陣」（疊字）`,
+          `「咻！咻！咻！」（聽覺摹寫）`,
+          `「一根根」在比高、比美（疊字）`,
+          `「冰涼涼、冷絲絲」（觸覺＋疊字）`,
+          `「一條一條」長辮子（疊字）`,
+          `「短短」的頭髮最好看（疊字）`
+        ],
+        detail: `感官亮點：「咻！咻！咻！」讓讀者聽見秋風吹過芒草的聲音；「冰涼涼、冷絲絲」則讓皮膚感受到冬雪的涼意。`
+      }
+    ];
+
+    let appState = {
+      activeTab: `mod1`,
+      expandedParas: [],
+      matches: {
+        s1: ``,
+        s2: ``,
+        s3: ``,
+        s4: ``,
+        order: ``,
+        theme: ``
+      },
+      matchChecked: false,
+      quizAnswers: {},
+      quizFilter: `all`,
+      quizScored: false,
+      openRhetorics: []
+    };
+
+    async function loadAppState() {
+      if (!window.notebookAppApi || typeof window.notebookAppApi.getAppState !== `function`) {
+        return null;
+      }
+      try {
+        return await window.notebookAppApi.getAppState();
+      } catch (err) {
+        return null;
+      }
+    }
+
+    async function saveAppState() {
+      if (!window.notebookAppApi || typeof window.notebookAppApi.setAppState !== `function`) {
+        return;
+      }
+      try {
+        await window.notebookAppApi.setAppState(appState);
+      } catch (err) {
+        // Ignore persistence errors outside sandbox host
+      }
+    }
+
+    function switchTab(tabId) {
+      appState.activeTab = tabId;
+      const tabs = [`mod1`, `mod2`, `mod3`];
+      tabs.forEach(function(id) {
+        const btn = document.getElementById(`tab-` + id);
+        const panel = document.getElementById(`panel-` + id);
+        const isActive = (id === tabId);
+        if (btn) btn.setAttribute(`aria-selected`, isActive ? `true` : `false`);
+        if (panel) {
+          if (isActive) {
+            panel.classList.add(`is-active`);
+          } else {
+            panel.classList.remove(`is-active`);
+          }
+        }
+      });
+      saveAppState();
+    }
+
+    function renderParagraphs() {
+      const container = document.getElementById(`para-grid`);
+      if (!container) return;
+
+      container.innerHTML = PARAGRAPHS.map(function(p) {
+        const isExpanded = appState.expandedParas.indexOf(p.id) !== -1;
+        const linesHtml = p.poemLines.map(function(line) {
+          return `<p>${line}</p>`;
+        }).join(``);
+
+        return `
+          <article class="para-card ${p.cardClass} ${isExpanded ? `is-expanded` : ``}" id="card-${p.id}">
+            <div class="card-studs" aria-hidden="true">
+              <span class="card-stud"></span>
+              <span class="card-stud"></span>
+              <span class="card-stud"></span>
+            </div>
+            <div class="para-head">
+              <div class="lego-mini-frame">${p.avatarSvg}</div>
+              <div>
+                <div class="para-badges">
+                  <span class="pill-badge badge-num">${p.numLabel}</span>
+                  <span class="pill-badge badge-season">${p.season}</span>
+                </div>
+                <h3 class="para-title">${p.title}</h3>
+              </div>
+            </div>
+            <div class="poem-box">${linesHtml}</div>
+            <button type="button" class="btn-3d btn-soft flip-trigger" aria-expanded="${isExpanded ? `true` : `false`}" onclick="toggleParagraph('${p.id}')">
+              <span>${isExpanded ? `🔼 收合段落大意與賞析` : `🔍 點擊翻轉查看段落大意`}</span>
+              <span>${isExpanded ? `已展開` : `展開`}</span>
+            </button>
+            <div class="para-summary-drawer">
+              <span class="summary-label">📌 段落大意</span>
+              <p class="summary-text">${p.summary}</p>
+              <p class="summary-note">${p.note}</p>
+            </div>
+          </article>
+        `;
+      }).join(``);
+    }
+
+    function toggleParagraph(paraId) {
+      const idx = appState.expandedParas.indexOf(paraId);
+      if (idx === -1) {
+        appState.expandedParas.push(paraId);
+      } else {
+        appState.expandedParas.splice(idx, 1);
+      }
+      renderParagraphs();
+      updateTopProgress();
+      saveAppState();
+    }
+
+    function toggleAllParagraphs(expand) {
+      if (expand) {
+        appState.expandedParas = PARAGRAPHS.map(function(p) { return p.id; });
+      } else {
+        appState.expandedParas = [];
+      }
+      renderParagraphs();
+      updateTopProgress();
+      saveAppState();
+    }
+
+    function restoreMatchesUI() {
+      const s1 = document.getElementById(`match-s1`);
+      const s2 = document.getElementById(`match-s2`);
+      const s3 = document.getElementById(`match-s3`);
+      const s4 = document.getElementById(`match-s4`);
+      const order = document.getElementById(`match-order`);
+
+      if (s1) s1.value = appState.matches.s1 || ``;
+      if (s2) s2.value = appState.matches.s2 || ``;
+      if (s3) s3.value = appState.matches.s3 || ``;
+      if (s4) s4.value = appState.matches.s4 || ``;
+      if (order) order.value = appState.matches.order || ``;
+
+      const radios = document.querySelectorAll(`input[name="lesson-theme"]`);
+      radios.forEach(function(r) {
+        r.checked = (r.value === appState.matches.theme);
+      });
+
+      if (appState.matchChecked) {
+        evaluateStructureAndTheme(false);
+      } else {
+        clearMatchHighlights();
+      }
+    }
+
+    function onMatchChange() {
+      const s1 = document.getElementById(`match-s1`);
+      const s2 = document.getElementById(`match-s2`);
+      const s3 = document.getElementById(`match-s3`);
+      const s4 = document.getElementById(`match-s4`);
+      const order = document.getElementById(`match-order`);
+      const checkedTheme = document.querySelector(`input[name="lesson-theme"]:checked`);
+
+      appState.matches = {
+        s1: s1 ? s1.value : ``,
+        s2: s2 ? s2.value : ``,
+        s3: s3 ? s3.value : ``,
+        s4: s4 ? s4.value : ``,
+        order: order ? order.value : ``,
+        theme: checkedTheme ? checkedTheme.value : ``
+      };
+      appState.matchChecked = false;
+      clearMatchHighlights();
+      updateTopProgress();
+      saveAppState();
+    }
+
+    function clearMatchHighlights() {
+      const blocks = [`match-block-1`, `match-block-2`, `match-block-3`, `match-block-4`, `match-block-order`];
+      blocks.forEach(function(id) {
+        const el = document.getElementById(id);
+        if (el) el.classList.remove(`is-correct`, `is-wrong`);
+      });
+      const fb = document.getElementById(`match-feedback`);
+      if (fb) {
+        fb.classList.remove(`is-visible`, `is-pass`, `is-warn`);
+        fb.textContent = ``;
+      }
+    }
+
+    function checkStructureAndTheme() {
+      onMatchChange();
+      appState.matchChecked = true;
+      evaluateStructureAndTheme(true);
+      updateTopProgress();
+      saveAppState();
+    }
+
+    function evaluateStructureAndTheme(showMissingWarning) {
+      const expected = [
+        { id: `match-block-1`, val: appState.matches.s1, ans: `summer` },
+        { id: `match-block-2`, val: appState.matches.s2, ans: `autumn` },
+        { id: `match-block-3`, val: appState.matches.s3, ans: `winter` },
+        { id: `match-block-4`, val: appState.matches.s4, ans: `spring` },
+        { id: `match-block-order`, val: appState.matches.order, ans: `correct` }
+      ];
+
+      let score = 0;
+      let incomplete = 0;
+
+      expected.forEach(function(item) {
+        const block = document.getElementById(item.id);
+        if (!block) return;
+        block.classList.remove(`is-correct`, `is-wrong`);
+        if (!item.val) {
+          incomplete += 1;
+          if (showMissingWarning) block.classList.add(`is-wrong`);
+        } else if (item.val === item.ans) {
+          score += 1;
+          block.classList.add(`is-correct`);
+        } else {
+          block.classList.add(`is-wrong`);
+        }
+      });
+
+      const themeOk = (appState.matches.theme === `correct`);
+      if (!appState.matches.theme) incomplete += 1;
+      if (themeOk) score += 1;
+
+      const fb = document.getElementById(`match-feedback`);
+      if (!fb) return;
+      fb.classList.add(`is-visible`);
+      fb.classList.remove(`is-pass`, `is-warn`);
+
+      if (score === 6) {
+        fb.classList.add(`is-pass`);
+        fb.textContent = `🎉 太棒了！6 項結構配對與課文主旨全部答對（6/6）！你已經完全掌握「夏→秋→冬→春」的時間式結構與「感受四季變化之美、生生不息」的主旨了！`;
+      } else if (incomplete > 0) {
+        fb.classList.add(`is-warn`);
+        fb.textContent = `⚠️ 目前答對 ${score} / 6 項，還有題目尚未選擇喔！請把所有下拉選單與主旨選項都完成後再檢查一次。`;
+      } else {
+        fb.classList.add(`is-warn`);
+        fb.textContent = `💡 目前答對 ${score} / 6 項！紅色框代表還要再想想看，${themeOk ? `主旨答對了！` : `主旨請再重新確認喔（提示：感受四季變化與生命力）！`}可以點上方自然段積木卡回顧一下。`;
+      }
+    }
+
+    function resetStructureAndTheme() {
+      appState.matches = { s1: ``, s2: ``, s3: ``, s4: ``, order: ``, theme: `` };
+      appState.matchChecked = false;
+      restoreMatchesUI();
+      updateTopProgress();
+      saveAppState();
+    }
+
+    function renderQuiz() {
+      const list = document.getElementById(`quiz-list`);
+      if (!list) return;
+
+      const letters = [`A`, `B`, `C`, `D`];
+      const tierClassMap = {
+        retrieve: `tier-retrieve`,
+        infer: `tier-infer`,
+        interpret: `tier-interpret`,
+        evaluate: `tier-evaluate`
+      };
+
+      list.innerHTML = QUIZ_QUESTIONS.map(function(q, idx) {
+        const chosen = appState.quizAnswers[String(q.id)];
+        const hasAnswered = (typeof chosen === `number`);
+        const isCorrect = hasAnswered && (chosen === q.answer);
+        const hiddenByFilter = (appState.quizFilter !== `all` && appState.quizFilter !== q.tier);
+
+        let cardStateClass = ``;
+        if (hasAnswered) {
+          cardStateClass = isCorrect ? `answered-correct` : `answered-wrong`;
+        }
+
+        const optionsHtml = q.options.map(function(optText, optIdx) {
+          let btnClass = `opt-btn`;
+          let statusMark = ``;
+          if (hasAnswered) {
+            if (optIdx === q.answer) {
+              btnClass += ` is-correct-choice`;
+              statusMark = ` ✓`;
+            } else if (optIdx === chosen) {
+              btnClass += ` is-wrong-choice`;
+              statusMark = ` ✕`;
+            }
+          }
+          return `
+            <button type="button" class="${btnClass}" ${hasAnswered ? `disabled` : ``} onclick="selectQuizOption(${q.id}, ${optIdx})">
+              <span class="opt-letter">${letters[optIdx]}</span>
+              <span>${optText}${statusMark}</span>
+            </button>
+          `;
+        }).join(``);
+
+        const expClass = hasAnswered ? (isCorrect ? `is-visible exp-correct` : `is-visible exp-wrong`) : ``;
+        const expLead = isCorrect
+          ? `✅ 答對了！（正確答案：${letters[q.answer]}）`
+          : `❌ 再加油！你的選擇是 ${letters[chosen || 0]}，正確答案是 ${letters[q.answer]}。`;
+
+        return `
+          <article class="quiz-card ${cardStateClass} ${hiddenByFilter ? `is-hidden` : ``}" id="quiz-card-${q.id}">
+            <div class="quiz-meta-row">
+              <span class="tier-badge ${tierClassMap[q.tier]}">${q.tierLabel}</span>
+              <span class="q-num">第 ${String(idx + 1).padStart(2, `0`)} / 16 題</span>
+            </div>
+            <p class="q-stem">${q.stem}</p>
+            <div class="options-grid">${optionsHtml}</div>
+            <div class="q-explanation ${expClass}">
+              <strong>${expLead}</strong><br>${q.explanation}
+            </div>
+          </article>
+        `;
+      }).join(``);
+
+      updateQuizStats();
+    }
+
+    function selectQuizOption(questionId, optionIndex) {
+      if (typeof appState.quizAnswers[String(questionId)] === `number`) return;
+      appState.quizAnswers[String(questionId)] = optionIndex;
+      renderQuiz();
+      updateTopProgress();
+      if (appState.quizScored) {
+        renderMedalShowcase();
+      }
+      saveAppState();
+    }
+
+    function filterQuizTier(tier) {
+      appState.quizFilter = tier;
+      const pills = document.querySelectorAll(`.filter-pill`);
+      pills.forEach(function(pill) {
+        if (pill.getAttribute(`data-tier`) === tier) {
+          pill.classList.add(`is-selected`);
+        } else {
+          pill.classList.remove(`is-selected`);
+        }
+      });
+      renderQuiz();
+      saveAppState();
+    }
+
+    function getQuizSummary() {
+      let answered = 0;
+      let correct = 0;
+      const tierStats = {
+        retrieve: { label: `🔎 提取訊息`, total: 4, correct: 0, cls: `fill-retrieve` },
+        infer: { label: `💭 推論訊息`, total: 4, correct: 0, cls: `fill-infer` },
+        interpret: { label: `🧩 詮釋整合`, total: 4, correct: 0, cls: `fill-interpret` },
+        evaluate: { label: `⚖️ 比較評估`, total: 4, correct: 0, cls: `fill-evaluate` }
+      };
+
+      QUIZ_QUESTIONS.forEach(function(q) {
+        const chosen = appState.quizAnswers[String(q.id)];
+        if (typeof chosen === `number`) {
+          answered += 1;
+          if (chosen === q.answer) {
+            correct += 1;
+            tierStats[q.tier].correct += 1;
+          }
+        }
+      });
+
+      const score = Math.round((correct / QUIZ_QUESTIONS.length) * 100);
+      return { answered: answered, correct: correct, score: score, tierStats: tierStats };
+    }
+
+    function updateQuizStats() {
+      const statEl = document.getElementById(`quiz-mini-stat`);
+      const summary = getQuizSummary();
+      if (statEl) {
+        statEl.textContent = `已作答 ${summary.answered} / 16 題・答對 ${summary.correct} 題`;
+      }
+    }
+
+    function calculateQuizScore() {
+      const summary = getQuizSummary();
+      const warn = document.getElementById(`quiz-warning`);
+      if (warn) {
+        warn.classList.remove(`is-visible`, `is-pass`, `is-warn`);
+        if (summary.answered < 16) {
+          warn.classList.add(`is-visible`, `is-warn`);
+          warn.textContent = `📢 你目前完成了 ${summary.answered} / 16 題（尚有 ${16 - summary.answered} 題未作答），下方先為你結算目前成績；全部答完可獲得最準確的樂高勳章喔！`;
+        } else {
+          warn.classList.add(`is-visible`, `is-pass`);
+          warn.textContent = `🎊 恭喜完成全部 16 題 PIRLS 四層次挑戰！來看看你的樂高勳章稱號吧！`;
+        }
+      }
+
+      appState.quizScored = true;
+      renderMedalShowcase();
+      saveAppState();
+    }
+
+    function renderMedalShowcase() {
+      const showcase = document.getElementById(`medal-showcase`);
+      const scoreBig = document.getElementById(`score-big`);
+      const medalTitle = document.getElementById(`medal-title`);
+      const medalDesc = document.getElementById(`medal-desc`);
+      const medalSvg = document.getElementById(`medal-svg-container`);
+      const tierBars = document.getElementById(`tier-bars`);
+      if (!showcase || !scoreBig || !medalTitle || !medalDesc || !medalSvg || !tierBars) return;
+
+      const summary = getQuizSummary();
+      showcase.classList.add(`is-visible`);
+      scoreBig.textContent = `${summary.score} 分（答對 ${summary.correct} / 16 題）`;
+
+      let title = `🌱 探索新手積木`;
+      let desc = `很棒的開始！建議回到「模組一」展開段落大意卡片，再重新挑戰一次！`;
+      let brickClass = `svg-green`;
+
+      if (summary.score >= 90) {
+        title = `🏆 四季積木大師（金磚王冠勳章）`;
+        desc = `太神啦！你對《四季的頭髮》從字面訊息到深層結構都掌握得淋漓盡致！`;
+        brickClass = `svg-yellow`;
+      } else if (summary.score >= 75) {
+        title = `🌟 詩意建築師（紫晶閃耀勳章）`;
+        desc = `表現非常優秀！已經能精準理解詩人的聯想與修辭巧思了！`;
+        brickClass = `svg-purple`;
+      } else if (summary.score >= 60) {
+        title = `🧱 觀察小達人（晴空積木勳章）`;
+        desc = `不錯喔！已達及格標準，可以再看看答錯題目的課文出處解析，更上一層樓！`;
+        brickClass = `svg-blue`;
+      }
+
+      medalTitle.textContent = title;
+      medalDesc.textContent = desc;
+      medalSvg.innerHTML = `
+        <svg viewBox="0 0 100 100" width="96" height="96" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <rect x="26" y="14" width="16" height="8" rx="3" class="svg-yellow-dark"/>
+          <rect x="58" y="14" width="16" height="8" rx="3" class="svg-yellow-dark"/>
+          <rect x="18" y="22" width="64" height="36" rx="8" class="${brickClass}"/>
+          <circle cx="50" cy="40" r="10" class="svg-white"/>
+          <path d="M50 32 L52.5 37.5 L58.5 38 L54 42 L55.5 48 L50 45 L44.5 48 L46 42 L41.5 38 L47.5 37.5 Z" class="svg-red"/>
+          <path d="M30 58 L44 58 L44 86 L37 78 L30 86 Z" class="svg-red"/>
+          <path d="M56 58 L70 58 L70 86 L63 78 L56 86 Z" class="svg-blue"/>
+        </svg>
+      `;
+
+      const keys = [`retrieve`, `infer`, `interpret`, `evaluate`];
+      tierBars.innerHTML = keys.map(function(k) {
+        const item = summary.tierStats[k];
+        const pct = Math.round((item.correct / item.total) * 100);
+        return `
+          <div class="tier-bar-card">
+            <div class="tier-bar-head">
+              <span>${item.label}</span>
+              <span>${item.correct} / ${item.total} 題</span>
+            </div>
+            <div class="progress-track">
+              <div class="progress-fill ${item.cls}" style="width: ${pct}%;"></div>
+            </div>
+          </div>
+        `;
+      }).join(``);
+    }
+
+    function resetQuiz(btn) {
+      const summary = getQuizSummary();
+      if (summary.answered > 0 && btn && btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.textContent = `⚠️ 再按一次確認重新測驗`;
+        setTimeout(function() {
+          if (btn && btn.dataset.armed === `true`) {
+            btn.dataset.armed = `false`;
+            btn.textContent = `🔄 重新測驗`;
+          }
+        }, 4000);
+        return;
+      }
+
+      if (btn) {
+        btn.dataset.armed = `false`;
+        btn.textContent = `🔄 重新測驗`;
+      }
+
+      appState.quizAnswers = {};
+      appState.quizScored = false;
+
+      const warn = document.getElementById(`quiz-warning`);
+      if (warn) {
+        warn.classList.remove(`is-visible`, `is-pass`, `is-warn`);
+        warn.textContent = ``;
+      }
+      const showcase = document.getElementById(`medal-showcase`);
+      if (showcase) showcase.classList.remove(`is-visible`);
+
+      renderQuiz();
+      updateTopProgress();
+      saveAppState();
+    }
+
+    function renderRhetorics() {
+      const grid = document.getElementById(`rhetoric-grid`);
+      if (!grid) return;
+
+      grid.innerHTML = RHETORIC_CARDS.map(function(card) {
+        const isOpen = appState.openRhetorics.indexOf(card.id) !== -1;
+        const chipsHtml = card.examples.map(function(ex) {
+          return `<span class="example-chip">${ex}</span>`;
+        }).join(``);
+
+        return `
+          <article class="rhetoric-card ${isOpen ? `is-open` : ``}">
+            <div class="rhetoric-head">
+              <h4 class="rhetoric-title">${card.title}</h4>
+              <span class="pill-badge badge-num">${card.tag}</span>
+            </div>
+            <p>${card.summary}</p>
+            <div class="example-chips">${chipsHtml}</div>
+            <button type="button" class="btn-3d btn-soft" aria-expanded="${isOpen ? `true` : `false`}" onclick="toggleRhetoric('${card.id}')">
+              ${isOpen ? `🔼 收合賞析說明` : `💡 查看考試重點與賞析`}
+            </button>
+            <div class="rhetoric-detail">${card.detail}</div>
+          </article>
+        `;
+      }).join(``);
+    }
+
+    function toggleRhetoric(id) {
+      const idx = appState.openRhetorics.indexOf(id);
+      if (idx === -1) {
+        appState.openRhetorics.push(id);
+      } else {
+        appState.openRhetorics.splice(idx, 1);
+      }
+      renderRhetorics();
+      saveAppState();
+    }
+
+    function updateTopProgress() {
+      const paraEl = document.getElementById(`status-para`);
+      const matchEl = document.getElementById(`status-match`);
+      const quizEl = document.getElementById(`status-quiz`);
+
+      if (paraEl) {
+        paraEl.textContent = `📖 段落探索 ${appState.expandedParas.length}/4`;
+      }
+      if (matchEl) {
+        if (appState.matchChecked) {
+          const allOk =
+            appState.matches.s1 === `summer` &&
+            appState.matches.s2 === `autumn` &&
+            appState.matches.s3 === `winter` &&
+            appState.matches.s4 === `spring` &&
+            appState.matches.order === `correct` &&
+            appState.matches.theme === `correct`;
+          matchEl.textContent = allOk ? `🧩 結構配對 全部完成` : `🧩 結構配對 需訂正`;
+        } else {
+          matchEl.textContent = `🧩 結構配對 未檢查`;
+        }
+      }
+      if (quizEl) {
+        const summary = getQuizSummary();
+        quizEl.textContent = `🎯 測驗進度 ${summary.answered}/16`;
+      }
+    }
+
+    async function initApp() {
+      const saved = await loadAppState();
+      if (saved && typeof saved === `object`) {
+        if (saved.activeTab) appState.activeTab = saved.activeTab;
+        if (Array.isArray(saved.expandedParas)) appState.expandedParas = saved.expandedParas;
+        if (saved.matches && typeof saved.matches === `object`) {
+          appState.matches = Object.assign(appState.matches, saved.matches);
+        }
+        if (typeof saved.matchChecked === `boolean`) appState.matchChecked = saved.matchChecked;
+        if (saved.quizAnswers && typeof saved.quizAnswers === `object`) {
+          appState.quizAnswers = saved.quizAnswers;
+        }
+        if (saved.quizFilter) appState.quizFilter = saved.quizFilter;
+        if (typeof saved.quizScored === `boolean`) appState.quizScored = saved.quizScored;
+        if (Array.isArray(saved.openRhetorics)) appState.openRhetorics = saved.openRhetorics;
+      }
+
+      renderParagraphs();
+      restoreMatchesUI();
+      filterQuizTier(appState.quizFilter);
+      renderRhetorics();
+      if (appState.quizScored) {
+        renderMedalShowcase();
+      }
+      switchTab(appState.activeTab);
+      updateTopProgress();
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    document.addEventListener(`DOMContentLoaded`, initApp);
+  </script>
+</body>
+</html>

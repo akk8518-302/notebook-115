@@ -1,0 +1,2728 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="sticker">
+  <title>第三課 充滿希望的五味屋｜互動學習繪本</title>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..900;1,9..40,400..900&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Style: Sticker + Eye-care Picture Book Adaptation */
+      --background: #fcf7f0;               /* 護眼暖米白畫布 */
+      --surface-container-low: #ffffff;    /* 純白積木卡片 */
+      --surface-container: #f8eef8;        /* 淡粉莓果底色 */
+      --surface-container-high: #f2e8f2;   /* 較深粉紫互動軌 */
+      --surface-warm-well: #f5efe4;        /* 繪本暖紙內凹區 */
+
+      /* Ink */
+      --on-surface: #2e1a28;               /* 深李梅墨色：標題與內文 */
+      --on-surface-variant: #594160;       /* 柔梅灰紫：說明與次要文字 */
+
+      /* Rules */
+      --outline: #8d7495;                  /* 控制項邊框 */
+      --outline-variant: #dcc8e0;          /* 淡紫分隔線 */
+
+      /* Accents (Sticker core) */
+      --primary: #c2207f;                  /* 莓果桃紅：主行動按鈕與重點 */
+      --primary-dark: #94145f;             /* 莓果深紅：3D積木下緣陰影 */
+      --on-primary: #ffffff;
+      --primary-container: #fad7eb;        /* 泡泡糖淡粉底 */
+      --on-primary-container: #2e1a28;
+      --secondary: #7c52aa;                /* 葡萄紫：次要按鈕與標籤 */
+      --secondary-dark: #58367d;           /* 葡萄深紫：3D積木下緣 */
+      --tertiary: #0096cc;                 /* 天空藍：填色與進度條（不用作文字） */
+      --tertiary-dark: #006d96;            /* 深天藍：3D積木下緣 */
+      --tertiary-text: #00668c;            /* 高對比藍文字 (AA通過) */
+      --error: #c53030;
+      --error-dark: #911d1d;
+      --error-bg: #fde8e8;
+      --on-error: #ffffff;
+
+      /* Semantic */
+      --positive: #15803d;
+      --positive-dark: #0e5829;
+      --positive-bg: #dcfce7;
+      --warning: #b45309;
+      --warning-bg: #fef3c7;
+      --focus: #c2207f;
+
+      /* LEGO Brick & Picture Book Illustration Tokens */
+      --brick-yellow: #ffd23f;
+      --brick-yellow-dark: #d49f00;
+      --brick-yellow-ink: #2e1a28;
+      --brick-apple: #78c850;
+      --brick-apple-light: #9ce077;
+      --brick-apple-dark: #4f992e;
+      --brick-apple-bg: #ebf9e4;
+      --brick-skin: #ffcf56;
+      --brick-skin-shadow: #e5ad24;
+      --brick-wood: #a66a38;
+      --brick-wood-dark: #7a4b24;
+      --brick-roof: #5c4b51;
+      --brick-roof-light: #7c676e;
+      --brick-sky-soft: #e3f4fc;
+      --brick-cloud: #ffffff;
+      --brick-grass: #b8e89e;
+      --brick-red: #e5484d;
+      --brick-red-dark: #b3282d;
+
+      /* Data series */
+      --data-1: #c2207f;
+      --data-2: #7c52aa;
+      --data-3: #0096cc;
+      --data-4: #d96a00;
+      --data-context: #c8b8d0;
+
+      /* Fonts (Non-Latin first) */
+      --font-headline: 'Noto Sans TC', 'DM Sans', sans-serif;
+      --font-body: 'Noto Sans TC', 'DM Sans', sans-serif;
+      --font-label: 'Noto Sans TC', 'DM Sans', sans-serif;
+
+      /* Type Scale (Large Eye-Care Narrative Scale) */
+      --display-size: clamp(2rem, 1.4rem + 2.4vw, 3.125rem);
+      --headline-size: clamp(1.5rem, 1.2rem + 1.2vw, 2.05rem);
+      --subhead-size: clamp(1.25rem, 1.1rem + 0.5vw, 1.45rem);
+      --body-size: clamp(1.125rem, 1.05rem + 0.3vw, 1.25rem);
+      --label-size: clamp(0.875rem, 0.84rem + 0.15vw, 0.95rem);
+
+      /* Shape */
+      --rounded: 1.125rem;
+      --rounded-lg: 1.875rem;
+      --rounded-full: 9999px;
+
+      /* Spacing Scale */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 5.5rem;
+
+      /* Effects (Tactile 3D Brick + Sticker Tinted Shadows) */
+      --shadow-pink: 0 8px 22px rgb(194 32 127 / 0.14);
+      --shadow-pink-deep: 0 14px 30px rgb(194 32 127 / 0.24);
+      --shadow-grape: 0 8px 22px rgb(124 82 170 / 0.15);
+      --shadow-sky: 0 8px 22px rgb(0 150 204 / 0.16);
+      --shadow-apple: 0 8px 22px rgb(79 153 46 / 0.16);
+      --shadow-brick-yellow: 0 6px 0 var(--brick-yellow-dark), 0 10px 18px rgb(212 159 0 / 0.22);
+      --shadow-brick-pink: 0 6px 0 var(--primary-dark), 0 10px 18px rgb(194 32 127 / 0.22);
+      --shadow-brick-grape: 0 6px 0 var(--secondary-dark), 0 10px 18px rgb(124 82 170 / 0.22);
+      --shadow-brick-sky: 0 6px 0 var(--tertiary-dark), 0 10px 18px rgb(0 150 204 / 0.22);
+      --shadow-brick-green: 0 6px 0 var(--positive-dark), 0 10px 18px rgb(21 128 61 / 0.22);
+      --shadow-brick-white: 0 5px 0 var(--outline-variant), 0 8px 16px rgb(141 116 149 / 0.16);
+      --shadow-stud-inset: inset 0 2px 0 rgb(255 255 255 / 0.45);
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --ease-bounce: cubic-bezier(0.34, 1.56, 0.64, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base Reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.75;
+      scroll-behavior: smooth;
+    }
+    header { position: static !important; }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      font-size: inherit;
+    }
+
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 3px;
+    }
+
+    .page-grid {
+      display: grid;
+      gap: var(--space-xl);
+      padding: var(--space-lg);
+      max-width: 1180px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Top Navigation Bar (Static Header with Prominent Top-Left 3D Home Button) */
+    .top-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      box-shadow: var(--shadow-grape);
+      border: 3px solid var(--outline-variant);
+    }
+
+    .nav-pills {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    /* 3D Tactile Brick Buttons */
+    .btn-3d {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      min-height: 46px;
+      padding: 0.65rem 1.35rem;
+      border-radius: var(--rounded-full);
+      border: 3px solid var(--on-surface);
+      font-weight: 700;
+      font-size: var(--label-size);
+      cursor: pointer;
+      text-decoration: none;
+      transition: transform var(--dur-short) var(--ease-bounce), box-shadow var(--dur-short) var(--ease-out), background-color var(--dur-micro) var(--ease-out);
+      position: relative;
+      user-select: none;
+    }
+
+    .btn-3d:hover {
+      transform: translateY(-2px);
+    }
+
+    .btn-3d:active {
+      transform: translateY(4px);
+    }
+
+    .btn-3d:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    .btn-3d-home {
+      background: var(--brick-yellow);
+      color: var(--brick-yellow-ink);
+      font-size: 1.0625rem;
+      font-weight: 900;
+      padding: 0.75rem 1.5rem;
+      box-shadow: var(--shadow-brick-yellow);
+    }
+    .btn-3d-home:hover {
+      background: var(--brick-skin);
+    }
+    .btn-3d-home:active {
+      box-shadow: 0 2px 0 var(--brick-yellow-dark);
+    }
+
+    .btn-3d-pink {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary-dark);
+      box-shadow: var(--shadow-brick-pink);
+    }
+    .btn-3d-pink:active {
+      box-shadow: 0 2px 0 var(--primary-dark);
+    }
+
+    .btn-3d-grape {
+      background: var(--secondary);
+      color: var(--on-primary);
+      border-color: var(--secondary-dark);
+      box-shadow: var(--shadow-brick-grape);
+    }
+    .btn-3d-grape:active {
+      box-shadow: 0 2px 0 var(--secondary-dark);
+    }
+
+    .btn-3d-sky {
+      background: var(--tertiary);
+      color: var(--on-primary);
+      border-color: var(--tertiary-dark);
+      box-shadow: var(--shadow-brick-sky);
+    }
+    .btn-3d-sky:active {
+      box-shadow: 0 2px 0 var(--tertiary-dark);
+    }
+
+    .btn-3d-green {
+      background: var(--positive);
+      color: var(--on-primary);
+      border-color: var(--positive-dark);
+      box-shadow: var(--shadow-brick-green);
+    }
+    .btn-3d-green:active {
+      box-shadow: 0 2px 0 var(--positive-dark);
+    }
+
+    .btn-3d-white {
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      border-color: var(--outline);
+      box-shadow: var(--shadow-brick-white);
+    }
+    .btn-3d-white:active {
+      box-shadow: 0 2px 0 var(--outline-variant);
+    }
+
+    /* Directory Drawer Panel (Opened / Toggled by 🏠 返回課程目錄) */
+    .directory-panel {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      border: 3px solid var(--brick-yellow-dark);
+      box-shadow: var(--shadow-brick-yellow);
+      display: none;
+    }
+    .directory-panel.is-open {
+      display: block;
+    }
+    .directory-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
+      gap: var(--space-md);
+      margin-top: var(--space-md);
+    }
+    .directory-item {
+      background: var(--surface-warm-well);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      border: 2px solid var(--outline-variant);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+
+    /* LEGO Stud Strip Decorative Divider */
+    .lego-studs-bar {
+      display: flex;
+      gap: var(--space-sm);
+      align-items: center;
+      margin-bottom: var(--space-sm);
+    }
+    .lego-stud {
+      width: 24px;
+      height: 10px;
+      border-radius: 6px 6px 2px 2px;
+      background: var(--brick-yellow);
+      border: 2px solid var(--brick-yellow-dark);
+      box-shadow: var(--shadow-stud-inset);
+      display: inline-block;
+    }
+    .lego-stud.is-pink { background: var(--primary); border-color: var(--primary-dark); }
+    .lego-stud.is-grape { background: var(--secondary); border-color: var(--secondary-dark); }
+    .lego-stud.is-apple { background: var(--brick-apple); border-color: var(--brick-apple-dark); }
+    .lego-stud.is-sky { background: var(--tertiary); border-color: var(--tertiary-dark); }
+
+    /* Hero Storybook Banner */
+    .hero-panel {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-xl);
+      box-shadow: var(--shadow-apple);
+      border: 3px solid var(--brick-apple);
+      display: grid;
+      grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+      gap: var(--space-xl);
+      align-items: center;
+    }
+
+    .hero-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-sm);
+      background: var(--brick-apple-bg);
+      color: var(--positive-dark);
+      font-weight: 700;
+      font-size: var(--label-size);
+      padding: 0.35rem 1rem;
+      border-radius: var(--rounded-full);
+      border: 2px solid var(--brick-apple);
+      margin-bottom: var(--space-md);
+    }
+
+    .display-title {
+      font-family: var(--font-headline);
+      font-weight: 900;
+      font-size: var(--display-size);
+      line-height: 1.15;
+      color: var(--on-surface);
+      margin: 0 0 var(--space-md) 0;
+    }
+    .display-title em {
+      font-style: normal;
+      color: var(--primary);
+    }
+
+    .hero-lede {
+      font-size: var(--body-size);
+      color: var(--on-surface-variant);
+      margin: 0 0 var(--space-lg) 0;
+      max-width: 56ch;
+    }
+
+    .hero-stats {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-md);
+    }
+
+    .stat-pill {
+      background: var(--surface-warm-well);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      border: 2px solid var(--outline-variant);
+    }
+    .stat-pill-label {
+      display: block;
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--on-surface-variant);
+    }
+    .stat-pill-val {
+      display: block;
+      font-size: 1.35rem;
+      font-weight: 900;
+      color: var(--primary);
+      font-variant-numeric: tabular-nums;
+      margin-top: 2px;
+    }
+
+    .hero-illustration-box {
+      background: var(--brick-sky-soft);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      border: 3px solid var(--tertiary);
+      box-shadow: var(--shadow-sky);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .hero-caption {
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--tertiary-text);
+      text-align: center;
+    }
+
+    /* Section Headings */
+    .module-section {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+      padding-top: var(--space-md);
+    }
+
+    .module-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      box-shadow: var(--shadow-pink);
+      border: 3px solid var(--outline-variant);
+    }
+
+    .module-header-left {
+      display: flex;
+      align-items: center;
+      gap: var(--space-md);
+    }
+
+    .minifig-badge {
+      width: 68px;
+      height: 68px;
+      flex-shrink: 0;
+      background: var(--primary-container);
+      border-radius: var(--rounded);
+      border: 3px solid var(--primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 0 var(--primary);
+    }
+    .minifig-badge.is-grape {
+      background: var(--surface-container-high);
+      border-color: var(--secondary);
+      box-shadow: 0 4px 0 var(--secondary);
+    }
+    .minifig-badge.is-apple {
+      background: var(--brick-apple-bg);
+      border-color: var(--brick-apple-dark);
+      box-shadow: 0 4px 0 var(--brick-apple-dark);
+    }
+
+    .section-title {
+      font-family: var(--font-headline);
+      font-weight: 900;
+      font-size: var(--headline-size);
+      line-height: 1.25;
+      margin: 0;
+      color: var(--on-surface);
+    }
+    .section-sub {
+      margin: 4px 0 0 0;
+      color: var(--on-surface-variant);
+      font-size: var(--label-size);
+      font-weight: 500;
+    }
+
+    .subpanel-card {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-xl);
+      box-shadow: var(--shadow-grape);
+      border: 3px solid var(--outline-variant);
+    }
+
+    .subpanel-title {
+      font-size: var(--subhead-size);
+      font-weight: 900;
+      margin: 0 0 var(--space-sm) 0;
+      color: var(--on-surface);
+    }
+
+    /* Module 1: Flip Cards */
+    .flip-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      margin-bottom: var(--space-md);
+    }
+
+    .flip-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(330px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+
+    .flip-card-wrap {
+      perspective: 1200px;
+      container-type: inline-size;
+    }
+
+    .flip-card {
+      position: relative;
+      width: 100%;
+      min-height: 410px;
+      transition: transform 0.55s var(--ease-bounce);
+      transform-style: preserve-3d;
+    }
+
+    .flip-card.is-flipped {
+      transform: rotateY(180deg);
+    }
+
+    .flip-face {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      border: 3px solid var(--outline-variant);
+      box-shadow: var(--shadow-pink);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: var(--space-md);
+      overflow-y: auto;
+    }
+
+    .flip-card-wrap:nth-child(3n+2) .flip-face {
+      box-shadow: var(--shadow-sky);
+    }
+    .flip-card-wrap:nth-child(3n+3) .flip-face {
+      box-shadow: var(--shadow-grape);
+    }
+
+    .flip-face-back {
+      transform: rotateY(180deg);
+      background: var(--surface-warm-well);
+      border-color: var(--secondary);
+    }
+
+    .para-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 0.25rem 0.9rem;
+      border-radius: var(--rounded-full);
+      font-size: var(--label-size);
+      font-weight: 700;
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      border: 2px solid var(--primary);
+      align-self: flex-start;
+    }
+    .para-tag.is-back {
+      background: var(--secondary);
+      color: var(--on-primary);
+      border-color: var(--secondary-dark);
+    }
+
+    .para-text {
+      font-size: var(--body-size);
+      line-height: 1.8;
+      margin: 0;
+      color: var(--on-surface);
+    }
+    .para-highlight {
+      background: var(--brick-yellow);
+      color: var(--on-surface);
+      padding: 0 4px;
+      border-radius: 6px;
+      font-weight: 700;
+    }
+
+    .para-summary-box {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      border: 2px solid var(--secondary);
+    }
+    .para-summary-label {
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--secondary);
+      margin-bottom: 4px;
+      display: block;
+    }
+    .para-rhetoric-note {
+      font-size: 1rem;
+      color: var(--on-surface-variant);
+      background: var(--surface-container-low);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      border-left: 5px solid var(--tertiary);
+    }
+
+    /* Module 1 Part B: Meaning Segment Matching */
+    .matching-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+      gap: var(--space-lg);
+      margin-top: var(--space-md);
+    }
+
+    .match-row {
+      background: var(--surface-warm-well);
+      border-radius: var(--rounded);
+      padding: var(--space-lg);
+      border: 3px solid var(--outline-variant);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .match-row.is-correct {
+      background: var(--positive-bg);
+      border-color: var(--positive);
+    }
+    .match-row.is-wrong {
+      background: var(--error-bg);
+      border-color: var(--error);
+    }
+
+    .field-label {
+      display: block;
+      font-weight: 900;
+      font-size: 1.125rem;
+      color: var(--on-surface);
+    }
+    .field-hint {
+      font-size: 0.95rem;
+      color: var(--on-surface-variant);
+      margin: 0;
+    }
+
+    .brick-select {
+      width: 100%;
+      min-height: 48px;
+      padding: 0.65rem 2.5rem 0.65rem 1.1rem;
+      border-radius: var(--rounded-full);
+      border: 3px solid var(--outline);
+      background-color: var(--surface-container-low);
+      color: var(--on-surface);
+      font-weight: 700;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: border-color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+    }
+    .brick-select:focus-visible {
+      border-color: var(--primary);
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .match-feedback {
+      font-size: 1rem;
+      font-weight: 700;
+      margin-top: var(--space-xs);
+      line-height: 1.55;
+    }
+    .match-feedback.is-ok { color: var(--positive-dark); }
+    .match-feedback.is-err { color: var(--error-dark); }
+
+    .matching-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-md);
+      margin-top: var(--space-lg);
+    }
+
+    .inline-banner {
+      padding: var(--space-md) var(--space-lg);
+      border-radius: var(--rounded);
+      font-weight: 700;
+      border: 3px solid var(--outline-variant);
+      background: var(--surface-container);
+      margin-top: var(--space-md);
+    }
+    .inline-banner.is-success {
+      background: var(--positive-bg);
+      border-color: var(--positive);
+      color: var(--positive-dark);
+    }
+    .inline-banner.is-warning {
+      background: var(--warning-bg);
+      border-color: var(--warning);
+      color: var(--warning);
+    }
+
+    /* Module 2: PIRLS 16-Question Quiz */
+    .quiz-dashboard {
+      display: grid;
+      grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-xl);
+      box-shadow: var(--shadow-sky);
+      border: 3px solid var(--tertiary);
+    }
+
+    .score-display-box {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: var(--space-sm);
+    }
+
+    .score-big {
+      font-size: clamp(2.25rem, 1.8rem + 1.5vw, 3rem);
+      font-weight: 900;
+      color: var(--primary);
+      font-variant-numeric: tabular-nums;
+      line-height: 1.1;
+    }
+
+    .rank-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-sm);
+      background: var(--brick-yellow);
+      color: var(--brick-yellow-ink);
+      border: 3px solid var(--brick-yellow-dark);
+      border-radius: var(--rounded-full);
+      padding: 0.45rem 1.15rem;
+      font-weight: 900;
+      font-size: 1.05rem;
+      align-self: flex-start;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 18px;
+      background: var(--surface-container-high);
+      border-radius: var(--rounded-full);
+      border: 2px solid var(--outline-variant);
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--tertiary);
+      border-radius: var(--rounded-full);
+      transition: width var(--dur-long) var(--ease-out);
+    }
+
+    .pirls-breakdown {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: var(--space-sm);
+    }
+    .pirls-mini-card {
+      background: var(--surface-warm-well);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      border: 2px solid var(--outline-variant);
+    }
+    .pirls-mini-title {
+      font-size: 0.875rem;
+      font-weight: 700;
+      color: var(--on-surface-variant);
+    }
+    .pirls-mini-val {
+      font-size: 1.25rem;
+      font-weight: 900;
+      color: var(--secondary);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+
+    .filter-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+
+    .chip-btn {
+      min-height: 44px;
+      padding: 0.5rem 1.1rem;
+      border-radius: var(--rounded-full);
+      border: 3px solid var(--outline);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      font-weight: 700;
+      font-size: 0.95rem;
+      cursor: pointer;
+      transition: transform var(--dur-short) var(--ease-bounce), background-color var(--dur-micro) var(--ease-out);
+    }
+    .chip-btn:hover { transform: scale(1.03); }
+    .chip-btn.is-active {
+      background: var(--secondary);
+      color: var(--on-primary);
+      border-color: var(--secondary-dark);
+      box-shadow: 0 4px 0 var(--secondary-dark);
+    }
+
+    .quiz-list {
+      display: grid;
+      gap: var(--space-lg);
+    }
+
+    .question-card {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-xl);
+      border: 3px solid var(--outline-variant);
+      box-shadow: var(--shadow-pink);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .question-card.is-answered-ok {
+      border-color: var(--positive);
+      box-shadow: var(--shadow-apple);
+    }
+    .question-card.is-answered-err {
+      border-color: var(--error);
+    }
+
+    .question-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+
+    .pirls-badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 0.3rem 0.95rem;
+      border-radius: var(--rounded-full);
+      font-size: 0.9rem;
+      font-weight: 900;
+      border: 2px solid var(--on-surface);
+    }
+    .pirls-badge.L1 { background: var(--brick-apple-bg); color: var(--positive-dark); border-color: var(--positive); }
+    .pirls-badge.L2 { background: var(--brick-sky-soft); color: var(--tertiary-text); border-color: var(--tertiary); }
+    .pirls-badge.L3 { background: var(--primary-container); color: var(--primary-dark); border-color: var(--primary); }
+    .pirls-badge.L4 { background: var(--warning-bg); color: var(--warning); border-color: var(--warning); }
+
+    .q-title {
+      font-size: 1.25rem;
+      font-weight: 900;
+      margin: 0;
+      line-height: 1.55;
+      color: var(--on-surface);
+    }
+
+    .options-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-md);
+    }
+
+    .option-btn {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-sm);
+      text-align: left;
+      min-height: 54px;
+      padding: var(--space-md) var(--space-lg);
+      border-radius: var(--rounded);
+      border: 3px solid var(--outline-variant);
+      background: var(--surface-warm-well);
+      color: var(--on-surface);
+      font-weight: 700;
+      font-size: 1.0625rem;
+      line-height: 1.55;
+      cursor: pointer;
+      box-shadow: 0 4px 0 var(--outline-variant);
+      transition: transform var(--dur-short) var(--ease-bounce), background-color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+    }
+    .option-btn:hover:not(:disabled) {
+      transform: translateY(-2px);
+      background: var(--surface-container);
+      border-color: var(--secondary);
+      box-shadow: 0 5px 0 var(--secondary);
+    }
+    .option-btn:active:not(:disabled) {
+      transform: translateY(2px);
+    }
+    .option-btn:disabled {
+      cursor: default;
+    }
+
+    .option-letter {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 30px;
+      height: 30px;
+      border-radius: var(--rounded-full);
+      background: var(--surface-container-low);
+      border: 2px solid var(--outline);
+      font-weight: 900;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    .option-btn.is-correct-choice {
+      background: var(--positive-bg);
+      border-color: var(--positive);
+      color: var(--positive-dark);
+      box-shadow: 0 4px 0 var(--positive);
+    }
+    .option-btn.is-correct-choice .option-letter {
+      background: var(--positive);
+      color: var(--on-primary);
+      border-color: var(--positive-dark);
+    }
+
+    .option-btn.is-wrong-choice {
+      background: var(--error-bg);
+      border-color: var(--error);
+      color: var(--error-dark);
+      box-shadow: 0 4px 0 var(--error);
+    }
+    .option-btn.is-wrong-choice .option-letter {
+      background: var(--error);
+      color: var(--on-primary);
+      border-color: var(--error-dark);
+    }
+
+    .explanation-box {
+      background: var(--surface-container);
+      border-radius: var(--rounded);
+      padding: var(--space-md) var(--space-lg);
+      border-left: 6px solid var(--positive);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .explanation-box.is-err {
+      border-left-color: var(--error);
+    }
+    .explanation-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+      font-weight: 900;
+      font-size: 1.05rem;
+    }
+    .citation-pill {
+      display: inline-block;
+      background: var(--surface-container-low);
+      border: 2px solid var(--secondary);
+      color: var(--secondary);
+      border-radius: var(--rounded-full);
+      padding: 0.15rem 0.75rem;
+      font-size: 0.875rem;
+      font-weight: 700;
+    }
+
+    .quiz-completion-card {
+      background: var(--brick-yellow);
+      color: var(--brick-yellow-ink);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-xl);
+      border: 4px solid var(--brick-yellow-dark);
+      box-shadow: var(--shadow-brick-yellow);
+      display: none;
+      flex-direction: column;
+      gap: var(--space-md);
+      align-items: flex-start;
+    }
+    .quiz-completion-card.is-visible {
+      display: flex;
+    }
+
+    /* Module 3: Mindmap / Structure / Analysis */
+    .mindmap-shell {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-lg);
+    }
+
+    .mindmap-root {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg) var(--space-xl);
+      border: 3px solid var(--primary-dark);
+      box-shadow: var(--shadow-brick-pink);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+
+    .mindmap-branches {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+
+    .branch-btn {
+      text-align: left;
+      background: var(--surface-warm-well);
+      border-radius: var(--rounded);
+      padding: var(--space-lg);
+      border: 3px solid var(--outline-variant);
+      box-shadow: 0 5px 0 var(--outline-variant);
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      color: var(--on-surface);
+      transition: transform var(--dur-short) var(--ease-bounce), border-color var(--dur-micro) var(--ease-out);
+    }
+    .branch-btn:hover { transform: translateY(-3px); }
+    .branch-btn.is-active {
+      background: var(--brick-apple-bg);
+      border-color: var(--brick-apple-dark);
+      box-shadow: 0 5px 0 var(--brick-apple-dark);
+    }
+
+    .branch-detail-panel {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded);
+      padding: var(--space-lg);
+      border: 3px solid var(--brick-apple-dark);
+      box-shadow: var(--shadow-apple);
+    }
+
+    .summary-table-wrap {
+      overflow-x: auto;
+      border-radius: var(--rounded);
+      border: 2px solid var(--outline-variant);
+    }
+
+    .brick-table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+    }
+    .brick-table th {
+      background: var(--surface-container);
+      color: var(--on-surface);
+      font-weight: 900;
+      padding: var(--space-md);
+      border-bottom: 3px solid var(--outline-variant);
+      font-size: 1rem;
+    }
+    .brick-table td {
+      padding: var(--space-md);
+      border-bottom: 1px solid var(--outline-variant);
+      vertical-align: top;
+      line-height: 1.65;
+    }
+    .brick-table tr:nth-child(even) td {
+      background: var(--surface-warm-well);
+    }
+
+    /* Five Flavors Interactive Brick Selector */
+    .flavor-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      margin: var(--space-md) 0;
+    }
+    .flavor-btn {
+      min-width: 84px;
+      min-height: 52px;
+      padding: 0.6rem 1.25rem;
+      border-radius: var(--rounded);
+      border: 3px solid var(--on-surface);
+      font-weight: 900;
+      font-size: 1.2rem;
+      cursor: pointer;
+      background: var(--surface-warm-well);
+      color: var(--on-surface);
+      box-shadow: 0 4px 0 var(--outline);
+      transition: transform var(--dur-short) var(--ease-bounce);
+    }
+    .flavor-btn:hover { transform: translateY(-2px); }
+    .flavor-btn.is-active {
+      background: var(--brick-yellow);
+      border-color: var(--brick-yellow-dark);
+      box-shadow: 0 4px 0 var(--brick-yellow-dark);
+    }
+    .flavor-output {
+      background: var(--surface-container);
+      border-radius: var(--rounded);
+      padding: var(--space-lg);
+      border: 3px solid var(--secondary);
+    }
+
+    /* Causal Inference Cards */
+    .causal-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+    .causal-card {
+      background: var(--surface-warm-well);
+      border-radius: var(--rounded);
+      padding: var(--space-lg);
+      border: 3px solid var(--outline-variant);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .causal-step {
+      background: var(--surface-container-low);
+      padding: var(--space-md);
+      border-radius: var(--rounded);
+      border: 2px solid var(--outline-variant);
+    }
+    .causal-arrow {
+      align-self: center;
+      font-weight: 900;
+      color: var(--primary);
+      font-size: 1.25rem;
+    }
+
+    /* 6W Interactive Cards */
+    .sixw-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      gap: var(--space-md);
+      margin-top: var(--space-md);
+    }
+    .sixw-card {
+      background: var(--surface-warm-well);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      border: 2px solid var(--outline-variant);
+    }
+    .sixw-q {
+      font-weight: 900;
+      color: var(--secondary);
+      margin: 0 0 6px 0;
+    }
+
+    .footer-source {
+      text-align: center;
+      color: var(--on-surface-variant);
+      font-size: var(--label-size);
+      padding: var(--space-lg) 0 var(--space-2xl) 0;
+    }
+
+    /* Container Query Adaptation */
+    @container (max-width: 340px) {
+      .flip-face { padding: var(--space-md); }
+    }
+
+    /* Mobile Breakpoint */
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-sm);
+        gap: var(--space-lg);
+      }
+      .hero-panel {
+        grid-template-columns: 1fr;
+        padding: var(--space-lg);
+      }
+      .hero-stats {
+        grid-template-columns: 1fr;
+      }
+      .quiz-dashboard {
+        grid-template-columns: 1fr;
+        padding: var(--space-lg);
+      }
+      .options-grid {
+        grid-template-columns: 1fr;
+      }
+      .top-bar {
+        padding: var(--space-md);
+      }
+      .flip-card {
+        min-height: 460px;
+      }
+    }
+
+    /* Reduced Motion */
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-grid" id="top-directory">
+    <!-- Top Header Bar with Prominent Top-Left 3D Button -->
+    <header class="top-bar">
+      <button type="button" class="btn-3d btn-3d-home" id="btn-home-directory" onclick="toggleDirectoryPanel()" aria-expanded="false" aria-controls="directory-panel">
+        🏠 返回課程目錄
+      </button>
+      <nav class="nav-pills" aria-label="學習模組快速跳轉">
+        <a href="#module-1" class="btn-3d btn-3d-pink">模組一：段落與結構</a>
+        <a href="#module-2" class="btn-3d btn-3d-sky">模組二：PIRLS 16題測驗</a>
+        <a href="#module-3" class="btn-3d btn-3d-grape">模組三：心智圖與深度分析</a>
+      </nav>
+    </header>
+
+    <!-- Collapsible Lesson Directory & Progress Overview -->
+    <section id="directory-panel" class="directory-panel" aria-label="第三課學習目錄">
+      <div class="lego-studs-bar" aria-hidden="true">
+        <span class="lego-stud"></span>
+        <span class="lego-stud is-pink"></span>
+        <span class="lego-stud is-sky"></span>
+        <span class="lego-stud is-apple"></span>
+      </div>
+      <h2 class="subpanel-title">第三課《充滿希望的五味屋》學習探險地圖</h2>
+      <p style="margin: 0; color: var(--on-surface-variant);">
+        歡迎來到花蓮豐田村！依照「預習讀段落 → 闖關練理解 → 統整畫重點」三步驟，就能輕鬆掌握本課精華。
+      </p>
+      <div class="directory-grid">
+        <div class="directory-item">
+          <div>
+            <strong>模組一：段落大意與結構釐清</strong>
+            <p class="field-hint">翻轉 5 張自然段積木卡，並完成 4 個意義段配對練習。</p>
+          </div>
+          <a href="#module-1" class="btn-3d btn-3d-pink" onclick="closeDirectoryPanel()">前往模組一</a>
+        </div>
+        <div class="directory-item">
+          <div>
+            <strong>模組二：PIRLS 四層次閱讀測驗</strong>
+            <p class="field-hint">挑戰提取、推論、詮釋、比較 16 道精選題，贏得小店長稱號！</p>
+          </div>
+          <a href="#module-2" class="btn-3d btn-3d-sky" onclick="closeDirectoryPanel()">前往模組二</a>
+        </div>
+        <div class="directory-item">
+          <div>
+            <strong>模組三：心智圖與深層分析</strong>
+            <p class="field-hint">透過結構樹狀圖、修辭總表、人生五味與因果鏈看懂文章深意。</p>
+          </div>
+          <a href="#module-3" class="btn-3d btn-3d-grape" onclick="closeDirectoryPanel()">前往模組三</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Hero Picture-Book Banner with 3D LEGO-style Wuwei House & Minifigures -->
+    <section class="hero-panel" aria-label="課文封面故事">
+      <div>
+        <div class="lego-studs-bar" aria-hidden="true">
+          <span class="lego-stud is-apple"></span>
+          <span class="lego-stud is-apple"></span>
+          <span class="lego-stud"></span>
+          <span class="lego-stud is-pink"></span>
+        </div>
+        <div class="hero-kicker">國語第三課｜說明文本（事物類）｜總分結構</div>
+        <h1 class="display-title">充滿<em>希望</em>的五味屋</h1>
+        <p class="hero-lede">
+          走出花蓮的豐田車站，就能看見一間蘋果綠的日式老屋。這裡不只是讓二手物品「延續生命」的尋寶地，更是社區孩子從陪伴中得到支持、在參與中變得獨立的希望起點！
+        </p>
+        <div class="hero-stats">
+          <div class="stat-pill">
+            <span class="stat-pill-label">自然段翻轉進度</span>
+            <span class="stat-pill-val" id="hero-flip-stat">0 / 5 段</span>
+          </div>
+          <div class="stat-pill">
+            <span class="stat-pill-label">PIRLS 測驗得分</span>
+            <span class="stat-pill-val" id="hero-quiz-stat">0 / 100 分</span>
+          </div>
+          <div class="stat-pill">
+            <span class="stat-pill-label">目前學習稱號</span>
+            <span class="stat-pill-val" id="hero-rank-stat" style="font-size: 1.05rem;">探險準備中</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Custom 3D LEGO-Brick Style Educational Picture-Book SVG Scene -->
+      <div class="hero-illustration-box">
+        <svg viewBox="0 0 420 290" width="100%" role="img" aria-label="積木繪本風格的蘋果綠五味屋、顧瑜君老師積木人與豐田小店長積木人插畫">
+          <!-- Sky Clouds -->
+          <rect x="26" y="24" width="76" height="22" rx="11" fill="var(--brick-cloud)" />
+          <rect x="44" y="14" width="38" height="20" rx="10" fill="var(--brick-cloud)" />
+          <rect x="305" y="34" width="84" height="22" rx="11" fill="var(--brick-cloud)" />
+          <rect x="322" y="24" width="44" height="18" rx="9" fill="var(--brick-cloud)" />
+
+          <!-- Grass Baseplate with LEGO Studs -->
+          <rect x="10" y="244" width="400" height="32" rx="10" fill="var(--brick-apple)" stroke="var(--brick-apple-dark)" stroke-width="3" />
+          <rect x="24" y="236" width="22" height="8" rx="3" fill="var(--brick-apple-light)" stroke="var(--brick-apple-dark)" stroke-width="2" />
+          <rect x="60" y="236" width="22" height="8" rx="3" fill="var(--brick-apple-light)" stroke="var(--brick-apple-dark)" stroke-width="2" />
+          <rect x="338" y="236" width="22" height="8" rx="3" fill="var(--brick-apple-light)" stroke="var(--brick-apple-dark)" stroke-width="2" />
+          <rect x="374" y="236" width="22" height="8" rx="3" fill="var(--brick-apple-light)" stroke="var(--brick-apple-dark)" stroke-width="2" />
+
+          <!-- Fengtian Station Signpost -->
+          <rect x="26" y="170" width="8" height="74" fill="var(--brick-wood-dark)" />
+          <rect x="12" y="138" width="54" height="34" rx="6" fill="var(--surface-container-low)" stroke="var(--tertiary-dark)" stroke-width="3" />
+          <text x="39" y="160" text-anchor="middle" font-size="12" font-weight="900" fill="var(--on-surface)">豐田站</text>
+
+          <!-- 3D LEGO Apple-Green Wuwei House -->
+          <!-- Side 3D Wall -->
+          <polygon points="248,128 292,142 292,244 248,244" fill="var(--brick-apple-dark)" stroke="var(--on-surface)" stroke-width="2.5" />
+          <!-- Front Apple-Green Wall -->
+          <rect x="108" y="128" width="140" height="116" fill="var(--brick-apple)" stroke="var(--on-surface)" stroke-width="3" />
+          <!-- Wooden Trim & Door -->
+          <rect x="124" y="176" width="46" height="68" fill="var(--brick-wood)" stroke="var(--brick-wood-dark)" stroke-width="2.5" />
+          <line x1="147" y1="176" x2="147" y2="244" stroke="var(--brick-wood-dark)" stroke-width="2.5" />
+          <rect x="184" y="176" width="48" height="38" rx="4" fill="var(--brick-yellow)" stroke="var(--brick-wood-dark)" stroke-width="3" />
+          <line x1="208" y1="176" x2="208" y2="214" stroke="var(--brick-wood-dark)" stroke-width="2" />
+          <!-- Roof Studs -->
+          <rect x="132" y="64" width="24" height="10" rx="3" fill="var(--brick-roof-light)" stroke="var(--on-surface)" stroke-width="2" />
+          <rect x="166" y="64" width="24" height="10" rx="3" fill="var(--brick-roof-light)" stroke="var(--on-surface)" stroke-width="2" />
+          <rect x="200" y="64" width="24" height="10" rx="3" fill="var(--brick-roof-light)" stroke="var(--on-surface)" stroke-width="2" />
+          <!-- Pitched Roof -->
+          <polygon points="94,132 178,74 262,132" fill="var(--brick-roof)" stroke="var(--on-surface)" stroke-width="3" stroke-linejoin="round" />
+          <polygon points="178,74 262,132 302,144 226,84" fill="var(--brick-roof-light)" stroke="var(--on-surface)" stroke-width="2.5" stroke-linejoin="round" />
+          <!-- Wuwei House Wooden Signboard -->
+          <rect x="138" y="138" width="80" height="28" rx="6" fill="var(--surface-container-low)" stroke="var(--brick-wood-dark)" stroke-width="3" />
+          <text x="178" y="157" text-anchor="middle" font-size="14" font-weight="900" fill="var(--primary)">五味屋</text>
+
+          <!-- LEGO Minifigure 1: Prof. Gu (Left-Front) -->
+          <!-- Legs -->
+          <rect x="74" y="216" width="13" height="28" rx="3" fill="var(--tertiary)" stroke="var(--on-surface)" stroke-width="2" />
+          <rect x="91" y="216" width="13" height="28" rx="3" fill="var(--tertiary)" stroke="var(--on-surface)" stroke-width="2" />
+          <!-- Torso -->
+          <polygon points="72,184 106,184 108,216 70,216" fill="var(--secondary)" stroke="var(--on-surface)" stroke-width="2.5" stroke-linejoin="round" />
+          <!-- Arms & C-Hands -->
+          <rect x="61" y="186" width="10" height="22" rx="4" fill="var(--secondary)" stroke="var(--on-surface)" stroke-width="2" />
+          <circle cx="66" cy="211" r="5" fill="var(--brick-skin)" stroke="var(--on-surface)" stroke-width="2" />
+          <rect x="107" y="186" width="10" height="22" rx="4" fill="var(--secondary)" stroke="var(--on-surface)" stroke-width="2" />
+          <circle cx="112" cy="211" r="5" fill="var(--brick-skin)" stroke="var(--on-surface)" stroke-width="2" />
+          <!-- Head Stud & Head -->
+          <rect x="82" y="147" width="14" height="7" rx="2" fill="var(--brick-skin-shadow)" stroke="var(--on-surface)" stroke-width="2" />
+          <rect x="73" y="154" width="32" height="28" rx="8" fill="var(--brick-skin)" stroke="var(--on-surface)" stroke-width="2.5" />
+          <!-- Glasses & Smile -->
+          <circle cx="83" cy="166" r="4.5" fill="var(--surface-container-low)" stroke="var(--on-surface)" stroke-width="1.8" />
+          <circle cx="95" cy="166" r="4.5" fill="var(--surface-container-low)" stroke="var(--on-surface)" stroke-width="1.8" />
+          <line x1="87.5" y1="166" x2="90.5" y2="166" stroke="var(--on-surface)" stroke-width="1.8" />
+          <path d="M83 175 Q89 179 95 175" fill="none" stroke="var(--on-surface)" stroke-width="2" stroke-linecap="round" />
+
+          <!-- LEGO Minifigure 2: Kid Shopkeeper (Right-Front holding Passbook) -->
+          <!-- Legs -->
+          <rect x="316" y="220" width="12" height="24" rx="3" fill="var(--brick-wood)" stroke="var(--on-surface)" stroke-width="2" />
+          <rect x="332" y="220" width="12" height="24" rx="3" fill="var(--brick-wood)" stroke="var(--on-surface)" stroke-width="2" />
+          <!-- Torso -->
+          <polygon points="314,190 346,190 348,220 312,220" fill="var(--primary)" stroke="var(--on-surface)" stroke-width="2.5" stroke-linejoin="round" />
+          <!-- Apron Pocket -->
+          <rect x="321" y="198" width="18" height="18" rx="3" fill="var(--brick-yellow)" stroke="var(--on-surface)" stroke-width="1.5" />
+          <!-- Arms & Passbook -->
+          <rect x="303" y="192" width="10" height="20" rx="4" fill="var(--primary)" stroke="var(--on-surface)" stroke-width="2" />
+          <circle cx="308" cy="215" r="5" fill="var(--brick-skin)" stroke="var(--on-surface)" stroke-width="2" />
+          <rect x="347" y="192" width="10" height="20" rx="4" fill="var(--primary)" stroke="var(--on-surface)" stroke-width="2" />
+          <circle cx="352" cy="215" r="5" fill="var(--brick-skin)" stroke="var(--on-surface)" stroke-width="2" />
+          <!-- Point Passbook -->
+          <rect x="348" y="206" width="20" height="15" rx="2" fill="var(--surface-container-low)" stroke="var(--secondary)" stroke-width="2" />
+          <line x1="352" y1="212" x2="364" y2="212" stroke="var(--primary)" stroke-width="2" />
+          <!-- Cap & Head -->
+          <rect x="315" y="160" width="30" height="28" rx="8" fill="var(--brick-skin)" stroke="var(--on-surface)" stroke-width="2.5" />
+          <path d="M313 166 Q330 150 347 166 Z" fill="var(--brick-red)" stroke="var(--on-surface)" stroke-width="2" />
+          <rect x="334" y="162" width="22" height="5" rx="2.5" fill="var(--brick-red-dark)" stroke="var(--on-surface)" stroke-width="1.8" />
+          <circle cx="324" cy="173" r="2" fill="var(--on-surface)" />
+          <circle cx="336" cy="173" r="2" fill="var(--on-surface)" />
+          <path d="M324 180 Q330 185 336 180" fill="none" stroke="var(--on-surface)" stroke-width="2" stroke-linecap="round" />
+        </svg>
+        <div class="hero-caption">花蓮豐田車站旁的蘋果綠五味屋：顧瑜君老師與小店長積木人</div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- MODULE 1: PARAGRAPH SUMMARIES & STRUCTURE MATCHING         -->
+    <!-- ========================================================= -->
+    <section id="module-1" class="module-section" aria-labelledby="mod1-heading">
+      <div class="module-header">
+        <div class="module-header-left">
+          <div class="minifig-badge" aria-hidden="true">
+            <svg viewBox="0 0 60 60" width="52" height="52">
+              <rect x="23" y="8" width="14" height="6" rx="2" fill="var(--brick-skin-shadow)" stroke="var(--on-surface)" stroke-width="2" />
+              <rect x="16" y="14" width="28" height="24" rx="7" fill="var(--brick-skin)" stroke="var(--on-surface)" stroke-width="2.5" />
+              <circle cx="25" cy="24" r="2.2" fill="var(--on-surface)" />
+              <circle cx="35" cy="24" r="2.2" fill="var(--on-surface)" />
+              <path d="M24 31 Q30 36 36 31" fill="none" stroke="var(--on-surface)" stroke-width="2.2" stroke-linecap="round" />
+              <polygon points="15,40 45,40 47,54 13,54" fill="var(--primary)" stroke="var(--on-surface)" stroke-width="2.5" />
+            </svg>
+          </div>
+          <div>
+            <h2 id="mod1-heading" class="section-title">模組一：段落大意與結構釐清</h2>
+            <p class="section-sub">先點開 5 張自然段積木翻轉卡讀懂課文，再挑戰「總說—分說」意義段配對！</p>
+          </div>
+        </div>
+        <div class="nav-pills">
+          <button type="button" class="btn-3d btn-3d-white" onclick="flipAllCards(true)">全部翻看大意</button>
+          <button type="button" class="btn-3d btn-3d-white" onclick="flipAllCards(false)">全部翻回原文</button>
+        </div>
+      </div>
+
+      <!-- Part A: Natural Paragraph Flip Cards -->
+      <div class="flip-toolbar">
+        <span style="font-weight: 700; color: var(--on-surface-variant);">點擊卡片下方立體按鈕即可翻轉對照「課文原文」與「段落大意」：</span>
+        <span id="flip-progress-badge" class="para-tag">已探索 0 / 5 段</span>
+      </div>
+      <div class="flip-grid" id="flip-cards-container"></div>
+
+      <!-- Part B: Meaning Segment Matching -->
+      <div class="subpanel-card">
+        <div class="lego-studs-bar" aria-hidden="true">
+          <span class="lego-stud is-grape"></span>
+          <span class="lego-stud is-pink"></span>
+          <span class="lego-stud is-sky"></span>
+        </div>
+        <h3 class="subpanel-title">結構大挑戰：意義段歸納配對</h3>
+        <p style="margin: 0; color: var(--on-surface-variant);">
+          本課屬於「總說—分說」的說明文本。請依照各自然段內容，從下拉選單選出正確的意義段標題，完成後按下「檢查我的配對」看即時解析！
+        </p>
+
+        <div class="matching-grid" id="matching-grid"></div>
+
+        <div class="matching-actions">
+          <button type="button" class="btn-3d btn-3d-green" onclick="checkMatching()">✓ 檢查我的配對</button>
+          <button type="button" class="btn-3d btn-3d-white" onclick="resetMatching()">↺ 重新配對</button>
+        </div>
+        <div id="matching-summary-banner" class="inline-banner" style="display: none;"></div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- MODULE 2: PIRLS 4-LEVEL READING QUIZ (16 QUESTIONS)        -->
+    <!-- ========================================================= -->
+    <section id="module-2" class="module-section" aria-labelledby="mod2-heading">
+      <div class="module-header">
+        <div class="module-header-left">
+          <div class="minifig-badge is-grape" aria-hidden="true">
+            <svg viewBox="0 0 60 60" width="52" height="52">
+              <rect x="23" y="8" width="14" height="6" rx="2" fill="var(--brick-skin-shadow)" stroke="var(--on-surface)" stroke-width="2" />
+              <rect x="16" y="14" width="28" height="24" rx="7" fill="var(--brick-skin)" stroke="var(--on-surface)" stroke-width="2.5" />
+              <rect x="13" y="12" width="34" height="6" rx="3" fill="var(--tertiary)" stroke="var(--on-surface)" stroke-width="2" />
+              <circle cx="25" cy="25" r="2.2" fill="var(--on-surface)" />
+              <circle cx="35" cy="25" r="2.2" fill="var(--on-surface)" />
+              <path d="M24 31 Q30 35 36 31" fill="none" stroke="var(--on-surface)" stroke-width="2.2" stroke-linecap="round" />
+              <polygon points="15,40 45,40 47,54 13,54" fill="var(--secondary)" stroke="var(--on-surface)" stroke-width="2.5" />
+            </svg>
+          </div>
+          <div>
+            <h2 id="mod2-heading" class="section-title">模組二：PIRLS 閱讀理解四層次測驗</h2>
+            <p class="section-sub">共 16 題單選題（滿分 100 分），點選答案立即顯示對錯、詳細解析與課文自然段出處！</p>
+          </div>
+        </div>
+        <button type="button" class="btn-3d btn-3d-pink" id="btn-reset-quiz" onclick="handleResetQuizClick(this)">🔄 重新測驗</button>
+      </div>
+
+      <!-- Scoreboard & PIRLS Breakdown -->
+      <div class="quiz-dashboard">
+        <div class="score-display-box">
+          <div style="font-weight: 700; color: var(--on-surface-variant);">目前闖關積分（滿分 100 分）</div>
+          <div class="score-big" id="quiz-score-big">0 分 <span style="font-size: 1.1rem; color: var(--on-surface-variant); font-weight: 700;">（答對 0 / 16 題）</span></div>
+          <div class="rank-badge" id="quiz-rank-badge">🏅 稱號：豐田村探險新手</div>
+          <div class="progress-track" aria-label="測驗完成進度條">
+            <div class="progress-fill" id="quiz-progress-fill"></div>
+          </div>
+          <div style="font-size: 0.95rem; color: var(--on-surface-variant);" id="quiz-progress-text">尚未作答，點選下方題目開始挑戰！</div>
+        </div>
+
+        <div class="pirls-breakdown" id="pirls-breakdown">
+          <div class="pirls-mini-card">
+            <div class="pirls-mini-title">1. 提取訊息（Q1–Q4）</div>
+            <div class="pirls-mini-val" id="stat-L1">0 / 4</div>
+          </div>
+          <div class="pirls-mini-card">
+            <div class="pirls-mini-title">2. 推論訊息（Q5–Q8）</div>
+            <div class="pirls-mini-val" id="stat-L2">0 / 4</div>
+          </div>
+          <div class="pirls-mini-card">
+            <div class="pirls-mini-title">3. 詮釋整合（Q9–Q12）</div>
+            <div class="pirls-mini-val" id="stat-L3">0 / 4</div>
+          </div>
+          <div class="pirls-mini-card">
+            <div class="pirls-mini-title">4. 比較評估（Q13–Q16）</div>
+            <div class="pirls-mini-val" id="stat-L4">0 / 4</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Completion Reward Banner -->
+      <div class="quiz-completion-card" id="quiz-completion-card">
+        <div class="lego-studs-bar" aria-hidden="true">
+          <span class="lego-stud is-pink"></span>
+          <span class="lego-stud is-grape"></span>
+          <span class="lego-stud is-sky"></span>
+          <span class="lego-stud is-apple"></span>
+        </div>
+        <h3 style="margin: 0; font-size: var(--headline-size); font-weight: 900;" id="completion-title">恭喜完成全部 16 題挑戰！</h3>
+        <p style="margin: 0; font-size: var(--body-size); font-weight: 700;" id="completion-desc"></p>
+        <button type="button" class="btn-3d btn-3d-pink" onclick="resetQuizDirect()">🔄 再挑戰一次，刷新紀錄！</button>
+      </div>
+
+      <!-- Level Filter Bar -->
+      <div class="filter-bar">
+        <div class="filter-chips" role="group" aria-label="篩選閱讀理解層次">
+          <button type="button" class="chip-btn is-active" id="filter-all" onclick="setQuizFilter('all')">全部 16 題</button>
+          <button type="button" class="chip-btn" id="filter-L1" onclick="setQuizFilter('L1')">提取訊息 (4)</button>
+          <button type="button" class="chip-btn" id="filter-L2" onclick="setQuizFilter('L2')">推論訊息 (4)</button>
+          <button type="button" class="chip-btn" id="filter-L3" onclick="setQuizFilter('L3')">詮釋整合 (4)</button>
+          <button type="button" class="chip-btn" id="filter-L4" onclick="setQuizFilter('L4')">比較評估 (4)</button>
+        </div>
+        <span style="font-size: 0.95rem; font-weight: 700; color: var(--on-surface-variant);" id="filter-count-note">顯示全部 16 題</span>
+      </div>
+
+      <!-- 16 Questions List -->
+      <div class="quiz-list" id="quiz-list"></div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- MODULE 3: MINDMAP, SUMMARY TABLE & DEEP ANALYSIS           -->
+    <!-- ========================================================= -->
+    <section id="module-3" class="module-section" aria-labelledby="mod3-heading">
+      <div class="module-header">
+        <div class="module-header-left">
+          <div class="minifig-badge is-apple" aria-hidden="true">
+            <svg viewBox="0 0 60 60" width="52" height="52">
+              <rect x="23" y="8" width="14" height="6" rx="2" fill="var(--brick-skin-shadow)" stroke="var(--on-surface)" stroke-width="2" />
+              <rect x="16" y="14" width="28" height="24" rx="7" fill="var(--brick-skin)" stroke="var(--on-surface)" stroke-width="2.5" />
+              <circle cx="25" cy="24" r="2.2" fill="var(--on-surface)" />
+              <circle cx="35" cy="24" r="2.2" fill="var(--on-surface)" />
+              <path d="M24 31 Q30 35 36 31" fill="none" stroke="var(--on-surface)" stroke-width="2.2" stroke-linecap="round" />
+              <polygon points="15,40 45,40 47,54 13,54" fill="var(--brick-apple)" stroke="var(--on-surface)" stroke-width="2.5" />
+            </svg>
+          </div>
+          <div>
+            <h2 id="mod3-heading" class="section-title">模組三：課文重點心智圖與深層分析</h2>
+            <p class="section-sub">互動樹狀結構圖、文體主旨與修辭總表、人生五味密碼與因果推論分析</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3A. Interactive Mindmap / Staircase Tree -->
+      <div class="subpanel-card">
+        <h3 class="subpanel-title">一、互動式課文結構樹狀心智圖（點選分支積木查看重點）</h3>
+        <div class="mindmap-shell">
+          <div class="mindmap-root">
+            <div>
+              <div style="font-size: 0.9rem; font-weight: 700; opacity: 0.9;">中心主題｜說明文本（事物類・總分結構）</div>
+              <div style="font-size: 1.5rem; font-weight: 900;">第三課《充滿希望的五味屋》</div>
+            </div>
+            <div style="background: var(--surface-container-low); color: var(--on-surface); padding: 0.45rem 1rem; border-radius: var(--rounded-full); font-weight: 900; font-size: 0.95rem;">
+              點選下方 4 個積木分支展開細節
+            </div>
+          </div>
+
+          <div class="mindmap-branches" id="mindmap-branches"></div>
+          <div class="branch-detail-panel" id="mindmap-detail"></div>
+        </div>
+      </div>
+
+      <!-- 3B. Text Genre, Theme & Rhetorical Devices Summary Table -->
+      <div class="subpanel-card">
+        <div class="lego-studs-bar" aria-hidden="true">
+          <span class="lego-stud is-pink"></span>
+          <span class="lego-stud"></span>
+          <span class="lego-stud is-grape"></span>
+        </div>
+        <h3 class="subpanel-title">二、文體、主旨與寫作修辭總表</h3>
+        <div class="summary-table-wrap">
+          <table class="brick-table">
+            <thead>
+              <tr>
+                <th style="width: 22%;">分析項目</th>
+                <th style="width: 34%;">課文重點歸納</th>
+                <th style="width: 44%;">課文實例與寫作效果</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>文本表述（文體）</strong></td>
+                <td>說明文本（事物類），採「總說—分說」結構。</td>
+                <td>先總說位置與外觀，再依「誕生 → 運作 → 理念」層層介紹五味屋的價值。</td>
+              </tr>
+              <tr>
+                <td><strong>全課主旨</strong></td>
+                <td>資源再生與老屋保存、社區營造與在地人文關懷。</td>
+                <td>讓學生了解機會須靠自我努力獲致，從學習中獨立，對未來懷抱希望。</td>
+              </tr>
+              <tr>
+                <td><strong>設問修辭</strong></td>
+                <td>故意用詢問語氣，引發讀者好奇心。</td>
+                <td>第一段：「到底背後有什麼故事呢？」— 吸引讀者繼續閱讀第二段的誕生由來。</td>
+              </tr>
+              <tr>
+                <td><strong>視覺摹寫</strong></td>
+                <td>描寫景物的色彩與建築風格。</td>
+                <td>第一段：「蘋果綠的日式建築」— 讓讀者彷彿親眼看見豐田車站旁的老屋。</td>
+              </tr>
+              <tr>
+                <td><strong>引用修辭</strong></td>
+                <td>引述推手人物的話語，強化文章說服力。</td>
+                <td>第五段引用顧瑜君老師：「人只要願意參與，事情就有『可能』。」</td>
+              </tr>
+              <tr>
+                <td><strong>並列複句</strong></td>
+                <td>「……同時……」／「讓……也讓……」</td>
+                <td>第二段：「它是一間二手商店，同時是社區孩子重要的學習場所。」（雙重功能並重）</td>
+              </tr>
+              <tr>
+                <td><strong>遞進複句</strong></td>
+                <td>「除了……還……」</td>
+                <td>第四段：「除了能換取日用品，還可以取得到外地參加學習活動的機會。」（強調後者更難得）</td>
+              </tr>
+              <tr>
+                <td><strong>條件複句</strong></td>
+                <td>「只要……就……」</td>
+                <td>第五段：「人只要願意參與，事情就有『可能』。」（以願意參與作為改變的起點）</td>
+              </tr>
+              <tr>
+                <td><strong>破折號運用</strong></td>
+                <td>補充說明、揭示名稱或聚焦中心觀念。</td>
+                <td>「—五味屋」（帶出名稱）、「—有能力可以成為更好的自己」（點出深層信念）。</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- 3C. Five Flavors Explorer + Causal Inference + Deep Perspective -->
+      <div class="subpanel-card">
+        <div class="lego-studs-bar" aria-hidden="true">
+          <span class="lego-stud is-sky"></span>
+          <span class="lego-stud is-apple"></span>
+          <span class="lego-stud"></span>
+        </div>
+        <h3 class="subpanel-title">三、互動解鎖「人生五味」密碼（第三自然段賞析）</h3>
+        <p style="margin: 0; color: var(--on-surface-variant);">
+          孩子們在整理物品、清潔店面、商品買賣和接待客人中，體會到哪五種人生滋味呢？點點看五塊積木！
+        </p>
+        <div class="flavor-buttons" id="flavor-buttons"></div>
+        <div class="flavor-output" id="flavor-output"></div>
+      </div>
+
+      <!-- Causal Inference Chains -->
+      <div class="subpanel-card">
+        <h3 class="subpanel-title">四、課文因果推論鏈與深層觀點分析</h3>
+        <div class="causal-grid">
+          <article class="causal-card">
+            <span class="para-tag">因果鏈 ①｜老屋與資源再生</span>
+            <div class="causal-step">
+              <strong>原因（因）：</strong>熱心人士努力保留原本要拆除的老房子，重整為二手商店。
+            </div>
+            <div class="causal-arrow" aria-hidden="true">↓ 推論出</div>
+            <div class="causal-step">
+              <strong>結果與價值（果）：</strong>他人不要的物品在買賣中「延續生命」成為別人的寶貝，體現惜物愛物與老屋保存的意義。
+            </div>
+          </article>
+
+          <article class="causal-card">
+            <span class="para-tag">因果鏈 ②｜點數存摺的意義</span>
+            <div class="causal-step">
+              <strong>原因（因）：</strong>孩子透過工作服務累積「點數存摺」，再用點數換取日用品或外地學習機會。
+            </div>
+            <div class="causal-arrow" aria-hidden="true">↓ 推論出</div>
+            <div class="causal-step">
+              <strong>結果與價值（果）：</strong>不是被動接受施捨，而是建立「靠自己努力獲得機會」的工作態度，相信自己能成為更好的自己。
+            </div>
+          </article>
+
+          <article class="causal-card">
+            <span class="para-tag">因果鏈 ③｜陪伴與獨立的成長</span>
+            <div class="causal-step">
+              <strong>原因（因）：</strong>大學生、老師與志工長期陪伴，加上孩子願意主動參與管理商店。
+            </div>
+            <div class="causal-arrow" aria-hidden="true">↓ 推論出</div>
+            <div class="causal-step">
+              <strong>結果與價值（果）：</strong>孩子從陪伴中得到支持，在參與和學習中變得獨立，讓偏鄉孩子的未來充滿希望。
+            </div>
+          </article>
+        </div>
+
+        <div style="margin-top: var(--space-xl);">
+          <h4 style="margin: 0 0 var(--space-xs) 0; font-size: 1.2rem; font-weight: 900;">深層觀點思辨：用課本「六何法」問透五味屋</h4>
+          <p style="margin: 0; color: var(--on-surface-variant);">
+            課本加油小站教我們用「六何法」確認寫作材料，看看五味屋如何回答這六個問題：
+          </p>
+          <div class="sixw-grid">
+            <div class="sixw-card">
+              <p class="sixw-q">1. 何時（時候）</p>
+              <div>原本要拆除的老屋經重整後，於<strong>民國九十七年</strong>（西元 2008 年）開幕。</div>
+            </div>
+            <div class="sixw-card">
+              <p class="sixw-q">2. 何地（哪裡）</p>
+              <div>位在<strong>花蓮縣壽豐鄉豐田車站旁</strong>的蘋果綠日式老房子。</div>
+            </div>
+            <div class="sixw-card">
+              <p class="sixw-q">3. 何人（人物）</p>
+              <div>熱心人士、推動者<strong>顧瑜君老師</strong>、大學生、老師、志工、社區孩子與假日遊客。</div>
+            </div>
+            <div class="sixw-card">
+              <p class="sixw-q">4. 何事（什麼樣的店）</p>
+              <div>是一間<strong>二手商店</strong>，同時是社區孩子學習管理與生活的重要場所。</div>
+            </div>
+            <div class="sixw-card">
+              <p class="sixw-q">5. 如何（如何運作）</p>
+              <div>志工陪伴孩子當好店長，透過工作累積「<strong>點數存摺</strong>」，換取日用品與外地學習機會。</div>
+            </div>
+            <div class="sixw-card">
+              <p class="sixw-q">6. 為何（為什麼充滿希望）</p>
+              <div>孩子從陪伴中得到支持，在參與和學習中變得獨立，相信只要願意參與，事情就有「可能」。</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="footer-source">
+      資料來源：國民小學國語第三課《充滿希望的五味屋》教材課文、課文賞析、補充資料與加油小站內容整理。
+    </footer>
+  </div>
+
+  <api-shim></api-shim>
+  <script>
+    /* =====================================================================
+       DATA: Strictly grounded in lesson03.pdf
+       ===================================================================== */
+    const PARAGRAPHS_DATA = [
+      {
+        id: 1,
+        label: `第一自然段`,
+        meaningTag: `總說：所在地點及外觀特色`,
+        original: `走出位在花蓮的豐田車站，就能看見一間蘋果綠的日式建築。每到假日總有許多遊客慕名而來，在這間二手商店「撿寶」。其中，有不少人好奇這家店的名字——五味屋，到底背後有什麼故事呢？`,
+        highlights: [`蘋果綠的日式建築`, `撿寶`, `到底背後有什麼故事呢？`],
+        summary: `介紹五味屋位在花蓮豐田車站旁，是一間蘋果綠的日式建築二手商店；每到假日總吸引許多遊客慕名來「撿寶」，並引出大家對「五味屋」背後故事的好奇。`,
+        rhetoric: `重點賞析：運用視覺摹寫（「蘋果綠的日式建築」）、破折號帶出商店名稱，最後以「設問修辭」（疑問句）引發讀者好奇，自然銜接下文。`
+      },
+      {
+        id: 2,
+        label: `第二自然段`,
+        meaningTag: `分說一：五味屋的誕生`,
+        original: `多年前，在一群熱心人士的努力下，有間原本要被拆除的老房子，保留了下來。這間經過重整後的房子，在民國九十七年開幕了。它是一間二手商店，同時是社區孩子重要的學習場所。`,
+        highlights: [`民國九十七年開幕`, `同時`],
+        summary: `原本要被拆除的老房子，在一群熱心人士的努力下獲得保存與重整，於民國九十七年開幕，成為二手商店，同時也是社區孩子重要的學習場所。`,
+        rhetoric: `重點句型：「……同時……」為並列複句，強調五味屋兼具「二手商店」與「學習場所」兩項同等重要的價值，讓舊物品「延續生命」，展現惜物愛物的精神。`
+      },
+      {
+        id: 3,
+        label: `第三自然段`,
+        meaningTag: `分說二：五味屋的運作（一）`,
+        original: `在屋子裡，時常有大學生、老師以及志工陪伴社區的孩子，帶著他們完成一項特別的功課——學習管理這家商店，當個好店長。從整理物品、清潔店面、商品買賣以及接待客人中，體會酸、甜、苦、辣、鹹這人生五味，這也是這間店的名字——五味屋的由來。`,
+        highlights: [`學習管理這家商店，當個好店長`, `酸、甜、苦、辣、鹹這人生五味`],
+        summary: `說明在屋子裡常有大學生、老師與志工陪伴社區孩子學習管理商店、當好店長；孩子在整理、清潔、買賣與接待客人中體會酸、甜、苦、辣、鹹人生五味，這就是「五味屋」名字的由來。`,
+        rhetoric: `重點賞析：說明五味屋的命名由來與日常運作，展現大學生、老師、志工與孩子之間真摯的陪伴互動。`
+      },
+      {
+        id: 4,
+        label: `第四自然段`,
+        meaningTag: `分說二：五味屋的運作（二）`,
+        original: `五味屋的孩子可以透過工作來得到點數，而存下來的點數，除了能換取日用品，還可以取得到外地參加學習活動的機會。這本「點數存摺」，讓孩子建立了「靠自己努力獲得機會」的工作態度，也讓他們相信——有能力可以成為更好的自己。`,
+        highlights: [`除了……還……`, `點數存摺`, `靠自己努力獲得機會`],
+        summary: `五味屋的孩子透過工作累積「點數存摺」，除了換取日用品，還能取得外地學習活動的機會，進而建立「靠自己努力獲得機會」的工作態度，相信自己有能力變得更好。`,
+        rhetoric: `重點句型：「除了……還……」是遞進複句，強調到外地參加學習活動比換取日用品更不容易；「讓……也讓……」則是並列複句。`
+      },
+      {
+        id: 5,
+        label: `第五自然段`,
+        meaningTag: `分說三：五味屋的理念`,
+        original: `推動五味屋成立的顧瑜君老師曾說：「人只要願意參與，事情就有『可能』。」有了五味屋，豐田的孩子們從陪伴中得到支持，在參與和學習中變得獨立，讓未來充滿希望。`,
+        highlights: [`人只要願意參與，事情就有『可能』`, `從陪伴中得到支持`, `在參與和學習中變得獨立`],
+        summary: `引用顧瑜君老師的話，點出五味屋的核心理念：「人只要願意參與，事情就有『可能』。」豐田的孩子從陪伴中獲得支持，在參與學習中變得獨立，讓未來充滿希望。`,
+        rhetoric: `重點修辭與句型：引用顧瑜君老師名言，並包含條件複句「只要……就……」，總結五味屋牽起偏鄉孩子的手，讓他們對未來懷抱希望。`
+      }
+    ];
+
+    const MATCHING_ITEMS = [
+      {
+        key: `m1`,
+        label: `第一自然段（總說）`,
+        hint: `提到花蓮豐田車站旁的蘋果綠日式建築與遊客撿寶。`,
+        correctValue: `五味屋的所在地點及外觀特色`,
+        explanation: `第一自然段從走出花蓮豐田車站寫起，描寫蘋果綠的日式建築與假日遊客撿寶，屬於總說「五味屋的所在地點及外觀特色」。`
+      },
+      {
+        key: `m2`,
+        label: `第二自然段（分說一）`,
+        hint: `講述熱心人士保留老房子，並在民國九十七年開幕。`,
+        correctValue: `五味屋的誕生`,
+        explanation: `第二自然段交代原本要拆除的老屋如何被保留、重整並開幕成為商店與學習場所，因此屬於「五味屋的誕生」。`
+      },
+      {
+        key: `m3`,
+        label: `第三、四自然段（分說二）`,
+        hint: `描寫孩子當好店長、體會人生五味，以及使用點數存摺。`,
+        correctValue: `五味屋的運作`,
+        explanation: `第三自然段寫志工陪伴孩子學習管理商店與五味屋由來，第四自然段寫透過工作累積點數存摺換取機會，兩段合起來說明「五味屋的運作」。`
+      },
+      {
+        key: `m4`,
+        label: `第五自然段（分說三）`,
+        hint: `引用顧瑜君老師的話，說明陪伴支持與獨立希望。`,
+        correctValue: `五味屋的理念`,
+        explanation: `第五自然段透過推動者顧瑜君老師的信念，說明五味屋希望孩子從陪伴中得支持、在參與中變獨立，屬於「五味屋的理念」。`
+      }
+    ];
+
+    const MATCHING_OPTIONS = [
+      `五味屋的理念`,
+      `五味屋的所在地點及外觀特色`,
+      `五味屋的運作`,
+      `五味屋的誕生`
+    ];
+
+    /* 16 PIRLS Questions: 4 per level; Answers balanced: A=4, B=4, C=4, D=4 */
+    const QUIZ_DATA = [
+      // Level 1: 提取訊息 (B, D, A, C)
+      {
+        id: 1,
+        level: `L1`,
+        levelName: `提取訊息`,
+        question: `根據課文第一自然段，走出花蓮豐田車站後，可以看見什麼樣的建築？`,
+        options: [
+          `一間紅磚瓦蓋成的傳統三合院`,
+          `一間蘋果綠的日式建築`,
+          `一棟粉紅色的現代高樓`,
+          `一座藍色屋頂的木頭涼亭`
+        ],
+        answerIndex: 1,
+        citation: `第一自然段`,
+        explanation: `課文第一自然段明確寫道：「走出位在花蓮的豐田車站，就能看見一間蘋果綠的日式建築。」因此正確答案為 B。`
+      },
+      {
+        id: 2,
+        level: `L1`,
+        levelName: `提取訊息`,
+        question: `原本要被拆除的老房子經過重整後，是在哪一年正式開幕的？`,
+        options: [
+          `民國八十七年`,
+          `民國九十年`,
+          `民國九十五年`,
+          `民國九十七年`
+        ],
+        answerIndex: 3,
+        citation: `第二自然段`,
+        explanation: `課文第二自然段清楚記載：「這間經過重整後的房子，在民國九十七年開幕了。」因此正確答案為 D。`
+      },
+      {
+        id: 3,
+        level: `L1`,
+        levelName: `提取訊息`,
+        question: `在五味屋裡，時常有哪些人陪伴社區的孩子學習管理商店？`,
+        options: [
+          `大學生、老師以及志工`,
+          `警察、消防員以及醫生`,
+          `遊客、記者以及作家`,
+          `站長、司機以及廚師`
+        ],
+        answerIndex: 0,
+        citation: `第三自然段`,
+        explanation: `課文第三自然段提到：「在屋子裡，時常有大學生、老師以及志工陪伴社區的孩子，帶著他們完成一項特別的功課——學習管理這家商店，當個好店長。」`
+      },
+      {
+        id: 4,
+        level: `L1`,
+        levelName: `提取訊息`,
+        question: `五味屋的孩子透過工作存下來的點數，在課文中提到可以用來做什麼？`,
+        options: [
+          `購買最新款的電動遊戲機`,
+          `直接領取現金存入銀行帳戶`,
+          `換取日用品，以及取得到外地參加學習活動的機會`,
+          `免費搭乘火車環島旅行一個月`
+        ],
+        answerIndex: 2,
+        citation: `第四自然段`,
+        explanation: `課文第四自然段寫道：「存下來的點數，除了能換取日用品，還可以取得到外地參加學習活動的機會。」`
+      },
+
+      // Level 2: 推論訊息 (A, C, D, B)
+      {
+        id: 5,
+        level: `L2`,
+        levelName: `推論訊息`,
+        question: `假日總有許多遊客慕名到五味屋「撿寶」，課文中「撿寶」指的是什麼意思？`,
+        options: [
+          `在二手商店裡，用較便宜的價格買到自己需要或珍愛的物品`,
+          `在火車站附近的泥土裡挖掘古代留下來的金銀財寶`,
+          `比賽誰能最快把店裡的商品全部整理並擦拭乾淨`,
+          `把自己家裡不要的垃圾全部丟到五味屋的庭院裡`
+        ],
+        answerIndex: 0,
+        citation: `第一自然段／課文提問`,
+        explanation: `五味屋是一間二手商店，透過物品交換與買賣，他人不需要的物品可能會是自己需要或珍愛的寶貝，遊客用較便宜的價格購得想要的商品，這就是「撿寶」。`
+      },
+      {
+        id: 6,
+        level: `L2`,
+        levelName: `推論訊息`,
+        question: `這家二手商店為什麼被取名為「五味屋」？`,
+        options: [
+          `因為店裡只販賣五種不同口味的調味料和零食`,
+          `因為屋子旁邊剛好種了五棵氣味獨特的果樹`,
+          `因為孩子在管理商店與接待客人中，體會到酸、甜、苦、辣、鹹人生五味`,
+          `因為是由五位來自不同縣市的建築師共同設計建造`
+        ],
+        answerIndex: 2,
+        citation: `第三自然段`,
+        explanation: `第三自然段說明，孩子從整理物品、清潔店面、商品買賣及接待客人中，體會「酸、甜、苦、辣、鹹這人生五味」，這正是「五味屋」店名的由來。`
+      },
+      {
+        id: 7,
+        level: `L2`,
+        levelName: `推論訊息`,
+        question: `五味屋設計「點數存摺」的主要用意是什麼？`,
+        options: [
+          `為了方便遊客在店裡刷卡或累積消費紅利`,
+          `為了限制孩子每天只能在店裡工作半小時`,
+          `為了記錄熱心人士捐贈老屋建材的數量`,
+          `讓孩子建立「靠自己努力獲得機會」的工作態度，相信有能力成為更好的自己`
+        ],
+        answerIndex: 3,
+        citation: `第四自然段`,
+        explanation: `課文第四自然段點出：「這本『點數存摺』，讓孩子建立了『靠自己努力獲得機會』的工作態度，也讓他們相信——有能力可以成為更好的自己。」`
+      },
+      {
+        id: 8,
+        level: `L2`,
+        levelName: `推論訊息`,
+        question: `顧瑜君老師曾說：「人只要願意參與，事情就有『可能』。」這句話想傳達什麼道理？`,
+        options: [
+          `只要開一間商店，每個人就一定能賺大錢`,
+          `只要肯主動投入參與，就能創造改變與實現夢想的契機`,
+          `所有的事情不用自己動手做，別人自然會幫忙完成`,
+          `只有大人參與社區活動才有效，小孩子參加沒有幫助`
+        ],
+        answerIndex: 1,
+        citation: `第五自然段`,
+        explanation: `第五自然段引用顧瑜君老師的名言，指出只要「願意參與」這個條件成立，事情就有「可能」發生，鼓勵孩子透過親身參與開創無限可能。`
+      },
+
+      // Level 3: 詮釋整合 (D, B, A, C)
+      {
+        id: 9,
+        level: `L3`,
+        levelName: `詮釋整合`,
+        question: `綜合第二、三自然段，五味屋對「物品」和「孩子」分別具有什麼雙重功能？`,
+        options: [
+          `讓物品被快速丟棄；讓孩子在假日專心寫學校作業`,
+          `讓物品變成博物館展覽品；讓孩子學習木工蓋房子`,
+          `讓物品免費送給遊客；讓孩子學習如何經營網路拍賣`,
+          `透過二手買賣讓物品「延續生命」；同時提供社區孩子學習工作與陪伴的場所`
+        ],
+        answerIndex: 3,
+        citation: `第二、三自然段`,
+        explanation: `第二段指出五味屋「是一間二手商店，同時是社區孩子重要的學習場所」，讓二手物品「延續生命」、展現惜物愛物；第三段則呈現孩子在陪伴中學習當好店長的互動。`
+      },
+      {
+        id: 10,
+        level: `L3`,
+        levelName: `詮釋整合`,
+        question: `課文第四自然段使用「除了能換取日用品，還可以取得到外地參加學習活動的機會」這個句型，表達了什麼層次？`,
+        options: [
+          `換取日用品比到外地參加學習活動更難達成`,
+          `運用「遞進複句」，強調後者「到外地學習的機會」更難得且更具成長意義`,
+          `表示這兩件事對孩子而言都一樣容易，沒有任何差別`,
+          `表示孩子拿到點數後，只能從這兩項中二選一，不能同時使用`
+        ],
+        answerIndex: 1,
+        citation: `第四自然段／語句練習`,
+        explanation: `「除了……還……」是遞進複句，課文語句練習指出後句「參加學習活動」比前句「換取日用品」更為不容易，具程度推進，藉此強調努力累積點數能打開更寬廣的學習視野。`
+      },
+      {
+        id: 11,
+        level: `L3`,
+        levelName: `詮釋整合`,
+        question: `整篇課文是依照什麼樣的順序來介紹五味屋？（對應「總說—分說」結構）`,
+        options: [
+          `先介紹地點與外觀特色，再說明誕生由來、店內運作方式，最後點出經營理念`,
+          `先說明顧瑜君老師的理念，再介紹車站位置，最後才寫老屋何時開幕`,
+          `完全按照遊客一天從早上到晚上的逛街行程依序記錄`,
+          `先比較花蓮各個火車站的歷史，最後才簡略提到五味屋`
+        ],
+        answerIndex: 0,
+        citation: `第一至五自然段`,
+        explanation: `本課結構為「總說—分說」：第一段總說地點及外觀特色；第二段分說五味屋的誕生；第三、四段分說五味屋的運作；第五段分說五味屋的理念。`
+      },
+      {
+        id: 12,
+        level: `L3`,
+        levelName: `詮釋整合`,
+        question: `在擔任店長體驗「人生五味」的過程中，根據課文賞析，「苦」與「鹹」分別象徵什麼感受？`,
+        options: [
+          `「苦」代表天氣炎熱；「鹹」代表海風吹拂的味道`,
+          `「苦」代表生病吃藥；「鹹」代表流淚哭泣的味道`,
+          `「苦」代表痛苦、吃苦的感受；「鹹」代表一種無可奈何的情緒`,
+          `「苦」代表肚子飢餓；「鹹」代表買賣東西計算錯誤`
+        ],
+        answerIndex: 2,
+        citation: `第三自然段／課文賞析`,
+        explanation: `課文賞析說明人生五味：「酸」代表妒忌或令人傷心的事；「甜」代表開心愉悅；「苦」代表痛苦、吃苦的感受；「辣」代表刺激、令人震驚的情緒；「鹹」是一種無可奈何的情緒。`
+      },
+
+      // Level 4: 比較評估 (B, D, C, A)
+      {
+        id: 13,
+        level: `L4`,
+        levelName: `比較評估`,
+        question: `作者在第一自然段結尾寫道：「到底背後有什麼故事呢？」運用了「設問」修辭，這樣寫有什麼好處？`,
+        options: [
+          `因為作者自己也不知道答案，只好在書上問問讀者`,
+          `刻意用疑問句引發讀者的好奇心，自然引出下文介紹五味屋的由來`,
+          `讓文章字數變多，看起來比較像一篇長篇偵探小說`,
+          `提醒遊客在進入商店之前，必須先回答店員的問題`
+        ],
+        answerIndex: 1,
+        citation: `第一自然段／課文賞析`,
+        explanation: `課文賞析指出，第一段運用破折號帶出「五味屋」後，接著使用疑問句（設問修辭）「到底背後有什麼故事呢？」，目的就是引發讀者的好奇心，順利開啟下文。`
+      },
+      {
+        id: 14,
+        level: `L4`,
+        levelName: `比較評估`,
+        question: `為什麼本課課名要稱為「充滿希望的五味屋」，而不只是「熱鬧的二手商店」？`,
+        options: [
+          `因為這間店的木頭招牌上正好寫著「充滿希望」四個大字`,
+          `因為店裡主要販賣各種寫滿祝福卡片的二手書本`,
+          `因為假日來到這裡的遊客，都希望買到打一折的商品`,
+          `因為五味屋不只是買賣物品，更讓孩子從陪伴中得支持、在參與中變獨立，對未來懷抱希望`
+        ],
+        answerIndex: 3,
+        citation: `第五自然段／全課主旨`,
+        explanation: `從全課主旨與第五自然段可知，五味屋真正的價值在於人的陪伴與成長——孩子「從陪伴中得到支持，在參與和學習中變得獨立，讓未來充滿希望」，因此「充滿希望」最能傳達核心精神。`
+      },
+      {
+        id: 15,
+        level: `L4`,
+        levelName: `比較評估`,
+        question: `如果豐田村想持續推動「資源再生與社區營造」，比較課文中的做法，下列哪一項最符合五味屋的精神？`,
+        options: [
+          `把所有老舊房屋全部拆除，改建成豪華的連鎖百貨公司`,
+          `直接把募來的全新玩具免費發給孩子，不需任何學習與付出`,
+          `保留老屋空間並結合社區服務，引導孩子透過自己的雙手參與學習、創造價值`,
+          `禁止外地遊客與大學生進入社區，避免打擾居民日常生活`
+        ],
+        answerIndex: 2,
+        citation: `第二至五自然段／教材分析`,
+        explanation: `五味屋的精神結合了老屋保存與閒置空間再利用、大學生與志工的社區陪伴，以及引導孩子透過自己努力獲得機會，因此 C 最符合本課核心精神。`
+      },
+      {
+        id: 16,
+        level: `L4`,
+        levelName: `比較評估`,
+        question: `依照課本加油小站的「比一比字形」觀念，分辨「收穫」與「獲得」的用字差異，下列哪一項說法最正確？`,
+        options: [
+          `「穫」從「禾」部，與農作物收成、好處有關；「獲」從「犬（犭）」部，表示主動獵取或得到`,
+          `「穫」和「獲」的意思完全一模一樣，在任何詞語中都可以互相替換`,
+          `「穫」通常當動詞用，表示追捕動物；「獲」只用在農田插秧的時候`,
+          `「收穫」只能用來形容買賣二手商品，「獲得」只能用在考試分數`
+        ],
+        answerIndex: 0,
+        citation: `加油小站二／第四自然段`,
+        explanation: `本課加油小站「比一比字形」說明：「禾」表示農作物收成，泛指得到的好處（如「收穫」、「一分耕耘，一分收穫」）；「犬（犭）」表示獵取，常當動詞用，有主動取得的意思（如「獲得」、「捕獲」、「獲勝」）。`
+      }
+    ];
+
+    const MINDMAP_BRANCHES = [
+      {
+        id: `b1`,
+        badge: `總說｜第一段`,
+        title: `所在地點與外觀特色`,
+        points: [
+          `地點：花蓮縣壽豐鄉的豐田車站旁。`,
+          `外觀：一間「蘋果綠」的日式建築。`,
+          `特色：假日總有許多遊客慕名而來「撿寶」的二手商店。`,
+          `寫作技巧：以「到底背後有什麼故事呢？」設問句引發好奇。`
+        ]
+      },
+      {
+        id: `b2`,
+        badge: `分說一｜第二段`,
+        title: `五味屋的誕生與雙重身分`,
+        points: [
+          `誕生背景：一群熱心人士努力保存原本要被拆除的老房子並重整。`,
+          `開幕時間：民國九十七年（西元 2008 年）正式開幕。`,
+          `雙重定位：是一間「二手商店」，同時是社區孩子重要的「學習場所」。`,
+          `深層意義：資源再生、老屋保存、讓物品延續生命，體會惜物愛物。`
+        ]
+      },
+      {
+        id: `b3`,
+        badge: `分說二｜第三、四段`,
+        title: `商店運作與點數存摺`,
+        points: [
+          `陪伴團隊：大學生、老師以及志工陪伴社區孩子當好店長。`,
+          `工作內容：整理物品、清潔店面、商品買賣、接待客人。`,
+          `店名由來：從互動中體會酸、甜、苦、辣、鹹「人生五味」。`,
+          `點數存摺：工作累積點數，除換取日用品，還能爭取外地學習活動機會，建立「靠自己努力獲得機會」的態度。`
+        ]
+      },
+      {
+        id: `b4`,
+        badge: `分說三｜第五段`,
+        title: `核心理念與未來希望`,
+        points: [
+          `重要推手：顧瑜君老師（東華大學教授）。`,
+          `信念名言：「人只要願意參與，事情就有『可能』。」`,
+          `成長收穫：豐田的孩子從陪伴中得到支持，在參與和學習中變得獨立。`,
+          `共同願景：牽起偏鄉孩子的手，讓未來充滿希望、開創無限可能。`
+        ]
+      }
+    ];
+
+    const FIVE_FLAVORS = [
+      {
+        key: `酸`,
+        title: `「酸」味 — 妒忌或令人傷心的事`,
+        desc: `在當店長與人互動的過程中，難免會遇到不如意、委屈，或是看見別人表現很好而產生一點羨慕、傷心的時刻，這就是成長裡的「酸」味。`
+      },
+      {
+        key: `甜`,
+        title: `「甜」味 — 開心、愉悅的感受`,
+        desc: `當熱心協助客人找到喜歡的寶貝、物品順利賣出，或是透過自己的努力存下點數換到學習機會時，心裡充滿成就感，這就是最溫暖的「甜」味！`
+      },
+      {
+        key: `苦`,
+        title: `「苦」味 — 痛苦、吃苦的感受`,
+        desc: `開店前要整理大量二手物品、彎腰打掃與清潔店面，烈日或假日也要堅守崗位，學會負責任與不怕吃苦，這是磨練品格的「苦」味。`
+      },
+      {
+        key: `辣`,
+        title: `「辣」味 — 刺激、令人震驚的情緒`,
+        desc: `面對突如其來的店內狀況、勇敢向陌生遊客開口介紹商品，或第一次踏出豐田村到外地參加學習活動，都是既刺激又讓人印象深刻的「辣」味。`
+      },
+      {
+        key: `鹹`,
+        title: `「鹹」味 — 一種無可奈何的情緒`,
+        desc: `有時候用心整理了物品卻不一定立刻有人買，或遇到無法立刻解決的小挫折，學會面對生活中的無可奈何並調適心情，就是踏實的「鹹」味。`
+      }
+    ];
+
+    /* =====================================================================
+       APP STATE (Persisted via window.notebookAppApi)
+       ===================================================================== */
+    let appState = {
+      flippedCards: [],
+      exploredCards: [],
+      matchingSelections: { m1: ``, m2: ``, m3: ``, m4: `` },
+      matchingChecked: false,
+      quizAnswers: Array(16).fill(null),
+      quizFilter: `all`,
+      activeBranch: `b1`,
+      activeFlavor: `酸`
+    };
+
+    function sanitizeState(raw) {
+      if (!raw || typeof raw !== `object`) return;
+      if (Array.isArray(raw.flippedCards)) appState.flippedCards = raw.flippedCards;
+      if (Array.isArray(raw.exploredCards)) appState.exploredCards = raw.exploredCards;
+      if (raw.matchingSelections && typeof raw.matchingSelections === `object`) {
+        appState.matchingSelections = {
+          m1: raw.matchingSelections.m1 || ``,
+          m2: raw.matchingSelections.m2 || ``,
+          m3: raw.matchingSelections.m3 || ``,
+          m4: raw.matchingSelections.m4 || ``
+        };
+      }
+      if (typeof raw.matchingChecked === `boolean`) appState.matchingChecked = raw.matchingChecked;
+      if (Array.isArray(raw.quizAnswers) && raw.quizAnswers.length === 16) {
+        appState.quizAnswers = raw.quizAnswers;
+      }
+      if (typeof raw.quizFilter === `string`) appState.quizFilter = raw.quizFilter;
+      if (typeof raw.activeBranch === `string`) appState.activeBranch = raw.activeBranch;
+      if (typeof raw.activeFlavor === `string`) appState.activeFlavor = raw.activeFlavor;
+    }
+
+    async function persistState() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+          await window.notebookAppApi.setAppState(appState);
+        }
+      } catch (e) {
+        // Safe fallback inside sandbox
+      }
+    }
+
+    /* =====================================================================
+       NAVIGATION & DIRECTORY
+       ===================================================================== */
+    function toggleDirectoryPanel() {
+      const panel = document.getElementById(`directory-panel`);
+      const btn = document.getElementById(`btn-home-directory`);
+      if (!panel || !btn) return;
+      const willOpen = !panel.classList.contains(`is-open`);
+      panel.classList.toggle(`is-open`, willOpen);
+      btn.setAttribute(`aria-expanded`, willOpen ? `true` : `false`);
+      const topEl = document.getElementById(`top-directory`);
+      if (topEl) topEl.scrollIntoView({ behavior: `smooth`, block: `start` });
+    }
+
+    function closeDirectoryPanel() {
+      const panel = document.getElementById(`directory-panel`);
+      const btn = document.getElementById(`btn-home-directory`);
+      if (panel) panel.classList.remove(`is-open`);
+      if (btn) btn.setAttribute(`aria-expanded`, `false`);
+    }
+
+    /* =====================================================================
+       MODULE 1: FLIP CARDS & MEANING MATCHING
+       ===================================================================== */
+    function formatHighlightedText(text, highlights) {
+      let result = text;
+      highlights.forEach(function (phrase) {
+        result = result.split(phrase).join(`<mark class="para-highlight">${phrase}</mark>`);
+      });
+      return result;
+    }
+
+    function renderFlipCards() {
+      const container = document.getElementById(`flip-cards-container`);
+      if (!container) return;
+
+      container.innerHTML = PARAGRAPHS_DATA.map(function (p) {
+        const isFlipped = appState.flippedCards.includes(p.id);
+        const formattedOriginal = formatHighlightedText(p.original, p.highlights);
+        return `
+          <div class="flip-card-wrap">
+            <div class="flip-card ${isFlipped ? `is-flipped` : ``}" id="flip-card-${p.id}">
+              <!-- Front: Original Text -->
+              <div class="flip-face" aria-hidden="${isFlipped ? `true` : `false`}">
+                <div>
+                  <div style="display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 12px;">
+                    <span class="para-tag">${p.label}｜課文原文</span>
+                    <div class="lego-studs-bar" style="margin: 0;" aria-hidden="true">
+                      <span class="lego-stud is-apple"></span>
+                      <span class="lego-stud"></span>
+                    </div>
+                  </div>
+                  <p class="para-text">${formattedOriginal}</p>
+                </div>
+                <button type="button" class="btn-3d btn-3d-pink" onclick="toggleFlipCard(${p.id})" aria-label="翻轉${p.label}查看段落大意">
+                  翻轉看段落大意 ↻
+                </button>
+              </div>
+
+              <!-- Back: Summary & Analysis -->
+              <div class="flip-face flip-face-back" aria-hidden="${isFlipped ? `false` : `true`}">
+                <div style="display: flex; flex-direction: column; gap: 12px;">
+                  <div style="display: flex; justify-content: space-between; align-items: center; gap: 8px;">
+                    <span class="para-tag is-back">${p.label}｜${p.meaningTag}</span>
+                  </div>
+                  <div class="para-summary-box">
+                    <span class="para-summary-label">段落大意歸納</span>
+                    <div style="font-weight: 700; line-height: 1.7;">${p.summary}</div>
+                  </div>
+                  <div class="para-rhetoric-note">
+                    ${p.rhetoric}
+                  </div>
+                </div>
+                <button type="button" class="btn-3d btn-3d-grape" onclick="toggleFlipCard(${p.id})" aria-label="翻回${p.label}課文原文">
+                  翻回課文原文 ↺
+                </button>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join(``);
+
+      updateFlipProgressUI();
+    }
+
+    function toggleFlipCard(id) {
+      const idx = appState.flippedCards.indexOf(id);
+      if (idx === -1) {
+        appState.flippedCards.push(id);
+      } else {
+        appState.flippedCards.splice(idx, 1);
+      }
+      if (!appState.exploredCards.includes(id)) {
+        appState.exploredCards.push(id);
+      }
+      renderFlipCards();
+      persistState();
+    }
+
+    function flipAllCards(showBack) {
+      if (showBack) {
+        appState.flippedCards = PARAGRAPHS_DATA.map(function (p) { return p.id; });
+        appState.exploredCards = PARAGRAPHS_DATA.map(function (p) { return p.id; });
+      } else {
+        appState.flippedCards = [];
+      }
+      renderFlipCards();
+      persistState();
+    }
+
+    function updateFlipProgressUI() {
+      const count = appState.exploredCards.length;
+      const badge = document.getElementById(`flip-progress-badge`);
+      if (badge) badge.textContent = `已探索 ${count} / 5 段`;
+      const heroStat = document.getElementById(`hero-flip-stat`);
+      if (heroStat) heroStat.textContent = `${count} / 5 段`;
+    }
+
+    function renderMatching() {
+      const grid = document.getElementById(`matching-grid`);
+      if (!grid) return;
+
+      let correctCount = 0;
+      let allSelected = true;
+
+      grid.innerHTML = MATCHING_ITEMS.map(function (item) {
+        const selectedVal = appState.matchingSelections[item.key] || ``;
+        if (!selectedVal) allSelected = false;
+        const isCorrect = selectedVal === item.correctValue;
+        if (appState.matchingChecked && isCorrect) correctCount += 1;
+
+        let rowClass = ``;
+        let feedbackHtml = ``;
+        if (appState.matchingChecked) {
+          if (!selectedVal) {
+            rowClass = `is-wrong`;
+            feedbackHtml = `<div class="match-feedback is-err">尚未選擇！請從上方選單挑一個答案喔。</div>`;
+          } else if (isCorrect) {
+            rowClass = `is-correct`;
+            feedbackHtml = `<div class="match-feedback is-ok">✓ 答對了！${item.explanation}</div>`;
+          } else {
+            rowClass = `is-wrong`;
+            feedbackHtml = `<div class="match-feedback is-err">✗ 再想想看！正確應為「${item.correctValue}」。${item.explanation}</div>`;
+          }
+        }
+
+        const optionsHtml = [`<option value="">-- 請選擇意義段標題 --</option>`]
+          .concat(MATCHING_OPTIONS.map(function (opt) {
+            return `<option value="${opt}" ${selectedVal === opt ? `selected` : ``}>${opt}</option>`;
+          }))
+          .join(``);
+
+        return `
+          <div class="match-row ${rowClass}">
+            <label class="field-label" for="select-${item.key}">${item.label}</label>
+            <p class="field-hint">${item.hint}</p>
+            <select class="brick-select" id="select-${item.key}" onchange="onMatchSelectChange('${item.key}', this.value)">
+              ${optionsHtml}
+            </select>
+            ${feedbackHtml}
+          </div>
+        `;
+      }).join(``);
+
+      const banner = document.getElementById(`matching-summary-banner`);
+      if (banner) {
+        if (!appState.matchingChecked) {
+          banner.style.display = `none`;
+        } else {
+          banner.style.display = `block`;
+          if (correctCount === MATCHING_ITEMS.length) {
+            banner.className = `inline-banner is-success`;
+            banner.textContent = `太棒了！4 個意義段全部配對正確，你已經完全掌握本課「總說—分說」的文章結構！`;
+          } else if (!allSelected) {
+            banner.className = `inline-banner is-warning`;
+            banner.textContent = `還有題目尚未作答，目前答對 ${correctCount} / 4 題，請先補齊所有下拉選單後再檢查！`;
+          } else {
+            banner.className = `inline-banner is-warning`;
+            banner.textContent = `目前答對 ${correctCount} / 4 題，看看紅色提示區的課文解析，再試著調整一次吧！`;
+          }
+        }
+      }
+    }
+
+    function onMatchSelectChange(key, value) {
+      appState.matchingSelections[key] = value;
+      appState.matchingChecked = false;
+      renderMatching();
+      persistState();
+    }
+
+    function checkMatching() {
+      appState.matchingChecked = true;
+      renderMatching();
+      persistState();
+    }
+
+    function resetMatching() {
+      appState.matchingSelections = { m1: ``, m2: ``, m3: ``, m4: `` };
+      appState.matchingChecked = false;
+      renderMatching();
+      persistState();
+    }
+
+    /* =====================================================================
+       MODULE 2: PIRLS 16-QUESTION QUIZ
+       ===================================================================== */
+    function getRankInfo(score, answeredCount) {
+      if (answeredCount === 0) {
+        return {
+          title: `探險準備中`,
+          badgeText: `🏅 稱號：豐田村探險新手`,
+          desc: `開始點選題目，挑戰成為金牌小店長！`
+        };
+      }
+      if (score >= 90) {
+        return {
+          title: `五味屋金牌小店長`,
+          badgeText: `🏆 稱號：五味屋金牌小店長`,
+          desc: `太厲害了！你獲得 ${score} 分，不只讀懂課文細節，更能深度理解五味屋的陪伴與希望精神！`
+        };
+      }
+      if (score >= 75) {
+        return {
+          title: `熱血積木大偵探`,
+          badgeText: `🎖️ 稱號：熱血積木大偵探`,
+          desc: `表現優秀！你獲得 ${score} 分，對課文脈絡與推論掌握得很好，再仔細對照段落線索就能拿滿分！`
+        };
+      }
+      if (score >= 50) {
+        return {
+          title: `用心學習好夥伴`,
+          badgeText: `⭐ 稱號：用心學習好夥伴`,
+          desc: `不錯喔！你獲得 ${score} 分，已經掌握基礎訊息了，建議回到「模組一」多翻閱幾次自然段卡片！`
+        };
+      }
+      return {
+        title: `豐田村探險新手`,
+        badgeText: `🌱 稱號：豐田村探險新手`,
+        desc: `目前獲得 ${score} 分。別氣餒！顧瑜君老師說：「人只要願意參與，事情就有『可能』。」再挑戰一次吧！`
+      };
+    }
+
+    function renderQuizDashboard() {
+      let answeredCount = 0;
+      let correctCount = 0;
+      const levelCorrect = { L1: 0, L2: 0, L3: 0, L4: 0 };
+
+      QUIZ_DATA.forEach(function (q, idx) {
+        const chosen = appState.quizAnswers[idx];
+        if (chosen !== null && chosen !== undefined) {
+          answeredCount += 1;
+          if (chosen === q.answerIndex) {
+            correctCount += 1;
+            levelCorrect[q.level] += 1;
+          }
+        }
+      });
+
+      const score = Math.round((correctCount / QUIZ_DATA.length) * 100);
+      const pctDone = Math.round((answeredCount / QUIZ_DATA.length) * 100);
+      const rank = getRankInfo(score, answeredCount);
+
+      const scoreEl = document.getElementById(`quiz-score-big`);
+      if (scoreEl) {
+        scoreEl.innerHTML = `${score} 分 <span style="font-size: 1.1rem; color: var(--on-surface-variant); font-weight: 700;">（答對 ${correctCount} / ${QUIZ_DATA.length} 題）</span>`;
+      }
+      const rankEl = document.getElementById(`quiz-rank-badge`);
+      if (rankEl) rankEl.textContent = rank.badgeText;
+
+      const fillEl = document.getElementById(`quiz-progress-fill`);
+      if (fillEl) fillEl.style.width = `${pctDone}%`;
+
+      const progText = document.getElementById(`quiz-progress-text`);
+      if (progText) {
+        progText.textContent = answeredCount === 0
+          ? `尚未作答，點選下方題目開始挑戰！`
+          : `已完成作答 ${answeredCount} / 16 題（進度 ${pctDone}%）`;
+      }
+
+      [`L1`, `L2`, `L3`, `L4`].forEach(function (lv) {
+        const el = document.getElementById(`stat-${lv}`);
+        if (el) el.textContent = `${levelCorrect[lv]} / 4`;
+      });
+
+      // Update Hero summary pills too
+      const heroQuiz = document.getElementById(`hero-quiz-stat`);
+      if (heroQuiz) heroQuiz.textContent = `${score} / 100 分`;
+      const heroRank = document.getElementById(`hero-rank-stat`);
+      if (heroRank) heroRank.textContent = rank.title;
+
+      // Completion card
+      const compCard = document.getElementById(`quiz-completion-card`);
+      const compTitle = document.getElementById(`completion-title`);
+      const compDesc = document.getElementById(`completion-desc`);
+      if (compCard && compTitle && compDesc) {
+        if (answeredCount === QUIZ_DATA.length) {
+          compCard.classList.add(`is-visible`);
+          compTitle.textContent = `恭喜完成全部 16 題挑戰！獲得稱號：${rank.title}`;
+          compDesc.textContent = rank.desc;
+        } else {
+          compCard.classList.remove(`is-visible`);
+        }
+      }
+
+      // Reset inline arming if answeredCount === 0
+      const resetBtn = document.getElementById(`btn-reset-quiz`);
+      if (resetBtn && answeredCount === 0) {
+        resetBtn.dataset.armed = `false`;
+        resetBtn.textContent = `🔄 重新測驗`;
+      }
+    }
+
+    function renderQuizQuestions() {
+      const listEl = document.getElementById(`quiz-list`);
+      if (!listEl) return;
+
+      const letters = [`A`, `B`, `C`, `D`];
+      const filtered = QUIZ_DATA.filter(function (q) {
+        return appState.quizFilter === `all` || q.level === appState.quizFilter;
+      });
+
+      const noteEl = document.getElementById(`filter-count-note`);
+      if (noteEl) {
+        noteEl.textContent = `目前顯示 ${filtered.length} 題`;
+      }
+
+      listEl.innerHTML = filtered.map(function (q) {
+        const qIndex = q.id - 1;
+        const chosen = appState.quizAnswers[qIndex];
+        const isAnswered = chosen !== null && chosen !== undefined;
+        const isCorrect = isAnswered && chosen === q.answerIndex;
+
+        let cardStatusClass = ``;
+        if (isAnswered) {
+          cardStatusClass = isCorrect ? `is-answered-ok` : `is-answered-err`;
+        }
+
+        const optionsHtml = q.options.map(function (optText, optIdx) {
+          let btnClass = ``;
+          if (isAnswered) {
+            if (optIdx === q.answerIndex) {
+              btnClass = `is-correct-choice`;
+            } else if (optIdx === chosen) {
+              btnClass = `is-wrong-choice`;
+            }
+          }
+          return `
+            <button type="button"
+              class="option-btn ${btnClass}"
+              ${isAnswered ? `disabled` : ``}
+              onclick="selectQuizOption(${qIndex}, ${optIdx})">
+              <span class="option-letter">${letters[optIdx]}</span>
+              <span>${optText}</span>
+            </button>
+          `;
+        }).join(``);
+
+        const explanationHtml = isAnswered ? `
+          <div class="explanation-box ${isCorrect ? `` : `is-err`}">
+            <div class="explanation-head">
+              <span>${isCorrect ? `✓ 太棒了，答對囉！` : `✗ 這題答錯了，正確答案是 (${letters[q.answerIndex]})`}</span>
+              <span class="citation-pill">出處：${q.citation}</span>
+            </div>
+            <div>${q.explanation}</div>
+          </div>
+        ` : ``;
+
+        return `
+          <article class="question-card ${cardStatusClass}" id="quiz-q-${q.id}">
+            <div class="question-meta">
+              <span class="pirls-badge ${q.level}">第 ${q.id} 題｜${q.levelName}</span>
+              ${isAnswered ? `<span class="citation-pill">${isCorrect ? `得分 +6.25` : `已作答`}</span>` : `<span style="font-size: 0.9rem; font-weight: 700; color: var(--on-surface-variant);">請點選一個答案</span>`}
+            </div>
+            <h3 class="q-title">${q.question}</h3>
+            <div class="options-grid">
+              ${optionsHtml}
+            </div>
+            ${explanationHtml}
+          </article>
+        `;
+      }).join(``);
+    }
+
+    function selectQuizOption(qIndex, optIdx) {
+      if (appState.quizAnswers[qIndex] !== null && appState.quizAnswers[qIndex] !== undefined) {
+        return;
+      }
+      appState.quizAnswers[qIndex] = optIdx;
+      renderQuizDashboard();
+      renderQuizQuestions();
+      persistState();
+    }
+
+    function setQuizFilter(filter) {
+      appState.quizFilter = filter;
+      [`all`, `L1`, `L2`, `L3`, `L4`].forEach(function (key) {
+        const btn = document.getElementById(`filter-${key}`);
+        if (btn) btn.classList.toggle(`is-active`, key === filter);
+      });
+      renderQuizQuestions();
+      persistState();
+    }
+
+    function handleResetQuizClick(btn) {
+      const hasProgress = appState.quizAnswers.some(function (v) { return v !== null && v !== undefined; });
+      const allDone = appState.quizAnswers.every(function (v) { return v !== null && v !== undefined; });
+      if (!hasProgress || allDone) {
+        resetQuizDirect();
+        return;
+      }
+      if (btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.textContent = `再點一次確定重置`;
+        return;
+      }
+      btn.dataset.armed = `false`;
+      btn.textContent = `🔄 重新測驗`;
+      resetQuizDirect();
+    }
+
+    function resetQuizDirect() {
+      appState.quizAnswers = Array(16).fill(null);
+      const resetBtn = document.getElementById(`btn-reset-quiz`);
+      if (resetBtn) {
+        resetBtn.dataset.armed = `false`;
+        resetBtn.textContent = `🔄 重新測驗`;
+      }
+      renderQuizDashboard();
+      renderQuizQuestions();
+      persistState();
+    }
+
+    /* =====================================================================
+       MODULE 3: MINDMAP & FIVE FLAVORS
+       ===================================================================== */
+    function renderMindmap() {
+      const branchesEl = document.getElementById(`mindmap-branches`);
+      const detailEl = document.getElementById(`mindmap-detail`);
+      if (!branchesEl || !detailEl) return;
+
+      branchesEl.innerHTML = MINDMAP_BRANCHES.map(function (b) {
+        const isActive = b.id === appState.activeBranch;
+        return `
+          <button type="button" class="branch-btn ${isActive ? `is-active` : ``}" onclick="selectMindmapBranch('${b.id}')">
+            <span class="para-tag ${isActive ? `` : `is-back`}">${b.badge}</span>
+            <strong style="font-size: 1.15rem; margin-top: 4px;">${b.title}</strong>
+          </button>
+        `;
+      }).join(``);
+
+      const current = MINDMAP_BRANCHES.find(function (b) { return b.id === appState.activeBranch; }) || MINDMAP_BRANCHES[0];
+      detailEl.innerHTML = `
+        <div style="font-weight: 900; font-size: 1.2rem; color: var(--positive-dark); margin-bottom: 8px;">
+          ${current.badge}：${current.title}
+        </div>
+        <ul style="margin: 0; padding-left: 1.4rem; display: grid; gap: 6px;">
+          ${current.points.map(function (pt) { return `<li>${pt}</li>`; }).join(``)}
+        </ul>
+      `;
+    }
+
+    function selectMindmapBranch(id) {
+      appState.activeBranch = id;
+      renderMindmap();
+      persistState();
+    }
+
+    function renderFlavors() {
+      const btnsEl = document.getElementById(`flavor-buttons`);
+      const outEl = document.getElementById(`flavor-output`);
+      if (!btnsEl || !outEl) return;
+
+      btnsEl.innerHTML = FIVE_FLAVORS.map(function (f) {
+        const isActive = f.key === appState.activeFlavor;
+        return `
+          <button type="button" class="flavor-btn ${isActive ? `is-active` : ``}" onclick="selectFlavor('${f.key}')">
+            ${f.key}
+          </button>
+        `;
+      }).join(``);
+
+      const current = FIVE_FLAVORS.find(function (f) { return f.key === appState.activeFlavor; }) || FIVE_FLAVORS[0];
+      outEl.innerHTML = `
+        <div style="font-size: 1.25rem; font-weight: 900; color: var(--secondary); margin-bottom: 6px;">
+          ${current.title}
+        </div>
+        <p style="margin: 0; line-height: 1.75;">${current.desc}</p>
+      `;
+    }
+
+    function selectFlavor(key) {
+      appState.activeFlavor = key;
+      renderFlavors();
+      persistState();
+    }
+
+    /* =====================================================================
+       INITIALIZATION
+       ===================================================================== */
+    async function initApp() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+          const saved = await window.notebookAppApi.getAppState();
+          sanitizeState(saved);
+        }
+      } catch (e) {
+        // Proceed with defaults
+      }
+
+      renderFlipCards();
+      renderMatching();
+      setQuizFilter(appState.quizFilter || `all`);
+      renderQuizDashboard();
+      renderMindmap();
+      renderFlavors();
+
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+          window.notebookAppApi.notifyAppReady();
+        }
+      } catch (e) {
+        // Ignore outside host
+      }
+    }
+
+    document.addEventListener(`DOMContentLoaded`, initApp);
+  </script>
+</body>
+</html>

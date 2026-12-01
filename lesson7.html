@@ -1,0 +1,2731 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="tool">
+  <meta name="design-style" content="canopy">
+  <title>第七課 到此「藝」遊 — 小小觀察家互動學習寶典</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@500;600&family=Literata:opsz,wght@7..72,600;7..72,700&family=Noto+Sans+TC:wght@400;500;700;900&family=Nunito+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* 1. Canopy warm eye-friendly picture-book surfaces */
+      --background: #faf6ef;
+      --surface-container-low: #f0eae0;
+      --surface-container: #e8e0d2;
+      --surface-container-high: #ddd3c2;
+      --surface-card-white: #fffdf8;
+
+      /* Ink */
+      --on-surface: #2a302b;
+      --on-surface-variant: #4a524b;
+
+      /* Lines */
+      --outline: #737872;
+      --outline-variant: #cbc5b8;
+
+      /* Accents */
+      --primary: #366948;
+      --primary-deep: #254b32;
+      --on-primary: #ffffff;
+      --primary-container: #d8efe0;
+      --on-primary-container: #1f4d30;
+
+      --secondary: #5c635c;
+      --tertiary: #8f5822;
+      --tertiary-deep: #6b3f13;
+      --tertiary-container: #f2d4a7;
+      --on-tertiary-container: #5c3309;
+
+      /* 2. Warm LEGO Brick & Yilan Brick-Red Accents (eye-friendly saturation) */
+      --brick-red: #b84a39;
+      --brick-red-deep: #8c3123;
+      --brick-red-soft: #fae5e1;
+      --brick-yellow: #e5a935;
+      --brick-yellow-deep: #b88116;
+      --brick-yellow-soft: #fdf2d6;
+      --brick-blue: #3f6e8a;
+      --brick-blue-deep: #294e64;
+      --brick-blue-soft: #dfeef6;
+      --lego-skin: #f5c84c;
+      --lego-skin-shade: #d9a726;
+      --lego-skin-highlight: #fde38c;
+      --lego-hair: #4a3525;
+
+      /* Semantic */
+      --positive: #2d6a45;
+      --positive-bg: #dff2e6;
+      --warning: #9e6218;
+      --warning-bg: #fbf0da;
+      --error: #b83230;
+      --error-bg: #fce6e5;
+      --on-error: #ffffff;
+
+      /* Data series */
+      --data-1: #366948;
+      --data-2: #8f5822;
+      --data-3: #b84a39;
+      --data-4: #3f6e8a;
+      --data-context: #b5b0a3;
+
+      /* Focus */
+      --focus: #366948;
+      --focus-glow: 0 0 0 4px rgb(54 105 72 / 0.22);
+
+      /* Fonts */
+      --font-headline: 'Noto Sans TC', 'Literata', sans-serif;
+      --font-body: 'Noto Sans TC', 'Nunito Sans', sans-serif;
+      --font-label: 'Geist Mono', 'Noto Sans TC', monospace;
+
+      /* Type scale (Focused Tool + generous readability for tablet/PC) */
+      --display-size: clamp(1.75rem, 1.35rem + 1.5vw, 2.45rem);
+      --headline-size: clamp(1.3rem, 1.1rem + 0.65vw, 1.65rem);
+      --subhead-size: clamp(1.1rem, 1rem + 0.35vw, 1.28rem);
+      --body-size: clamp(1.02rem, 0.98rem + 0.2vw, 1.125rem);
+      --label-size: 0.8125rem;
+
+      /* Shape */
+      --rounded: 0.75rem;
+      --rounded-lg: 1.15rem;
+      --rounded-full: 9999px;
+
+      /* Spacing scale */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.25rem;
+      --space-2xl: 3.25rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 400ms;
+
+      /* 3D Brick & Picture-Book Elevation */
+      --shadow-card: 0 4px 0 var(--outline-variant), 0 8px 20px rgb(42 48 43 / 0.06);
+      --shadow-brick-green: 0 5px 0 var(--primary-deep), 0 8px 16px rgb(37 75 50 / 0.16);
+      --shadow-brick-ochre: 0 5px 0 var(--tertiary-deep), 0 8px 16px rgb(107 63 19 / 0.16);
+      --shadow-brick-red: 0 5px 0 var(--brick-red-deep), 0 8px 16px rgb(140 49 35 / 0.16);
+      --shadow-brick-blue: 0 5px 0 var(--brick-blue-deep), 0 8px 16px rgb(41 78 100 / 0.16);
+      --shadow-brick-neutral: 0 4px 0 var(--outline-variant), 0 4px 10px rgb(42 48 43 / 0.06);
+      --border-soft: 2px solid var(--outline-variant);
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      font-size: inherit;
+    }
+
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+      box-shadow: var(--focus-glow);
+    }
+
+    .page-grid {
+      display: grid;
+      gap: var(--space-lg);
+      padding: var(--space-md) var(--space-lg) var(--space-2xl);
+      max-width: 1180px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Top Bar with Prominent Left Home Button */
+    .top-utility-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      margin-bottom: var(--space-md);
+    }
+
+    .btn-home-3d {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-sm);
+      padding: 0.75rem 1.35rem;
+      min-height: 50px;
+      border-radius: var(--rounded);
+      border: 2px solid var(--brick-red-deep);
+      background: linear-gradient(180deg, var(--brick-red) 0%, var(--brick-red-deep) 100%);
+      color: var(--on-primary);
+      font-weight: 800;
+      font-size: 1.08rem;
+      cursor: pointer;
+      box-shadow: var(--shadow-brick-red);
+      transition: transform var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out), filter var(--dur-micro) var(--ease-out);
+      position: relative;
+    }
+    .btn-home-3d:hover {
+      transform: translateY(-2px);
+      filter: brightness(1.06);
+    }
+    .btn-home-3d:active {
+      transform: translateY(3px);
+      box-shadow: 0 2px 0 var(--brick-red-deep);
+    }
+
+    /* LEGO Stud Bar */
+    .progress-pill-strip {
+      display: inline-flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      background: var(--surface-container-low);
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded);
+      border: var(--border-soft);
+      box-shadow: var(--shadow-brick-neutral);
+    }
+    .stud-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      padding: 0.25rem 0.65rem;
+      border-radius: var(--rounded-full);
+      background: var(--surface-card-white);
+      color: var(--on-surface);
+      border: 1px solid var(--outline-variant);
+    }
+    .stud-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: var(--rounded-full);
+      background: var(--brick-yellow);
+      box-shadow: inset 0 -2px 0 var(--brick-yellow-deep);
+      display: inline-block;
+      flex-shrink: 0;
+    }
+    .stud-dot.is-done {
+      background: var(--positive);
+      box-shadow: inset 0 -2px 0 var(--primary-deep);
+    }
+
+    /* Inline Course Directory Drawer (when clicking 返回課程目錄) */
+    .directory-drawer {
+      background: var(--surface-card-white);
+      border: 2px solid var(--brick-red);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      box-shadow: var(--shadow-card);
+      margin-bottom: var(--space-md);
+      display: none;
+    }
+    .directory-drawer.is-open {
+      display: block;
+      animation: brickDropIn var(--dur-short) var(--ease-out);
+    }
+    .directory-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      flex-wrap: wrap;
+      margin-bottom: var(--space-md);
+    }
+    .directory-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .dir-item {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      border: 2px solid var(--outline-variant);
+      position: relative;
+    }
+    .dir-item.is-current {
+      background: var(--primary-container);
+      border-color: var(--primary);
+      color: var(--on-primary-container);
+    }
+    .dir-kicker {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--tertiary);
+      margin-bottom: var(--space-xs);
+      display: block;
+    }
+    .dir-item.is-current .dir-kicker {
+      color: var(--on-primary-container);
+    }
+
+    /* Hero Banner */
+    .hero-card {
+      background: linear-gradient(135deg, var(--surface-container-low) 0%, var(--brick-yellow-soft) 100%);
+      border-radius: var(--rounded-lg);
+      border: 2px solid var(--outline-variant);
+      box-shadow: var(--shadow-card);
+      padding: var(--space-lg) var(--space-xl);
+      display: grid;
+      grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero-lego-studs {
+      display: flex;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-sm);
+    }
+    .lego-stud-cap {
+      width: 24px;
+      height: 10px;
+      border-radius: 4px 4px 0 0;
+      background: var(--brick-yellow);
+      box-shadow: inset 0 -2px 0 var(--brick-yellow-deep);
+    }
+    .lego-stud-cap.red {
+      background: var(--brick-red);
+      box-shadow: inset 0 -2px 0 var(--brick-red-deep);
+    }
+    .lego-stud-cap.green {
+      background: var(--primary);
+      box-shadow: inset 0 -2px 0 var(--primary-deep);
+    }
+    .hero-kicker {
+      display: inline-block;
+      background: var(--tertiary-container);
+      color: var(--on-tertiary-container);
+      font-weight: 800;
+      font-size: 0.9rem;
+      padding: 0.25rem 0.85rem;
+      border-radius: var(--rounded-full);
+      border: 1px solid var(--tertiary);
+      margin-bottom: var(--space-sm);
+    }
+    .hero-title {
+      font-family: var(--font-headline);
+      font-size: var(--display-size);
+      font-weight: 900;
+      line-height: 1.2;
+      margin: 0 0 var(--space-sm) 0;
+      color: var(--on-surface);
+    }
+    .hero-title span {
+      color: var(--brick-red);
+    }
+    .hero-subtitle {
+      margin: 0 0 var(--space-md) 0;
+      color: var(--on-surface-variant);
+      max-width: 58ch;
+      font-size: 1.06rem;
+    }
+    .hero-meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+    .meta-chip {
+      background: var(--surface-card-white);
+      border: 1.5px solid var(--outline-variant);
+      padding: 0.3rem 0.75rem;
+      border-radius: var(--rounded);
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--on-surface);
+    }
+    .hero-illustration {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+    .hero-svg {
+      width: 100%;
+      max-width: 340px;
+      height: auto;
+      filter: drop-shadow(0 8px 12px rgb(42 48 43 / 0.14));
+    }
+
+    /* Top Navigation Tabs (3D Brick Tabs) */
+    .module-tabs-nav {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-md);
+      margin-top: var(--space-xs);
+    }
+    .tab-btn-3d {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      min-height: 62px;
+      padding: var(--space-md) var(--space-md);
+      border-radius: var(--rounded);
+      border: 2px solid var(--outline-variant);
+      background: var(--surface-card-white);
+      color: var(--on-surface);
+      font-weight: 800;
+      font-size: 1.05rem;
+      cursor: pointer;
+      text-align: left;
+      box-shadow: var(--shadow-brick-neutral);
+      transition: transform var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out), background-color var(--dur-short) var(--ease-out);
+      position: relative;
+    }
+    .tab-btn-3d:hover {
+      transform: translateY(-2px);
+      background: var(--surface-container-low);
+    }
+    .tab-btn-3d:active {
+      transform: translateY(2px);
+      box-shadow: 0 1px 0 var(--outline-variant);
+    }
+    .tab-btn-3d.is-active {
+      background: var(--primary);
+      border-color: var(--primary-deep);
+      color: var(--on-primary);
+      box-shadow: var(--shadow-brick-green);
+      transform: translateY(-1px);
+    }
+    .tab-btn-3d.is-active:active {
+      transform: translateY(3px);
+      box-shadow: 0 2px 0 var(--primary-deep);
+    }
+    .tab-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 32px;
+      height: 32px;
+      border-radius: var(--rounded-full);
+      background: var(--brick-yellow);
+      color: var(--on-surface);
+      font-weight: 900;
+      font-size: 0.95rem;
+      flex-shrink: 0;
+      box-shadow: inset 0 -2px 0 var(--brick-yellow-deep);
+    }
+    .tab-btn-3d.is-active .tab-num {
+      background: var(--brick-yellow-soft);
+      color: var(--primary-deep);
+    }
+
+    /* Module Panels */
+    .module-panel {
+      display: none;
+    }
+    .module-panel.is-active {
+      display: grid;
+      gap: var(--space-xl);
+      animation: brickDropIn var(--dur-short) var(--ease-out);
+    }
+
+    @keyframes brickDropIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Section Header */
+    .section-card {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      border: var(--border-soft);
+      padding: var(--space-lg);
+      box-shadow: var(--shadow-card);
+    }
+    .section-head-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      margin-bottom: var(--space-lg);
+    }
+    .section-title-group {
+      display: flex;
+      align-items: center;
+      gap: var(--space-md);
+    }
+    .section-title {
+      font-family: var(--font-headline);
+      font-size: var(--headline-size);
+      font-weight: 900;
+      margin: 0;
+      color: var(--on-surface);
+    }
+    .section-desc {
+      margin: var(--space-xs) 0 0 0;
+      color: var(--on-surface-variant);
+      font-size: 0.98rem;
+    }
+
+    /* Tactile 3D Action Buttons */
+    .btn-3d {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      min-height: 46px;
+      padding: 0.6rem 1.25rem;
+      border-radius: var(--rounded);
+      border: 2px solid transparent;
+      font-weight: 800;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: transform var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out), filter var(--dur-micro) var(--ease-out);
+    }
+    .btn-3d:hover { transform: translateY(-2px); filter: brightness(1.04); }
+    .btn-3d:active { transform: translateY(3px); }
+
+    .btn-3d.primary {
+      background: var(--primary);
+      border-color: var(--primary-deep);
+      color: var(--on-primary);
+      box-shadow: var(--shadow-brick-green);
+    }
+    .btn-3d.primary:active { box-shadow: 0 2px 0 var(--primary-deep); }
+
+    .btn-3d.ochre {
+      background: var(--tertiary);
+      border-color: var(--tertiary-deep);
+      color: var(--on-primary);
+      box-shadow: var(--shadow-brick-ochre);
+    }
+    .btn-3d.ochre:active { box-shadow: 0 2px 0 var(--tertiary-deep); }
+
+    .btn-3d.secondary {
+      background: var(--surface-card-white);
+      border-color: var(--outline-variant);
+      color: var(--on-surface);
+      box-shadow: var(--shadow-brick-neutral);
+    }
+    .btn-3d.secondary:active { box-shadow: 0 1px 0 var(--outline-variant); }
+
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+
+    /* Module 1: Paragraph Flip / Expand Cards */
+    .para-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+    .para-card {
+      background: var(--surface-card-white);
+      border-radius: var(--rounded-lg);
+      border: 2px solid var(--outline-variant);
+      box-shadow: var(--shadow-card);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: var(--space-md);
+      cursor: pointer;
+      text-align: left;
+      transition: transform var(--dur-short) var(--ease-out), border-color var(--dur-short) var(--ease-out), background-color var(--dur-short) var(--ease-out);
+      position: relative;
+    }
+    .para-card:hover {
+      transform: translateY(-3px);
+      border-color: var(--primary);
+    }
+    .para-card.is-flipped {
+      background: var(--primary-container);
+      border-color: var(--primary);
+    }
+    .para-card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      flex-wrap: wrap;
+    }
+    .para-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 0.28rem 0.8rem;
+      border-radius: var(--rounded-full);
+      background: var(--brick-yellow-soft);
+      color: var(--on-surface);
+      border: 1.5px solid var(--brick-yellow-deep);
+      font-weight: 800;
+      font-size: 0.9rem;
+    }
+    .para-card.is-flipped .para-badge {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary-deep);
+    }
+    .para-spot-tag {
+      font-family: var(--font-label);
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--brick-red);
+      background: var(--brick-red-soft);
+      padding: 0.2rem 0.65rem;
+      border-radius: var(--rounded);
+    }
+    .para-quote {
+      background: var(--surface-container-low);
+      border-left: 4px solid var(--tertiary);
+      padding: var(--space-sm) var(--space-md);
+      border-radius: 0 var(--rounded) var(--rounded) 0;
+      font-size: 1rem;
+      color: var(--on-surface);
+      margin: 0;
+    }
+    .para-front-prompt {
+      color: var(--primary-deep);
+      font-weight: 700;
+      font-size: 0.95rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      padding-top: var(--space-xs);
+      border-top: 1px dashed var(--outline-variant);
+    }
+    .para-back-content {
+      display: none;
+      flex-direction: column;
+      gap: var(--space-sm);
+      background: var(--surface-card-white);
+      padding: var(--space-md);
+      border-radius: var(--rounded);
+      border: 1.5px solid var(--primary);
+    }
+    .para-card.is-flipped .para-back-content {
+      display: flex;
+      animation: brickDropIn var(--dur-short) var(--ease-out);
+    }
+    .para-card.is-flipped .para-front-hint {
+      display: none;
+    }
+    .para-gist-label {
+      display: inline-block;
+      font-size: 0.85rem;
+      font-weight: 800;
+      color: var(--primary-deep);
+      background: var(--primary-container);
+      padding: 0.15rem 0.6rem;
+      border-radius: var(--rounded-full);
+      margin-bottom: 4px;
+    }
+    .para-gist-text {
+      margin: 0;
+      font-weight: 800;
+      font-size: 1.08rem;
+      color: var(--on-surface);
+    }
+    .para-notes {
+      margin: 0;
+      font-size: 0.95rem;
+      color: var(--on-surface-variant);
+    }
+    .para-part-pill {
+      display: inline-block;
+      align-self: flex-start;
+      font-size: 0.85rem;
+      font-weight: 700;
+      background: var(--tertiary-container);
+      color: var(--on-tertiary-container);
+      padding: 0.2rem 0.65rem;
+      border-radius: var(--rounded-full);
+    }
+
+    /* Module 1: Structure Matching Game */
+    .structure-list {
+      display: grid;
+      gap: var(--space-md);
+    }
+    .match-row {
+      background: var(--surface-card-white);
+      border: 2px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      padding: var(--space-md) var(--space-lg);
+      display: grid;
+      grid-template-columns: minmax(0, 1.5fr) minmax(220px, 1fr);
+      gap: var(--space-md);
+      align-items: end;
+    }
+    .match-row.is-correct {
+      border-color: var(--positive);
+      background: var(--positive-bg);
+    }
+    .match-row.is-wrong {
+      border-color: var(--error);
+      background: var(--error-bg);
+    }
+    .match-info strong {
+      display: block;
+      font-size: 1.05rem;
+      margin-bottom: 4px;
+    }
+    .match-info p {
+      margin: 0;
+      font-size: 0.95rem;
+      color: var(--on-surface-variant);
+    }
+    .select-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .select-label {
+      font-size: 0.85rem;
+      font-weight: 800;
+      color: var(--on-surface-variant);
+    }
+    .brick-select {
+      width: 100%;
+      min-height: 46px;
+      padding: 0.5rem 2.2rem 0.5rem 0.85rem;
+      border-radius: var(--rounded);
+      border: 2px solid var(--outline);
+      background-color: var(--surface-card-white);
+      color: var(--on-surface);
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .match-feedback {
+      grid-column: 1 / -1;
+      font-size: 0.95rem;
+      font-weight: 700;
+      padding-top: var(--space-xs);
+      display: none;
+    }
+    .match-row.is-correct .match-feedback,
+    .match-row.is-wrong .match-feedback {
+      display: block;
+    }
+    .match-row.is-correct .match-feedback { color: var(--positive); }
+    .match-row.is-wrong .match-feedback { color: var(--error); }
+
+    .structure-result-banner {
+      margin-top: var(--space-md);
+      padding: var(--space-md) var(--space-lg);
+      border-radius: var(--rounded);
+      border: 2px solid var(--primary);
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      font-weight: 700;
+      display: none;
+    }
+    .structure-result-banner.is-visible {
+      display: block;
+      animation: brickDropIn var(--dur-short) var(--ease-out);
+    }
+
+    /* Module 2: PIRLS Quiz */
+    .pirls-filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+    .filter-chip {
+      min-height: 44px;
+      padding: 0.45rem 1rem;
+      border-radius: var(--rounded-full);
+      border: 2px solid var(--outline-variant);
+      background: var(--surface-card-white);
+      color: var(--on-surface);
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform var(--dur-micro) var(--ease-out), background-color var(--dur-micro) var(--ease-out);
+    }
+    .filter-chip:hover { transform: translateY(-1px); }
+    .filter-chip.is-active {
+      background: var(--brick-blue);
+      border-color: var(--brick-blue-deep);
+      color: var(--on-primary);
+    }
+
+    .quiz-live-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      background: var(--surface-card-white);
+      border: 2px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      padding: var(--space-md) var(--space-lg);
+      margin-bottom: var(--space-lg);
+    }
+    .progress-track {
+      flex: 1 1 220px;
+      height: 16px;
+      background: var(--surface-container-high);
+      border-radius: var(--rounded-full);
+      overflow: hidden;
+      border: 1.5px solid var(--outline-variant);
+    }
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--primary) 0%, var(--brick-yellow) 100%);
+      border-radius: var(--rounded-full);
+      transition: width var(--dur-long) var(--ease-out);
+    }
+
+    .quiz-list {
+      display: grid;
+      gap: var(--space-lg);
+    }
+    .quiz-card {
+      background: var(--surface-card-white);
+      border: 2px solid var(--outline-variant);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      box-shadow: var(--shadow-card);
+    }
+    .quiz-card.is-hidden { display: none; }
+    .quiz-q-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-sm);
+    }
+    .quiz-num-badge {
+      background: var(--on-surface);
+      color: var(--on-primary);
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: 0.88rem;
+      padding: 0.2rem 0.65rem;
+      border-radius: var(--rounded);
+    }
+    .pirls-level-tag {
+      font-size: 0.86rem;
+      font-weight: 800;
+      padding: 0.2rem 0.75rem;
+      border-radius: var(--rounded-full);
+    }
+    .level-1 { background: var(--primary-container); color: var(--on-primary-container); }
+    .level-2 { background: var(--brick-blue-soft); color: var(--brick-blue-deep); }
+    .level-3 { background: var(--brick-yellow-soft); color: var(--on-tertiary-container); }
+    .level-4 { background: var(--brick-red-soft); color: var(--brick-red-deep); }
+
+    .quiz-q-text {
+      font-size: 1.15rem;
+      font-weight: 800;
+      margin: 0 0 var(--space-md) 0;
+      color: var(--on-surface);
+    }
+    .options-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+      gap: var(--space-sm);
+    }
+    .option-btn {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-sm);
+      min-height: 52px;
+      padding: 0.75rem 1rem;
+      border-radius: var(--rounded);
+      border: 2px solid var(--outline-variant);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      font-weight: 700;
+      text-align: left;
+      cursor: pointer;
+      box-shadow: 0 3px 0 var(--outline-variant);
+      transition: transform var(--dur-micro) var(--ease-out), background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .option-btn:hover:not(:disabled) {
+      transform: translateY(-2px);
+      background: var(--brick-yellow-soft);
+      border-color: var(--brick-yellow-deep);
+    }
+    .option-btn:active:not(:disabled) {
+      transform: translateY(2px);
+      box-shadow: 0 1px 0 var(--outline-variant);
+    }
+    .option-btn:disabled { cursor: default; }
+    .option-letter {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 28px;
+      height: 28px;
+      border-radius: var(--rounded-full);
+      background: var(--surface-card-white);
+      border: 1.5px solid var(--outline);
+      font-family: var(--font-label);
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+    .option-btn.is-correct {
+      background: var(--positive-bg);
+      border-color: var(--positive);
+      color: var(--on-primary-container);
+      box-shadow: 0 3px 0 var(--positive);
+    }
+    .option-btn.is-correct .option-letter {
+      background: var(--positive);
+      color: var(--on-primary);
+      border-color: var(--positive);
+    }
+    .option-btn.is-wrong {
+      background: var(--error-bg);
+      border-color: var(--error);
+      color: var(--error);
+      box-shadow: 0 3px 0 var(--error);
+    }
+    .option-btn.is-wrong .option-letter {
+      background: var(--error);
+      color: var(--on-error);
+      border-color: var(--error);
+    }
+
+    .quiz-explanation {
+      margin-top: var(--space-md);
+      padding: var(--space-md);
+      border-radius: var(--rounded);
+      border-left: 5px solid var(--primary);
+      background: var(--surface-container-low);
+      display: none;
+    }
+    .quiz-explanation.is-visible {
+      display: block;
+      animation: brickDropIn var(--dur-short) var(--ease-out);
+    }
+    .quiz-explanation.is-wrong-exp {
+      border-left-color: var(--error);
+    }
+    .exp-status {
+      font-weight: 900;
+      margin-bottom: 4px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .exp-source-badge {
+      font-size: 0.85rem;
+      font-weight: 800;
+      background: var(--tertiary-container);
+      color: var(--on-tertiary-container);
+      padding: 0.15rem 0.65rem;
+      border-radius: var(--rounded-full);
+    }
+
+    /* Bottom Score Summary Card */
+    .score-summary-card {
+      background: linear-gradient(135deg, var(--surface-card-white) 0%, var(--primary-container) 100%);
+      border: 3px solid var(--primary);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-xl);
+      box-shadow: var(--shadow-card);
+      display: grid;
+      grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: center;
+    }
+    .score-big-num {
+      font-family: var(--font-label);
+      font-size: clamp(2.4rem, 2rem + 1.5vw, 3.3rem);
+      font-weight: 900;
+      color: var(--primary-deep);
+      line-height: 1.1;
+      margin: var(--space-xs) 0;
+    }
+    .rank-badge-box {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-sm);
+      background: var(--brick-yellow-soft);
+      border: 2px solid var(--brick-yellow-deep);
+      padding: 0.45rem 1rem;
+      border-radius: var(--rounded-full);
+      font-weight: 900;
+      color: var(--on-surface);
+      margin-bottom: var(--space-sm);
+    }
+    .pirls-breakdown {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-sm);
+      margin: var(--space-md) 0;
+    }
+    .breakdown-tile {
+      background: var(--surface-card-white);
+      border: 1.5px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      font-size: 0.92rem;
+      font-weight: 700;
+    }
+
+    /* Module 3: Mind Map & Text Analysis */
+    .mindmap-root-banner {
+      background: linear-gradient(135deg, var(--brick-red) 0%, var(--brick-red-deep) 100%);
+      color: var(--on-primary);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg) var(--space-xl);
+      box-shadow: var(--shadow-brick-red);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+    .mindmap-tree-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(270px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+    .mindmap-branch {
+      background: var(--surface-card-white);
+      border: 2px solid var(--outline-variant);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      box-shadow: var(--shadow-card);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .branch-head {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      padding-bottom: var(--space-sm);
+      border-bottom: 2px solid var(--surface-container);
+    }
+    .branch-icon-block {
+      width: 40px;
+      height: 40px;
+      border-radius: var(--rounded);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.25rem;
+      font-weight: 900;
+      color: var(--on-primary);
+      flex-shrink: 0;
+    }
+    .branch-icon-block.green { background: var(--primary); }
+    .branch-icon-block.ochre { background: var(--tertiary); }
+    .branch-icon-block.blue { background: var(--brick-blue); }
+    .branch-icon-block.red { background: var(--brick-red); }
+
+    .branch-list {
+      margin: 0;
+      padding-left: 1.2rem;
+      display: grid;
+      gap: var(--space-xs);
+    }
+
+    /* Spatial Route Staircase */
+    .route-staircase {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .route-step {
+      background: var(--surface-card-white);
+      border: 2px solid var(--outline-variant);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      box-shadow: var(--shadow-brick-neutral);
+      cursor: pointer;
+      text-align: left;
+      transition: transform var(--dur-short) var(--ease-out), border-color var(--dur-short) var(--ease-out), background-color var(--dur-short) var(--ease-out);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .route-step:hover {
+      transform: translateY(-3px);
+      border-color: var(--tertiary);
+    }
+    .route-step.is-active {
+      background: var(--brick-yellow-soft);
+      border-color: var(--brick-yellow-deep);
+      box-shadow: 0 5px 0 var(--brick-yellow-deep);
+    }
+    .route-step-num {
+      font-family: var(--font-label);
+      font-size: 0.85rem;
+      font-weight: 800;
+      color: var(--tertiary);
+    }
+    .route-detail-panel {
+      margin-top: var(--space-md);
+      background: var(--surface-card-white);
+      border: 2px solid var(--brick-yellow-deep);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      box-shadow: var(--shadow-card);
+    }
+
+    /* Technique Explorer Tabs */
+    .tech-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+    .tech-tab-btn {
+      min-height: 44px;
+      padding: 0.5rem 1rem;
+      border-radius: var(--rounded);
+      border: 2px solid var(--outline-variant);
+      background: var(--surface-card-white);
+      color: var(--on-surface);
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 3px 0 var(--outline-variant);
+    }
+    .tech-tab-btn.is-active {
+      background: var(--tertiary);
+      border-color: var(--tertiary-deep);
+      color: var(--on-primary);
+      box-shadow: 0 3px 0 var(--tertiary-deep);
+    }
+    .tech-content-box {
+      background: var(--surface-card-white);
+      border-radius: var(--rounded-lg);
+      border: 2px solid var(--outline-variant);
+      padding: var(--space-lg);
+    }
+
+    /* Multi-genre & Deep Thinking Cards */
+    .genre-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .genre-card {
+      background: var(--surface-card-white);
+      border-radius: var(--rounded);
+      border: 2px solid var(--outline-variant);
+      padding: var(--space-md);
+    }
+    .genre-card.is-focus {
+      background: var(--primary-container);
+      border-color: var(--primary);
+    }
+    .think-card {
+      background: var(--surface-card-white);
+      border-radius: var(--rounded-lg);
+      border: 2px solid var(--outline-variant);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .think-answer {
+      display: none;
+      background: var(--brick-blue-soft);
+      border-left: 4px solid var(--brick-blue);
+      padding: var(--space-md);
+      border-radius: 0 var(--rounded) var(--rounded) 0;
+      color: var(--on-surface);
+    }
+    .think-answer.is-open {
+      display: block;
+      animation: brickDropIn var(--dur-short) var(--ease-out);
+    }
+
+    /* Footer */
+    .page-footer {
+      text-align: center;
+      color: var(--on-surface-variant);
+      font-size: 0.9rem;
+      padding-top: var(--space-md);
+      border-top: 2px dashed var(--outline-variant);
+    }
+
+    /* Responsive Breakpoints */
+    @media (max-width: 780px) {
+      .hero-card { grid-template-columns: 1fr; padding: var(--space-lg); }
+      .module-tabs-nav { grid-template-columns: 1fr; }
+      .score-summary-card { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 640px) {
+      .page-grid { padding: var(--space-sm) var(--space-sm) var(--space-xl); gap: var(--space-md); }
+      .match-row { grid-template-columns: 1fr; }
+      .pirls-breakdown { grid-template-columns: 1fr; }
+      .btn-home-3d { width: 100%; justify-content: center; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-grid">
+    <header>
+      <!-- Top Left Prominent 3D Button & Progress Strip -->
+      <div class="top-utility-bar">
+        <button type="button" class="btn-home-3d" id="btn-home-dir" onclick="toggleDirectoryDrawer()" aria-expanded="false" aria-controls="course-directory-drawer">
+          <span>🏠 返回課程目錄</span>
+        </button>
+
+        <div class="progress-pill-strip" aria-label="學習進度總覽">
+          <span class="stud-badge"><span class="stud-dot" id="dot-m1-cards"></span> 段落卡片 <span id="prog-cards">0/7</span></span>
+          <span class="stud-badge"><span class="stud-dot" id="dot-m1-struct"></span> 結構配對 <span id="prog-struct">未完成</span></span>
+          <span class="stud-badge"><span class="stud-dot" id="dot-m2-quiz"></span> 閱讀測驗 <span id="prog-quiz">0/16</span></span>
+        </div>
+      </div>
+
+      <!-- Inline Course Directory Drawer (Unit 3 Overview from source) -->
+      <section id="course-directory-drawer" class="directory-drawer" aria-label="第參單元課程目錄">
+        <div class="directory-header">
+          <div>
+            <strong style="font-size: 1.2rem; color: var(--brick-red);">📚 第參單元：小小觀察家 — 單元課程目錄</strong>
+            <p style="margin: 4px 0 0 0; color: var(--on-surface-variant); font-size: 0.95rem;">運用多重感官觀察生活周遭事物，體驗藝文之美！</p>
+          </div>
+          <button type="button" class="btn-3d secondary" onclick="toggleDirectoryDrawer()">✕ 收合目錄</button>
+        </div>
+        <div class="directory-grid">
+          <div class="dir-item is-current">
+            <span class="dir-kicker">第七課（學習中）｜記敘文本・遊記</span>
+            <strong>到此「藝」遊（作者：陳碏）</strong>
+            <p style="margin: 6px 0 0 0; font-size: 0.9rem;">空間移動的觀察：參觀宜蘭傳藝園區、魯班街、臨水劇場、月河、文昌街。</p>
+          </div>
+          <div class="dir-item">
+            <span class="dir-kicker">第八課｜童詩</span>
+            <strong>四季的頭髮（作者：林世仁）</strong>
+            <p style="margin: 6px 0 0 0; font-size: 0.9rem;">時間順序的觀察：夏西北雨、秋芒草、冬白雪、春小青草。</p>
+          </div>
+          <div class="dir-item">
+            <span class="dir-kicker">第九課｜記敘文本</span>
+            <strong>阿白觀察記</strong>
+            <p style="margin: 6px 0 0 0; font-size: 0.9rem;">事件因果的觀察：從被鳥聲吵醒開始，觀察白頭翁生態。</p>
+          </div>
+          <div class="dir-item">
+            <span class="dir-kicker">語文天地三 &amp; 自學篇章</span>
+            <strong>如何寫遊記／三明治失蹤事件</strong>
+            <p style="margin: 6px 0 0 0; font-size: 0.9rem;">寫作小學堂「安排段落」與事件推理觀察。</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Hero Banner with Cute 3D LEGO Minifigure Explorers -->
+      <div class="hero-card">
+        <div>
+          <div class="hero-lego-studs" aria-hidden="true">
+            <span class="lego-stud-cap red"></span>
+            <span class="lego-stud-cap"></span>
+            <span class="lego-stud-cap green"></span>
+            <span class="lego-stud-cap"></span>
+          </div>
+          <span class="hero-kicker">國語科第參單元・第七課互動預習與複習</span>
+          <h1 class="hero-title">到此「<span>藝</span>」遊</h1>
+          <p class="hero-subtitle">跟著樂高小小觀察家的腳步，一起到宜蘭傳藝園區進行一場充滿五感驚喜的傳統藝術之旅！從段落結構、PIRLS 四層次閱讀理解到寫作心智圖，一頁玩透透。</p>
+          <div class="hero-meta-row">
+            <span class="meta-chip">✍️ 作者：陳碏（陳素華）</span>
+            <span class="meta-chip">📖 文體：記敘文本（遊記）</span>
+            <span class="meta-chip">🧭 順序：空間移動觀察</span>
+          </div>
+        </div>
+
+        <div class="hero-illustration">
+          <!-- Custom Cute 3D LEGO Minifigure Explorers + Yilan Brick Archway SVG -->
+          <svg class="hero-svg" viewBox="0 0 360 250" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <defs>
+              <linearGradient id="skyGrad" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#dfeef6"/>
+                <stop offset="100%" stop-color="#faf6ef"/>
+              </linearGradient>
+              <linearGradient id="brickRedGrad" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#c95847"/>
+                <stop offset="100%" stop-color="#9e392a"/>
+              </linearGradient>
+              <linearGradient id="legoHeadGrad" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#fde38c"/>
+                <stop offset="50%" stop-color="#f5c84c"/>
+                <stop offset="100%" stop-color="#d9a726"/>
+              </linearGradient>
+              <linearGradient id="legoGreenGrad" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#48875e"/>
+                <stop offset="100%" stop-color="#2a5739"/>
+              </linearGradient>
+              <linearGradient id="legoBlueGrad" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#5389a8"/>
+                <stop offset="100%" stop-color="#2f5a73"/>
+              </linearGradient>
+            </defs>
+
+            <!-- Soft Rounded Backdrop -->
+            <rect x="10" y="10" width="340" height="230" rx="26" fill="url(#skyGrad)" stroke="#cbc5b8" stroke-width="3"/>
+            <!-- River & Lawn Base -->
+            <path d="M 12 185 Q 180 170 348 185 L 348 228 Q 348 238 338 238 L 22 238 Q 12 238 12 228 Z" fill="#d8efe0"/>
+            <path d="M 12 206 Q 130 194 235 210 Q 295 218 348 202 L 348 238 L 12 238 Z" fill="#89bdd6" opacity="0.75"/>
+
+            <!-- Yilan Brick-Red Archway (LEGO Brick Style) -->
+            <rect x="200" y="64" width="126" height="122" rx="10" fill="url(#brickRedGrad)" stroke="#7a281c" stroke-width="2.5"/>
+            <!-- Brick Studs on Roof -->
+            <rect x="214" y="54" width="18" height="10" rx="3" fill="#b84a39" stroke="#7a281c" stroke-width="2"/>
+            <rect x="242" y="54" width="18" height="10" rx="3" fill="#b84a39" stroke="#7a281c" stroke-width="2"/>
+            <rect x="270" y="54" width="18" height="10" rx="3" fill="#b84a39" stroke="#7a281c" stroke-width="2"/>
+            <rect x="298" y="54" width="18" height="10" rx="3" fill="#b84a39" stroke="#7a281c" stroke-width="2"/>
+            <!-- Arch Opening -->
+            <path d="M 232 186 L 232 126 A 31 31 0 0 1 294 126 L 294 186 Z" fill="#faf6ef" stroke="#7a281c" stroke-width="2.5"/>
+            <!-- Red Lanterns -->
+            <line x1="218" y1="88" x2="218" y2="100" stroke="#4a3525" stroke-width="2"/>
+            <ellipse cx="218" cy="110" rx="10" ry="12" fill="#e5533d" stroke="#8c3123" stroke-width="2"/>
+            <line x1="308" y1="88" x2="308" y2="100" stroke="#4a3525" stroke-width="2"/>
+            <ellipse cx="308" cy="110" rx="10" ry="12" fill="#e5533d" stroke="#8c3123" stroke-width="2"/>
+
+            <!-- Cute 3D LEGO Minifigure 1 (Boy Explorer with Cap & Magnifier) -->
+            <g transform="translate(52, 80)">
+              <!-- Shadow -->
+              <ellipse cx="38" cy="126" rx="28" ry="7" fill="#2a302b" opacity="0.18"/>
+              <!-- Legs -->
+              <rect x="20" y="92" width="16" height="32" rx="4" fill="#3f6e8a" stroke="#294e64" stroke-width="2"/>
+              <rect x="40" y="92" width="16" height="32" rx="4" fill="#3f6e8a" stroke="#294e64" stroke-width="2"/>
+              <!-- Torso -->
+              <path d="M 16 52 L 60 52 L 64 94 L 12 94 Z" rx="6" fill="url(#legoGreenGrad)" stroke="#1f4d30" stroke-width="2"/>
+              <!-- Backpack strap detail -->
+              <rect x="24" y="54" width="6" height="38" rx="2" fill="#e5a935"/>
+              <rect x="46" y="54" width="6" height="38" rx="2" fill="#e5a935"/>
+              <!-- Arms & C-Hands -->
+              <rect x="4" y="56" width="11" height="26" rx="5" fill="#48875e" stroke="#1f4d30" stroke-width="2"/>
+              <rect x="61" y="54" width="11" height="24" rx="5" fill="#48875e" stroke="#1f4d30" stroke-width="2" transform="rotate(-18 66 58)"/>
+              <circle cx="9" cy="84" r="6" fill="url(#legoHeadGrad)" stroke="#b88116" stroke-width="2"/>
+              <circle cx="71" cy="79" r="6" fill="url(#legoHeadGrad)" stroke="#b88116" stroke-width="2"/>
+              <!-- Magnifying Glass -->
+              <circle cx="77" cy="68" r="10" fill="#dfeef6" stroke="#8f5822" stroke-width="3"/>
+              <!-- Neck & Head -->
+              <rect x="30" y="44" width="16" height="8" fill="#d9a726"/>
+              <rect x="19" y="14" width="38" height="33" rx="9" fill="url(#legoHeadGrad)" stroke="#b88116" stroke-width="2"/>
+              <!-- LEGO Stud -->
+              <rect x="30" y="7" width="16" height="8" rx="3" fill="#f5c84c" stroke="#b88116" stroke-width="2"/>
+              <!-- Red Explorer Cap -->
+              <path d="M 17 22 Q 38 4 59 22 Z" fill="#b84a39" stroke="#8c3123" stroke-width="2"/>
+              <rect x="17" y="19" width="50" height="6" rx="3" fill="#b84a39" stroke="#8c3123" stroke-width="2"/>
+              <!-- Cute Face -->
+              <circle cx="31" cy="31" r="2.8" fill="#2a302b"/>
+              <circle cx="45" cy="31" r="2.8" fill="#2a302b"/>
+              <circle cx="26" cy="36" r="3" fill="#e5533d" opacity="0.45"/>
+              <circle cx="50" cy="36" r="3" fill="#e5533d" opacity="0.45"/>
+              <path d="M 32 37 Q 38 43 44 37" fill="none" stroke="#2a302b" stroke-width="2.2" stroke-linecap="round"/>
+            </g>
+
+            <!-- Cute 3D LEGO Minifigure 2 (Girl Explorer with Camera/Notebook) -->
+            <g transform="translate(132, 86)">
+              <ellipse cx="36" cy="120" rx="26" ry="6.5" fill="#2a302b" opacity="0.18"/>
+              <!-- Legs -->
+              <rect x="19" y="88" width="15" height="30" rx="4" fill="#8f5822" stroke="#6b3f13" stroke-width="2"/>
+              <rect x="38" y="88" width="15" height="30" rx="4" fill="#8f5822" stroke="#6b3f13" stroke-width="2"/>
+              <!-- Torso -->
+              <path d="M 15 50 L 57 50 L 61 90 L 11 90 Z" fill="url(#legoBlueGrad)" stroke="#294e64" stroke-width="2"/>
+              <circle cx="36" cy="68" r="8" fill="#fdf2d6"/>
+              <path d="M 36 62 L 38 66 L 42 66 L 39 69 L 40 73 L 36 70 L 32 73 L 33 69 L 30 66 L 34 66 Z" fill="#e5a935"/>
+              <!-- Arms -->
+              <rect x="4" y="54" width="10" height="24" rx="5" fill="#5389a8" stroke="#294e64" stroke-width="2"/>
+              <rect x="58" y="54" width="10" height="24" rx="5" fill="#5389a8" stroke="#294e64" stroke-width="2"/>
+              <circle cx="9" cy="80" r="5.5" fill="url(#legoHeadGrad)" stroke="#b88116" stroke-width="2"/>
+              <circle cx="63" cy="80" r="5.5" fill="url(#legoHeadGrad)" stroke="#b88116" stroke-width="2"/>
+              <!-- Head -->
+              <rect x="28" y="42" width="16" height="8" fill="#d9a726"/>
+              <rect x="18" y="13" width="36" height="31" rx="9" fill="url(#legoHeadGrad)" stroke="#b88116" stroke-width="2"/>
+              <!-- Hair & Ponytail -->
+              <path d="M 16 25 Q 16 7 36 7 Q 56 7 56 25 Q 48 16 36 18 Q 24 16 16 25 Z" fill="#4a3525"/>
+              <circle cx="57" cy="24" r="7" fill="#4a3525"/>
+              <!-- Face -->
+              <circle cx="30" cy="29" r="2.7" fill="#2a302b"/>
+              <circle cx="42" cy="29" r="2.7" fill="#2a302b"/>
+              <circle cx="25" cy="34" r="2.8" fill="#e5533d" opacity="0.45"/>
+              <circle cx="47" cy="34" r="2.8" fill="#e5533d" opacity="0.45"/>
+              <path d="M 31 35 Q 36 40 41 35" fill="none" stroke="#2a302b" stroke-width="2.2" stroke-linecap="round"/>
+            </g>
+          </svg>
+        </div>
+      </div>
+
+      <!-- Top Navigation Tabs (3 Learning Modules) -->
+      <nav class="module-tabs-nav" role="tablist" aria-label="學習模組切換">
+        <button type="button" role="tab" class="tab-btn-3d is-active" id="tab-mod-1" aria-selected="true" aria-controls="panel-mod-1" onclick="switchModule('mod1')">
+          <span class="tab-num">1</span>
+          <span>段落大意與結構釐清</span>
+        </button>
+        <button type="button" role="tab" class="tab-btn-3d" id="tab-mod-2" aria-selected="false" aria-controls="panel-mod-2" onclick="switchModule('mod2')">
+          <span class="tab-num">2</span>
+          <span>PIRLS 閱讀理解測驗</span>
+        </button>
+        <button type="button" role="tab" class="tab-btn-3d" id="tab-mod-3" aria-selected="false" aria-controls="panel-mod-3" onclick="switchModule('mod3')">
+          <span class="tab-num">3</span>
+          <span>課文心智圖與文本分析</span>
+        </button>
+      </nav>
+    </header>
+
+    <main>
+      <!-- ============================================================
+           MODULE 1: 段落大意與結構釐清
+           ============================================================ -->
+      <section id="panel-mod-1" class="module-panel is-active" role="tabpanel" aria-labelledby="tab-mod-1">
+        <!-- Part 1A: 1~7 Natural Paragraph Flip Cards -->
+        <div class="section-card">
+          <div class="section-head-row">
+            <div class="section-title-group">
+              <!-- Small LEGO Explorer Icon -->
+              <svg width="54" height="54" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <rect x="14" y="16" width="36" height="34" rx="9" fill="var(--lego-skin)" stroke="var(--brick-yellow-deep)" stroke-width="2.5"/>
+                <rect x="24" y="8" width="16" height="8" rx="3" fill="var(--lego-skin)" stroke="var(--brick-yellow-deep)" stroke-width="2.5"/>
+                <circle cx="26" cy="31" r="3" fill="var(--on-surface)"/>
+                <circle cx="38" cy="31" r="3" fill="var(--on-surface)"/>
+                <path d="M 25 39 Q 32 45 39 39" fill="none" stroke="var(--on-surface)" stroke-width="2.5" stroke-linecap="round"/>
+              </svg>
+              <div>
+                <h2 class="section-title">自然段 1～7 段：翻轉積木卡片</h2>
+                <p class="section-desc">點選任一張段落積木卡，就能翻開查看這一段的「段落大意」、「關鍵線索」與「修辭筆記」！</p>
+              </div>
+            </div>
+            <div class="btn-row">
+              <button type="button" class="btn-3d primary" onclick="flipAllCards(true)">📖 全部展開</button>
+              <button type="button" class="btn-3d secondary" onclick="flipAllCards(false)">🔄 全部蓋上</button>
+            </div>
+          </div>
+
+          <div class="para-grid" id="para-cards-container">
+            <!-- Rendered dynamically from JS -->
+          </div>
+        </div>
+
+        <!-- Part 1B: Structure Matching Dropdown Quiz -->
+        <div class="section-card">
+          <div class="section-head-row">
+            <div>
+              <h2 class="section-title">意義段結構配對挑戰</h2>
+              <p class="section-desc">遊記通常分成「旅遊背景（起因）」、「旅遊過程（經過）」與「旅遊感想（結果）」。請為第 1～7 自然段選出正確的意義段歸屬！</p>
+            </div>
+            <div class="btn-row">
+              <button type="button" class="btn-3d ochre" onclick="checkStructureMatch()">✅ 檢查結構配對</button>
+              <button type="button" class="btn-3d secondary" onclick="resetStructureMatch()">🔄 重新配對</button>
+            </div>
+          </div>
+
+          <div class="structure-list" id="structure-match-list">
+            <!-- Rendered dynamically from JS -->
+          </div>
+
+          <div class="structure-result-banner" id="structure-result-banner" role="status" aria-live="polite"></div>
+        </div>
+      </section>
+
+      <!-- ============================================================
+           MODULE 2: PIRLS 閱讀理解四層次測驗 (16 題)
+           ============================================================ -->
+      <section id="panel-mod-2" class="module-panel" role="tabpanel" aria-labelledby="tab-mod-2">
+        <div class="section-card">
+          <div class="section-head-row">
+            <div class="section-title-group">
+              <svg width="54" height="54" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <rect x="14" y="18" width="36" height="32" rx="9" fill="var(--lego-skin)" stroke="var(--brick-yellow-deep)" stroke-width="2.5"/>
+                <polygon points="32,4 58,15 32,25 6,15" fill="var(--primary)" stroke="var(--primary-deep)" stroke-width="2"/>
+                <circle cx="26" cy="33" r="2.8" fill="var(--on-surface)"/>
+                <circle cx="38" cy="33" r="2.8" fill="var(--on-surface)"/>
+                <path d="M 26 40 Q 32 45 38 40" fill="none" stroke="var(--on-surface)" stroke-width="2.5" stroke-linecap="round"/>
+              </svg>
+              <div>
+                <h2 class="section-title">PIRLS 閱讀理解四層次挑戰（共 16 題）</h2>
+                <p class="section-desc">包含「提取訊息」、「推論訊息」、「詮釋整合」、「比較評估」四大層次各 4 題。點選答案立即顯示對錯與課文出處！</p>
+              </div>
+            </div>
+            <button type="button" class="btn-3d secondary" onclick="resetQuiz()">🔄 重新測驗</button>
+          </div>
+
+          <!-- Level Filter Chips -->
+          <div class="pirls-filter-bar" role="group" aria-label="依 PIRLS 層次篩選題目">
+            <button type="button" class="filter-chip is-active" data-level="all" onclick="filterQuizLevel('all', this)">全部 16 題</button>
+            <button type="button" class="filter-chip" data-level="提取訊息" onclick="filterQuizLevel('提取訊息', this)">① 提取訊息（4題）</button>
+            <button type="button" class="filter-chip" data-level="推論訊息" onclick="filterQuizLevel('推論訊息', this)">② 推論訊息（4題）</button>
+            <button type="button" class="filter-chip" data-level="詮釋整合" onclick="filterQuizLevel('詮釋整合', this)">③ 詮釋整合（4題）</button>
+            <button type="button" class="filter-chip" data-level="比較評估" onclick="filterQuizLevel('比較評估', this)">④ 比較評估（4題）</button>
+          </div>
+
+          <!-- Live Progress & Score Strip -->
+          <div class="quiz-live-bar">
+            <div>
+              <strong>作答進度：<span id="quiz-answered-count">0</span> / 16 題</strong>
+              <span style="margin-left: 12px; color: var(--primary-deep); font-weight: 800;">目前得分：<span id="quiz-live-score">0</span> 分</span>
+            </div>
+            <div class="progress-track" aria-hidden="true">
+              <div class="progress-fill" id="quiz-progress-fill"></div>
+            </div>
+          </div>
+
+          <!-- 16 Questions List -->
+          <div class="quiz-list" id="quiz-questions-list">
+            <!-- Rendered dynamically from JS -->
+          </div>
+        </div>
+
+        <!-- Bottom 100-point Summary & Rank Award Card -->
+        <div class="score-summary-card" id="quiz-summary-panel">
+          <div>
+            <div class="rank-badge-box" id="quiz-rank-badge">🧱 樂高積木見習旅人（尚未完成測驗）</div>
+            <h3 style="margin: 0; font-size: 1.35rem; color: var(--on-surface);">PIRLS 閱讀理解成績結算</h3>
+            <div class="score-big-num"><span id="final-score-num">0</span> <span style="font-size: 1.25rem; font-weight: 700;">/ 100 分</span></div>
+            <p id="final-score-msg" style="margin: 0; color: var(--on-surface-variant); font-weight: 700;">請完成上方 16 題挑戰，系統會自動為你結算滿分 100 分的總成績並頒發專屬稱號！</p>
+
+            <div class="pirls-breakdown" id="pirls-breakdown-grid">
+              <div class="breakdown-tile">① 提取訊息：<span id="bd-l1">0</span> / 4 題</div>
+              <div class="breakdown-tile">② 推論訊息：<span id="bd-l2">0</span> / 4 題</div>
+              <div class="breakdown-tile">③ 詮釋整合：<span id="bd-l3">0</span> / 4 題</div>
+              <div class="breakdown-tile">④ 比較評估：<span id="bd-l4">0</span> / 4 題</div>
+            </div>
+
+            <div class="btn-row">
+              <button type="button" class="btn-3d primary" onclick="calculateAndScrollSummary()">🏆 查看總分結算</button>
+              <button type="button" class="btn-3d ochre" onclick="resetQuiz()">🔄 重新測驗</button>
+            </div>
+          </div>
+
+          <!-- Cute LEGO Medal / Trophy Mascot SVG -->
+          <div style="display: flex; justify-content: center;">
+            <svg width="210" height="210" viewBox="0 0 210 210" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <circle cx="105" cy="105" r="94" fill="var(--surface-card-white)" stroke="var(--brick-yellow)" stroke-width="5"/>
+              <!-- Trophy Cup -->
+              <path d="M 68 54 L 142 54 L 134 102 Q 130 124 105 128 Q 80 124 76 102 Z" fill="var(--brick-yellow)" stroke="var(--brick-yellow-deep)" stroke-width="3"/>
+              <path d="M 68 64 Q 48 64 50 86 Q 52 102 74 100" fill="none" stroke="var(--brick-yellow-deep)" stroke-width="5" stroke-linecap="round"/>
+              <path d="M 142 64 Q 162 64 160 86 Q 158 102 136 100" fill="none" stroke="var(--brick-yellow-deep)" stroke-width="5" stroke-linecap="round"/>
+              <rect x="97" y="128" width="16" height="22" fill="var(--brick-yellow-deep)"/>
+              <rect x="75" y="150" width="60" height="16" rx="5" fill="var(--brick-red)" stroke="var(--brick-red-deep)" stroke-width="2.5"/>
+              <!-- LEGO Star on Trophy -->
+              <polygon points="105,68 111,81 125,83 115,92 117,106 105,99 93,106 95,92 85,83 99,81" fill="var(--surface-card-white)"/>
+              <!-- Mini LEGO Head Peeking -->
+              <rect x="89" y="14" width="32" height="28" rx="7" fill="var(--lego-skin)" stroke="var(--brick-yellow-deep)" stroke-width="2.5"/>
+              <rect x="97" y="8" width="16" height="6" rx="2" fill="var(--lego-skin)" stroke="var(--brick-yellow-deep)" stroke-width="2"/>
+              <circle cx="99" cy="27" r="2.4" fill="var(--on-surface)"/>
+              <circle cx="111" cy="27" r="2.4" fill="var(--on-surface)"/>
+              <path d="M 99 33 Q 105 38 111 33" fill="none" stroke="var(--on-surface)" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============================================================
+           MODULE 3: 課文重點心智圖與文本分析
+           ============================================================ -->
+      <section id="panel-mod-3" class="module-panel" role="tabpanel" aria-labelledby="tab-mod-3">
+        <!-- Mind Map Root + 4 Main Branches -->
+        <div class="section-card">
+          <div class="section-head-row">
+            <div class="section-title-group">
+              <svg width="54" height="54" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <rect x="14" y="16" width="36" height="34" rx="9" fill="var(--lego-skin)" stroke="var(--brick-yellow-deep)" stroke-width="2.5"/>
+                <rect x="24" y="8" width="16" height="8" rx="3" fill="var(--lego-skin)" stroke="var(--brick-yellow-deep)" stroke-width="2.5"/>
+                <path d="M 14 23 Q 32 10 50 23" fill="none" stroke="var(--brick-blue)" stroke-width="5" stroke-linecap="round"/>
+                <circle cx="26" cy="31" r="2.8" fill="var(--on-surface)"/>
+                <circle cx="38" cy="31" r="2.8" fill="var(--on-surface)"/>
+                <path d="M 26 39 Q 32 44 38 39" fill="none" stroke="var(--on-surface)" stroke-width="2.5" stroke-linecap="round"/>
+              </svg>
+              <div>
+                <h2 class="section-title">課文重點樹狀心智圖</h2>
+                <p class="section-desc">一張圖掌握《到此「藝」遊》的文體、結構、主旨與四大寫作魔法！</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="mindmap-root-banner">
+            <div>
+              <span style="font-size: 0.9rem; font-weight: 800; opacity: 0.92;">核心課文樹幹</span>
+              <h3 style="margin: 4px 0 0 0; font-size: 1.55rem;">第七課 到此「藝」遊（陳碏）</h3>
+            </div>
+            <div class="btn-row">
+              <span class="meta-chip">📍 地點：宜蘭傳藝園區</span>
+              <span class="meta-chip">💡 主旨：透過五感體會傳統藝術之美</span>
+            </div>
+          </div>
+
+          <div style="margin-top: var(--space-lg);" class="mindmap-tree-grid">
+            <article class="mindmap-branch">
+              <div class="branch-head">
+                <span class="branch-icon-block red">文</span>
+                <div>
+                  <h3 style="margin: 0; font-size: 1.15rem;">文體與題目巧思</h3>
+                  <small style="color: var(--on-surface-variant);">記敘文本（遊記）</small>
+                </div>
+              </div>
+              <ul class="branch-list">
+                <li><strong>文體特色</strong>：以記錄參觀事件與空間移動的「遊記」寫成，記敘、抒情夾陳。</li>
+                <li><strong>題目巧思</strong>：把成語「到此一遊」的「一」換成「藝」並加引號，強調這是一趟探索傳統藝術之旅。</li>
+                <li><strong>三大意義段</strong>：旅遊背景（第1段）→ 旅遊過程（第2～6段）→ 旅遊感想（第7段）。</li>
+              </ul>
+            </article>
+
+            <article class="mindmap-branch">
+              <div class="branch-head">
+                <span class="branch-icon-block green">旨</span>
+                <div>
+                  <h3 style="margin: 0; font-size: 1.15rem;">課文核心主旨</h3>
+                  <small style="color: var(--on-surface-variant);">體會生活中有藝術</small>
+                </div>
+              </div>
+              <ul class="branch-list">
+                <li><strong>五感體驗</strong>：運用視覺、聽覺與觸覺細細觀察工藝品、戲劇與自然風光。</li>
+                <li><strong>文化連結</strong>：認識磚紅聚落街屋、工藝傳習、民間故事大戲與民俗紀念品，看見前人生活軌跡。</li>
+                <li><strong>情感收穫</strong>：帶著親近傳統藝術的喜悅與滿足回家分享，興起一來再來的期待。</li>
+              </ul>
+            </article>
+
+            <article class="mindmap-branch">
+              <div class="branch-head">
+                <span class="branch-icon-block ochre">序</span>
+                <div>
+                  <h3 style="margin: 0; font-size: 1.15rem;">空間移動式結構</h3>
+                  <small style="color: var(--on-surface-variant);">第 2～6 段移步換景</small>
+                </div>
+              </div>
+              <ul class="branch-list">
+                <li><strong>開頭點景</strong>：每段開頭先寫出到達的地點名稱，再介紹所見所聞。</li>
+                <li><strong>參觀路線</strong>：園區入口 → 魯班街 → 臨水劇場 → 渡船頭遊月河 → 文昌街。</li>
+                <li><strong>寫作優點</strong>：讓讀者像跟著作者一起散步遊園，條理清晰不混亂。</li>
+              </ul>
+            </article>
+
+            <article class="mindmap-branch">
+              <div class="branch-head">
+                <span class="branch-icon-block blue">法</span>
+                <div>
+                  <h3 style="margin: 0; font-size: 1.15rem;">四大寫作手法</h3>
+                  <small style="color: var(--on-surface-variant);">映襯・摹寫・擬人・譬喻</small>
+                </div>
+              </div>
+              <ul class="branch-list">
+                <li><strong>映襯＆呼應</strong>：首段陰天反襯晴朗心情；末段溫暖雲彩呼應首段並相映喜悅。</li>
+                <li><strong>五感摹寫</strong>：大量色彩描寫（磚紅、七彩、赤紅、深綠、金黃、白色）配聽覺與觸覺。</li>
+                <li><strong>擬人＆譬喻</strong>：河水爬上岸、魚兒玩遊戲、水鳥打招呼；赤紅大旗有如熊熊烈火。</li>
+              </ul>
+            </article>
+          </div>
+        </div>
+
+        <!-- Interactive Spatial Route Staircase -->
+        <div class="section-card">
+          <div class="section-head-row">
+            <div>
+              <h2 class="section-title">空間移動階梯：跟著作者遊傳藝（點選站點看細節）</h2>
+              <p class="section-desc">點選下方五個階梯站點，觀察作者在每個景點看到的色彩、物品與心情語詞！</p>
+            </div>
+          </div>
+
+          <div class="route-staircase" id="route-staircase-list">
+            <!-- Rendered dynamically -->
+          </div>
+          <div class="route-detail-panel" id="route-detail-panel" role="region" aria-live="polite">
+            <!-- Rendered dynamically -->
+          </div>
+        </div>
+
+        <!-- Writing Techniques Interactive Showcase -->
+        <div class="section-card">
+          <h2 class="section-title" style="margin-bottom: var(--space-sm);">修辭與寫作手法實戰解析</h2>
+          <p class="section-desc" style="margin-bottom: var(--space-md);">點選不同寫作技法，直接對照《到此「藝」遊》的精彩原句！</p>
+
+          <div class="tech-tabs" role="tablist" aria-label="寫作手法分類">
+            <button type="button" class="tech-tab-btn is-active" onclick="selectTechnique('contrast', this)">① 映襯與前後呼應</button>
+            <button type="button" class="tech-tab-btn" onclick="selectTechnique('senses', this)">② 五感摹寫與色彩</button>
+            <button type="button" class="tech-tab-btn" onclick="selectTechnique('personify', this)">③ 擬人與譬喻</button>
+            <button type="button" class="tech-tab-btn" onclick="selectTechnique('reaction', this)">④ 觀眾反應與並列複句</button>
+          </div>
+
+          <div class="tech-content-box" id="tech-detail-box" role="region" aria-live="polite">
+            <!-- Rendered dynamically -->
+          </div>
+        </div>
+
+        <!-- Multi-genre Structure Comparison & Deep Thinking -->
+        <div class="section-card">
+          <h2 class="section-title" style="margin-bottom: var(--space-sm);">多元文體結構比較（第參單元：小小觀察家）</h2>
+          <p class="section-desc" style="margin-bottom: var(--space-md);">同樣是「觀察生活周遭事物」，不同課文使用了不同的觀察順序與文體結構！</p>
+
+          <div class="genre-grid">
+            <div class="genre-card is-focus">
+              <span class="para-part-pill" style="margin-bottom: 6px;">本課重點｜記敘文本（遊記）</span>
+              <h3 style="margin: 0 0 6px 0;">第七課 到此「藝」遊</h3>
+              <p style="margin: 0; font-size: 0.95rem;"><strong>觀察順序：空間移動順序</strong><br>隨著參觀路線轉換地點（園區→魯班街→劇場→月河→文昌街），分段書寫景物與感受。</p>
+            </div>
+            <div class="genre-card">
+              <span class="para-part-pill" style="margin-bottom: 6px;">對照比較｜童詩</span>
+              <h3 style="margin: 0 0 6px 0;">第八課 四季的頭髮</h3>
+              <p style="margin: 0; font-size: 0.95rem;"><strong>觀察順序：時間順序</strong><br>依「夏→秋→冬→春」季節遞移與風向變化，用聯想將西北雨、芒草、白雪、小青草比作頭髮。</p>
+            </div>
+            <div class="genre-card">
+              <span class="para-part-pill" style="margin-bottom: 6px;">對照比較｜記敘文本</span>
+              <h3 style="margin: 0 0 6px 0;">第九課 阿白觀察記</h3>
+              <p style="margin: 0; font-size: 0.95rem;"><strong>觀察順序：事件因果順序</strong><br>因被鳥聲吵醒而好奇觀察白頭翁，從發現問題到持續了解生態與懷念。</p>
+            </div>
+            <div class="genre-card">
+              <span class="para-part-pill" style="margin-bottom: 6px;">對照比較｜自學記敘文本</span>
+              <h3 style="margin: 0 0 6px 0;">三明治失蹤事件</h3>
+              <p style="margin: 0; font-size: 0.95rem;"><strong>觀察順序：事件推理觀察</strong><br>像偵探一樣回想情形、將線索一一比對，透過細節推論找回失蹤的三明治。</p>
+            </div>
+          </div>
+
+          <h3 style="margin: var(--space-xl) 0 var(--space-sm) 0; font-size: 1.3rem;">🧠 小小觀察家：深層思考分析</h3>
+          <p class="section-desc" style="margin-bottom: var(--space-md);">先自己動腦想一想，再點選按鈕展開參考解析，訓練更高層次的閱讀思辨力！</p>
+
+          <div style="display: grid; gap: var(--space-md);" id="deep-think-list">
+            <!-- Rendered dynamically -->
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="page-footer">
+      <p style="margin: 0;">資料依據：國小國語第參單元《小小觀察家》第七課《到此「藝」遊》（作者：陳碏）課文及教學教材內容編製</p>
+    </footer>
+  </div>
+
+  <api-shim></api-shim>
+  <script>
+    // =========================================================================
+    // DATA DEFINITIONS (Using backtick template literals for defensive safety)
+    // =========================================================================
+
+    const PARAGRAPHS_DATA = [
+      {
+        num: 1,
+        spot: `出發與心情`,
+        quote: `終於到了戶外教育日！今天天空有點灰，但我的心情很晴朗，因為老師帶我們參觀宜蘭傳藝園區。`,
+        gist: `戶外教育日，師生參觀宜蘭傳藝園區。`,
+        part: `旅遊背景（起因）`,
+        partCode: `bg`,
+        notes: `運用「映襯」手法：用「天空有點灰」反襯內心不被陰天影響的「心情很晴朗」，交代人物、時間、地點與期待的心情。`
+      },
+      {
+        num: 2,
+        spot: `園區街道`,
+        quote: `進入園區，我的眼睛為之一亮。街道旁是古色古香的磚紅色建築，一個個紅燈籠，看起來喜氣洋洋。`,
+        gist: `進入園區，參觀古色古香的磚紅色建築。`,
+        part: `旅遊過程（經過）`,
+        partCode: `process`,
+        notes: `視覺摹寫與情緒詞語：「眼睛為之一亮」寫出初見建築的驚豔；「磚紅色建築」、「紅燈籠」營造出喜氣洋洋的臺灣傳統聚落氛圍。`
+      },
+      {
+        num: 3,
+        spot: `魯班街傳習所`,
+        quote: `走進魯班街，街上的傳習所分別介紹陶器、玉石、藍染等藝術品……清透的琉璃閃著七彩光芒，讓我流連忘返。`,
+        gist: `魯班街上各間傳習所的藝術品，讓作者目不轉睛，流連忘返。`,
+        part: `旅遊過程（經過）`,
+        partCode: `process`,
+        notes: `列舉陶器、玉石、藍染、琉璃等傳統工藝，並用「目不轉睛」、「流連忘返」細膩表達對藝術品的喜愛。`
+      },
+      {
+        num: 4,
+        spot: `臨水劇場`,
+        quote: `我們到劇場觀賞駐園大戲「噶瑪蘭公主」……揮舞半個舞臺大的赤紅色大旗時，有如一場熊熊烈火，精采的表演讓全場為他尖叫。`,
+        gist: `到臨水劇場欣賞精采的表演「噶瑪蘭公主」。`,
+        part: `旅遊過程（經過）`,
+        partCode: `process`,
+        notes: `「噶瑪蘭」是宜蘭舊稱。描寫又唱又跳、翻跟斗、走鋼索與揮大旗（譬喻為熊熊烈火），並透過「捏一把冷汗」、「全場尖叫」展現觀眾的投入。`
+      },
+      {
+        num: 5,
+        spot: `渡船頭遊月河`,
+        quote: `我們到渡船頭坐木船遊月河……深綠色的河水彷彿也悄悄爬上了岸……幾隻頑皮的魚不時在船邊出沒，白色的水鳥也飛來打招呼。`,
+        gist: `到渡船頭坐木船遊月河，欣賞沿岸風光。`,
+        part: `旅遊過程（經過）`,
+        partCode: `process`,
+        notes: `融合視覺（綠、深綠、青、金黃、白）、觸覺（清涼的風）、聽覺（驚呼聲、歡笑聲），加上「河水爬上岸、魚兒玩遊戲、水鳥打招呼」等擬人法！`
+      },
+      {
+        num: 6,
+        spot: `文昌街小店`,
+        quote: `最後一站是文昌街……有人買了圓滾滾的金魚造型香包，有人買了五顏六色的捏麵人。我來來回回看了好一會兒，決定只帶滿心喜悅回家和爸媽分享。`,
+        gist: `文昌街上，師生瀏覽特色小店，挑選紀念品。`,
+        part: `旅遊過程（經過）`,
+        partCode: `process`,
+        notes: `使用並列複句「有人……有人……」。作者沒有買實體紀念品，而是選擇把最珍貴的「滿心喜悅」帶回家與爸媽分享。`
+      },
+      {
+        num: 7,
+        spot: `回程與感想`,
+        quote: `回程時，看著車窗外，原本灰色的天空出現了一片雲彩，溫暖的顏色就像我內心的喜悅和滿足……更值得一來再來！`,
+        gist: `品味傳統藝術之旅，讓作者感到喜悅充實，想要再三造訪。`,
+        part: `旅遊感想（結果）`,
+        partCode: `reflection`,
+        notes: `「灰色的天空」與第 1 段前後呼應；將「溫暖的雲彩」譬喻成內心的喜悅滿足，點出「體會到生活中有藝術」的課文主旨。`
+      }
+    ];
+
+    const PIRLS_QUESTIONS = [
+      // ① 提取訊息 (Q1-Q4: Answers A, B, C, D)
+      {
+        id: 1,
+        level: `提取訊息`,
+        levelClass: `level-1`,
+        question: `這趟戶外教育日，老師帶同學們去參觀哪一個地方？`,
+        options: [
+          `宜蘭傳藝園區`,
+          `蘭陽博物館`,
+          `龜山島漁港`,
+          `宜蘭幾米公園`
+        ],
+        answerIndex: 0, // A
+        sourcePara: `第 1 自然段`,
+        explanation: `第 1 自然段直接寫到：「因為老師帶我們參觀宜蘭傳藝園區。」`
+      },
+      {
+        id: 2,
+        level: `提取訊息`,
+        levelClass: `level-1`,
+        question: `在魯班街上的傳習所裡，課文中「沒有」提到下列哪一種藝術品？`,
+        options: [
+          `陶器與玉石`,
+          `竹編與木雕`,
+          `藍染藝術品`,
+          `清透的琉璃`
+        ],
+        answerIndex: 1, // B
+        sourcePara: `第 3 自然段`,
+        explanation: `第 3 自然段提到傳習所分別介紹「陶器、玉石、藍染等藝術品」，接著描寫燈光下「清透的琉璃閃著七彩光芒」，並未提到竹編與木雕。`
+      },
+      {
+        id: 3,
+        level: `提取訊息`,
+        levelClass: `level-1`,
+        question: `作者在臨水劇場觀賞的駐園大戲叫做什麼名稱？`,
+        options: [
+          `蘭陽平原傳奇`,
+          `烏龜將軍歷險記`,
+          `噶瑪蘭公主`,
+          `東海龍王尋寶`
+        ],
+        answerIndex: 2, // C
+        sourcePara: `第 4 自然段`,
+        explanation: `第 4 自然段寫道：「接著，我們到劇場觀賞駐園大戲『噶瑪蘭公主』。」（「噶瑪蘭」是宜蘭的舊稱。）`
+      },
+      {
+        id: 4,
+        level: `提取訊息`,
+        levelClass: `level-1`,
+        question: `在最後一站文昌街上，同學們買了什麼紀念品？`,
+        options: [
+          `琉璃項鍊和藍染手帕`,
+          `陶器茶杯和玉石吊飾`,
+          `紅燈籠和赤紅色小旗`,
+          `金魚造型香包和五顏六色的捏麵人`
+        ],
+        answerIndex: 3, // D
+        sourcePara: `第 6 自然段`,
+        explanation: `第 6 自然段寫道：「大家各自挑著喜歡的紀念品，有人買了圓滾滾的金魚造型香包，有人買了五顏六色的捏麵人。」`
+      },
+
+      // ② 推論訊息 (Q5-Q8: Answers B, D, A, C)
+      {
+        id: 5,
+        level: `推論訊息`,
+        levelClass: `level-2`,
+        question: `第 1 自然段寫「今天天空有點灰，但我的心情很晴朗」，作者為什麼心情很晴朗？`,
+        options: [
+          `因為氣象預報說很快就會放晴出太陽`,
+          `因為終於等到戶外教育日，可以去參觀宜蘭傳藝園區`,
+          `因為老師宣布今天不用考試也不用寫作業`,
+          `因為大家準備了許多點心要在車上分享`
+        ],
+        answerIndex: 1, // B
+        sourcePara: `第 1 自然段`,
+        explanation: `作者開頭說「終於到了戶外教育日！」並緊接「因為老師帶我們參觀宜蘭傳藝園區」，可以推論是期待已久的參觀活動讓作者滿心雀躍。`
+      },
+      {
+        id: 6,
+        level: `推論訊息`,
+        levelClass: `level-2`,
+        question: `第 4 自然段描寫表演者走在細細的鋼索上時，「大家不禁為他捏一把冷汗」，這句話表現出觀眾當時的心情如何？`,
+        options: [
+          `覺得表演節奏太慢、有點無聊`,
+          `覺得劇場裡沒有冷氣、汗流浹背`,
+          `因為太害怕而想立刻走出劇場`,
+          `因為演出非常驚險高難度，替表演者感到緊張與擔憂`
+        ],
+        answerIndex: 3, // D
+        sourcePara: `第 4 自然段`,
+        explanation: `「捏一把冷汗」形容情況驚險、讓人緊張擔憂，也襯托出表演者技藝高超以及觀眾十分投入看戲。`
+      },
+      {
+        id: 7,
+        level: `推論訊息`,
+        levelClass: `level-2`,
+        question: `第 5 自然段寫到「深綠色的河水彷彿也悄悄爬上了岸」，這句話實際上是在描寫什麼景象？`,
+        options: [
+          `木船划過水面時，水波盪漾溢向岸邊`,
+          `下起大雨導致月河水位暴漲淹沒步道`,
+          `河水裡的綠色水草自己長到陸地上`,
+          `岸邊的青草落入河水裡漂浮`
+        ],
+        answerIndex: 0, // A
+        sourcePara: `第 5 自然段`,
+        explanation: `船隻沿著月河前進時會推開水波，河水會盪向岸邊的青草地，作者用想像力形容河水彷彿「悄悄爬上了岸」。`
+      },
+      {
+        id: 8,
+        level: `推論訊息`,
+        levelClass: `level-2`,
+        question: `作者在文昌街「來來回回看了好一會兒」，最後卻沒有買實物紀念品，為什麼？`,
+        options: [
+          `因為身上的零用錢不小心弄丟了`,
+          `因為特色小店的商品全部都賣光了`,
+          `因為這趟旅程的快樂收穫與感動，比買紀念品更值得帶回家和爸媽分享`,
+          `因為老師規定大家只能看不能買紀念品`
+        ],
+        answerIndex: 2, // C
+        sourcePara: `第 6 自然段`,
+        explanation: `作者看了好一會兒後「決定只帶滿心喜悅回家和爸媽分享」，顯示比起實體物品，與父母分享旅程的收穫與喜悅更顯珍貴。`
+      },
+
+      // ③ 詮釋整合 (Q9-Q12: Answers C, A, D, B)
+      {
+        id: 9,
+        level: `詮釋整合`,
+        levelClass: `level-3`,
+        question: `整理第 5 自然段，作者在遊月河過程中用許多顏色描寫沿岸風光，下列哪一組顏色與景物的配對完全正確？`,
+        options: [
+          `金黃的水鳥、白色的落羽松、青色的石拱橋`,
+          `深綠色的落羽松、白色的河水、金黃的青草`,
+          `爬滿綠色植物的石拱橋、深綠色的河水、金黃的落羽松、白色的水鳥`,
+          `赤紅色的石拱橋、青綠色的魚群、金黃的木船`
+        ],
+        answerIndex: 2, // C
+        sourcePara: `第 5 自然段`,
+        explanation: `第 5 自然段依序出現：「爬滿綠色植物的石拱橋」、「深綠色的河水連著青草」、「金黃的落羽松」以及「白色的水鳥」，層次豐富又清新。`
+      },
+      {
+        id: 10,
+        level: `詮釋整合`,
+        levelClass: `level-3`,
+        question: `整合第 2 到第 6 自然段，作者是依照什麼順序來記錄這次的旅遊經過？`,
+        options: [
+          `空間移動順序（園區街道 → 魯班街 → 臨水劇場 → 渡船頭遊月河 → 文昌街）`,
+          `人物重要性順序（先介紹老師，再介紹同學，最後寫演員）`,
+          `四季時間順序（從春天寫到冬天）`,
+          `情緒高低順序（先寫生氣，再寫開心）`
+        ],
+        answerIndex: 0, // A
+        sourcePara: `第 2～6 自然段`,
+        explanation: `本課採用「空間式結構」，每段開頭先寫出到達的新地點（進入園區 → 走進魯班街 → 到劇場 → 到渡船頭 → 最後一站文昌街），再介紹所見所聞。`
+      },
+      {
+        id: 11,
+        level: `詮釋整合`,
+        levelClass: `level-3`,
+        question: `課文第 1 段寫「今天天空有點灰」，第 7 段回程時又寫「原本灰色的天空出現了一片雲彩，溫暖的顏色就像我內心的喜悅和滿足」。這樣的安排有什麼作用？`,
+        options: [
+          `說明宜蘭的天氣總是不穩定`,
+          `表示作者不太喜歡陰天去戶外教學`,
+          `只是重複同樣的句子來增加字數`,
+          `形成「前後呼應」，並用溫暖的雲彩顏色相映內心的喜悅與滿足`
+        ],
+        answerIndex: 3, // D
+        sourcePara: `第 1、7 自然段`,
+        explanation: `首段以灰暗陰天反襯期待心情，末段再以灰色天空出現溫暖雲彩與首段「前後呼應」，並將溫暖色彩與內心的喜悅滿足相互映襯。`
+      },
+      {
+        id: 12,
+        level: `詮釋整合`,
+        levelClass: `level-3`,
+        question: `讀完這篇《到此「藝」遊》，作者最想傳達給讀者的核心主旨是什麼？`,
+        options: [
+          `假日只要去宜蘭坐木船就一定會很開心`,
+          `透過五感用心體會，能欣賞傳統藝術之美，並發現生活中處處有藝術`,
+          `參加戶外教育一定要學會翻跟斗和走鋼索`,
+          `出門旅遊最重要的事是挑選最特別的紀念品`
+        ],
+        answerIndex: 1, // B
+        sourcePara: `第 7 自然段（綜合第 2～7 段）`,
+        explanation: `第 7 自然段清楚點明：「這次的活動讓我看到許多傳統文化，體會到生活中有藝術。」鼓勵大家用心感受生活中的傳統藝術之美。`
+      },
+
+      // ④ 比較評估 (Q13-Q16: Answers D, C, B, A)
+      {
+        id: 13,
+        level: `比較評估`,
+        levelClass: `level-4`,
+        question: `課文題目取名為《到此「藝」遊》，把常見成語的「一」換成「藝」並加上下引號，作者這樣設計的用意是什麼？`,
+        options: [
+          `因為作者不小心寫錯別字，只好用引號標記`,
+          `因為「藝」字筆畫較多，放在題目裡比較好看`,
+          `提醒遊客在園區牆壁上簽名寫「到此一遊」`,
+          `運用諧音巧思並特別強調「藝」字，凸顯這是一趟充滿傳統藝術體驗的旅行`
+        ],
+        answerIndex: 3, // D
+        sourcePara: `題目與全課（第 1～7 自然段）`,
+        explanation: `將「到此一遊」改成「到此『藝』遊」並加上下引號強調，能點出這不是普通的觀光打卡，而是一趟細細品味傳統藝術的深度之旅。`
+      },
+      {
+        id: 14,
+        level: `比較評估`,
+        levelClass: `level-4`,
+        question: `比較第 2、3 段寫「建築與工藝品」與第 5 段寫「月河風光」的手法，哪一項敘述最恰當？`,
+        options: [
+          `第 2、3 段只用聽覺摹寫，第 5 段只用味覺摹寫`,
+          `第 2、3 段大量使用擬人法，第 5 段完全沒有用修辭`,
+          `第 2、3 段著重視覺色彩與光影細節，第 5 段則結合視覺、觸覺、聽覺與擬人法，讓景物更顯親切活潑`,
+          `兩處描寫都顯得安靜冷清，沒有互動感`
+        ],
+        answerIndex: 2, // C
+        sourcePara: `第 2、3、5 自然段`,
+        explanation: `第 2、3 段聚焦磚紅色建築、紅燈籠、七彩光芒的琉璃（視覺摹寫）；第 5 段則揉合綠意美景（視覺）、清涼微風（觸覺）、驚呼與歡笑聲（聽覺）及河水、魚兒、水鳥的擬人化描寫，生動活潑。`
+      },
+      {
+        id: 15,
+        level: `比較評估`,
+        levelClass: `level-4`,
+        question: `第 4 段描寫《噶瑪蘭公主》時，作者除了寫演員動作，還寫出「大家不禁為他捏一把冷汗」和「全場為他尖叫」。加入觀眾反應有什麼寫作效果？`,
+        options: [
+          `可以不用描寫舞臺上到底演了什麼`,
+          `能從側面烘托演出的驚險與精采絕倫，讓讀者更有身歷其境的感受`,
+          `證明當時劇場裡的觀眾太吵鬧、不夠安靜`,
+          `單純為了讓第四段的篇幅看起來比較長`
+        ],
+        answerIndex: 1, // B
+        sourcePara: `第 4 自然段`,
+        explanation: `寫出觀眾「捏一把冷汗」和「全場尖叫」的真實反應，比直接寫「非常好看」更有臨場感，生動傳達表演的難度與魅力。`
+      },
+      {
+        id: 16,
+        level: `比較評估`,
+        levelClass: `level-4`,
+        question: `如果我們要仿照《到此「藝」遊》的架構，寫一篇《鹿港老街半日遊》遊記，下列哪一種規劃最符合本課特色？`,
+        options: [
+          `先寫參觀時間與期待心情，再依「老街牌樓 → 百年餅舖 → 龍山寺廣場」的空間移動順序搭配五感摹寫，最後寫出心靈收穫並前後呼應`,
+          `只條列十家小吃店的價目表，不描寫任何風景或心情`,
+          `整篇文章都在寫出門前在家裡穿鞋子、搭公車的過程`,
+          `用童詩的寫法，分別描寫春夏秋冬四個季節的老街天氣`
+        ],
+        answerIndex: 0, // A
+        sourcePara: `全課結構（第 1～7 自然段）`,
+        explanation: `本課特色就是「旅遊背景 → 空間移動式旅遊過程（結合五感與修辭） → 前後呼應的旅遊感想」，非常適合用來仿寫出條理分明、畫面生動的遊記！`
+      }
+    ];
+
+    const ROUTE_STOPS = [
+      {
+        step: `第 1 站（第 2 段）`,
+        name: `園區入口街道`,
+        icon: `🏮`,
+        senses: `視覺摹寫`,
+        items: `古色古香的磚紅色建築、一個個紅燈籠`,
+        mood: `眼睛為之一亮、喜氣洋洋`,
+        detail: `宜蘭傳藝園區參考臺灣各地街屋（前店後廠，二樓居住與儲存），融合巴洛克、現代主義與閩南傳統建築，一進門就讓人感受到濃厚的傳統聚落氣息。`
+      },
+      {
+        step: `第 2 站（第 3 段）`,
+        name: `魯班街傳習所`,
+        icon: `🏺`,
+        senses: `視覺摹寫（色彩與光影）`,
+        items: `陶器、玉石、藍染藝術品、閃著七彩光芒的清透琉璃`,
+        mood: `目不轉睛、流連忘返`,
+        detail: `魯班街有許多場館展覽及手作體驗。作者特別描寫清透的琉璃在燈光下閃著七彩光芒，展現傳統工藝結合創作者巧思的千變萬化。`
+      },
+      {
+        step: `第 3 站（第 4 段）`,
+        name: `臨水劇場`,
+        icon: `🎭`,
+        senses: `視覺＋聽覺＋觀眾情緒`,
+        items: `駐園大戲《噶瑪蘭公主》（歌舞、翻跟斗、走鋼索、半個舞臺大的赤紅色大旗）`,
+        mood: `捏一把冷汗、全場尖叫、真是有趣`,
+        detail: `《噶瑪蘭公主》是訴說蘭陽平原與龜山島起源的民間故事。作者用「有如一場熊熊烈火」譬喻赤紅色大旗，並以觀眾的緊張與尖叫烘托演出精采度。`
+      },
+      {
+        step: `第 4 站（第 5 段）`,
+        name: `渡船頭與月河`,
+        icon: `🚤`,
+        senses: `視覺＋觸覺＋聽覺＋擬人`,
+        items: `爬滿綠色植物的石拱橋、深綠色河水、青草、金黃落羽松、頑皮的魚、白色水鳥`,
+        mood: `清涼微風、張開想像翅膀、充滿歡笑聲`,
+        detail: `大量「綠」與金黃、白色交織出清新自然風貌！河水「悄悄爬上岸」、魚兒「好像玩遊戲」、水鳥「飛來打招呼」，把大自然寫得像熱情的好朋友。`
+      },
+      {
+        step: `第 5 站（第 6 段）`,
+        name: `文昌街特色小店`,
+        icon: `🎁`,
+        senses: `視覺＋心理抒情`,
+        items: `圓滾滾的金魚造型香包、五顏六色的捏麵人`,
+        mood: `來來回回看、決定只帶滿心喜悅回家分享`,
+        detail: `文昌街匯集傳統民俗技藝與生活工藝。作者用「有人……有人……」並列複句描寫同學採買的熱鬧模樣，自己則選擇帶回無價的心靈喜悅與爸媽分享。`
+      }
+    ];
+
+    const TECHNIQUES_DATA = {
+      contrast: {
+        title: `映襯與前後呼應`,
+        summary: `作者不只直接說「我很開心」，而是巧妙利用「天氣變化」來對比並烘托內心情感！`,
+        examples: [
+          {
+            label: `映襯（第 1 段）`,
+            quote: `「今天天空有點灰，但我的心情很晴朗」`,
+            explain: `用灰暗的陰天反襯不被天氣影響的滿心期待，「晴朗」原本形容天氣，這裡用來描寫心情，讓愉快更有畫面感。`
+          },
+          {
+            label: `前後呼應（第 1 段 ↔ 第 7 段）`,
+            quote: `「原本灰色的天空出現了一片雲彩，溫暖的顏色就像我內心的喜悅和滿足。」`,
+            explain: `末段再次提到「灰色的天空」呼應首段，且雲彩溫暖的顏色剛好映照出參觀完園區後心裡的溫暖與充實。`
+          }
+        ]
+      },
+      senses: {
+        title: `五感摹寫與色彩運用`,
+        summary: `善用顏色詞語與多種感官描寫，讓文字像繪本一樣鮮明立體！`,
+        examples: [
+          {
+            label: `視覺（豐富色彩）`,
+            quote: `「磚紅色建築」、「紅燈籠」、「七彩光芒」、「赤紅色大旗」、「綠色植物」、「深綠色的河水」、「青草」、「金黃的落羽松」、「白色的水鳥」、「五顏六色的捏麵人」`,
+            explain: `全課運用高達十多種色彩與光影描寫，使園區建築、表演與自然風光各有鮮明特色。`
+          },
+          {
+            label: `觸覺與聽覺（第 4、5 段）`,
+            quote: `「隨著音樂又唱又跳」、「迎著清涼的風」、「耳邊傳來同學的驚呼聲」、「河上充滿了歡笑聲」`,
+            explain: `第 5 段一邊吹著清涼的風（觸覺），一邊聽著驚呼與歡笑聲（聽覺），讓讀者彷彿真的坐在木船上吹風遊河！`
+          }
+        ]
+      },
+      personify: {
+        title: `擬人與譬喻修辭`,
+        summary: `發揮想像力，把靜態的河水、魚鳥和旗幟變得生動有趣！`,
+        examples: [
+          {
+            label: `譬喻（第 4 段、第 7 段）`,
+            quote: `「揮舞半個舞臺大的赤紅色大旗時，有如一場熊熊烈火」、「溫暖的顏色就像我內心的喜悅和滿足」`,
+            explain: `用「有如」、「就像」將大旗揮舞的氣勢比作烈火，將溫暖雲彩比作內心的喜悅，具體又動人。`
+          },
+          {
+            label: `擬人（第 5 段）`,
+            quote: `「深綠色的河水彷彿也悄悄爬上了岸」、「幾隻頑皮的魚……好像在和我們玩遊戲」、「白色的水鳥也飛來打招呼」`,
+            explain: `讓河水、魚兒和水鳥擁有人類俏皮可愛的動作與熱情情感，就像親切的在地小主人歡迎同學來訪！`
+          }
+        ]
+      },
+      reaction: {
+        title: `觀眾反應與並列複句`,
+        summary: `寫活動不只是自己看，寫出周圍同學和觀眾的互動，畫面會更熱鬧！`,
+        examples: [
+          {
+            label: `觀眾情緒反應（第 4 段）`,
+            quote: `「大家不禁為他捏一把冷汗」、「精采的表演讓全場為他尖叫」`,
+            explain: `寫鋼索表演時用「捏一把冷汗」呈現驚險；寫大旗表演時用「全場尖叫」呈現熱烈讚嘆，戲劇張力十足。`
+          },
+          {
+            label: `並列複句「有人……有人……」（第 6 段）`,
+            quote: `「有人買了圓滾滾的金魚造型香包，有人買了五顏六色的捏麵人。」`,
+            explain: `用並列複句同時呈現大家在文昌街挑選不同紀念品的熱鬧場面，並搭配「圓滾滾」、「五顏六色」讓畫面更可愛。`
+          }
+        ]
+      }
+    };
+
+    const DEEP_THINK_PROMPTS = [
+      {
+        id: `dt1`,
+        question: `思考一：為什麼作者「來來回回看了好一會兒」卻沒有花錢買紀念品，只帶「滿心喜悅」回家？這樣算是空手而歸嗎？`,
+        answer: `不算空手而歸！作者在園區裡看見了磚紅建築、七彩琉璃、精采大戲與美麗月河，這些美好的體驗與感動已經裝滿心裡。作者認為把「滿心喜悅」與旅程故事帶回家和爸媽分享，比買一個實物紀念品更有價值、更讓人難忘。`
+      },
+      {
+        id: `dt2`,
+        question: `思考二：文章開頭寫「天空有點灰」，結尾寫「原本灰色的天空出現了一片雲彩」，如果那天一開始就是大晴天，文章的感覺會有什麼不同？`,
+        answer: `如果一開始就是大晴天，就少了「天氣灰暗 vs. 心情晴朗」的映襯對比；結尾出現的溫暖雲彩也就像是個驚喜的禮物，讓整個故事從期待（灰天中的晴朗心情）走向滿足（灰天出現溫暖雲彩），情緒層次更豐富、更有戲劇性！`
+      },
+      {
+        id: `dt3`,
+        question: `思考三：想一想，為什麼老師安排參觀這些傳統藝術後，作者會體會到「生活中有藝術」？`,
+        answer: `因為紅燈籠、磚瓦屋、陶器、香包、捏麵人、民間故事戲曲，原本都是古代先民在日常生活中使用的器物與娛樂。經過用心設計與傳承，這些生活物品都變成了美麗的藝術品，只要我們願意打開五感仔細觀察，藝術其實就在我們的生活裡！`
+      }
+    ];
+
+    // =========================================================================
+    // APP STATE (Persisted via window.notebookAppApi)
+    // =========================================================================
+    let appState = {
+      activeModule: `mod1`,
+      flippedCards: [], // array of paragraph numbers 1..7
+      structureAnswers: {}, // { 1: 'bg', ... }
+      structureChecked: false,
+      quizAnswers: {}, // { 1: 0, ... }
+      activeQuizFilter: `all`,
+      activeRouteIndex: 0,
+      activeTechKey: `contrast`,
+      openDeepThinks: []
+    };
+
+    function saveState() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+        window.notebookAppApi.setAppState(appState).catch(function() {});
+      }
+    }
+
+    // =========================================================================
+    // INITIALIZATION & LIFECYCLE
+    // =========================================================================
+    async function initApp() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === `object`) {
+            appState = Object.assign({}, appState, saved);
+          }
+        }
+      } catch (e) {
+        // Fallback silently to default state
+      }
+
+      renderParagraphCards();
+      renderStructureMatch();
+      renderQuizQuestions();
+      renderRouteStaircase();
+      renderTechniqueDetail();
+      renderDeepThinkList();
+      updateAllProgressIndicators();
+
+      switchModule(appState.activeModule || `mod1`, false);
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    // =========================================================================
+    // HEADER DIRECTORY & MODULE SWITCHING
+    // =========================================================================
+    function toggleDirectoryDrawer() {
+      const drawer = document.getElementById(`course-directory-drawer`);
+      const btn = document.getElementById(`btn-home-dir`);
+      if (!drawer || !btn) return;
+      const isOpen = drawer.classList.toggle(`is-open`);
+      btn.setAttribute(`aria-expanded`, isOpen ? `true` : `false`);
+    }
+
+    function switchModule(modId, shouldSave) {
+      if (shouldSave === undefined) shouldSave = true;
+      const mods = [
+        { id: `mod1`, tab: `tab-mod-1`, panel: `panel-mod-1` },
+        { id: `mod2`, tab: `tab-mod-2`, panel: `panel-mod-2` },
+        { id: `mod3`, tab: `tab-mod-3`, panel: `panel-mod-3` }
+      ];
+      mods.forEach(function(m) {
+        const tabEl = document.getElementById(m.tab);
+        const panelEl = document.getElementById(m.panel);
+        const active = (m.id === modId);
+        if (tabEl) {
+          tabEl.classList.toggle(`is-active`, active);
+          tabEl.setAttribute(`aria-selected`, active ? `true` : `false`);
+        }
+        if (panelEl) {
+          panelEl.classList.toggle(`is-active`, active);
+        }
+      });
+      appState.activeModule = modId;
+      if (shouldSave) saveState();
+    }
+
+    function updateAllProgressIndicators() {
+      const flippedCount = Array.isArray(appState.flippedCards) ? appState.flippedCards.length : 0;
+      const cardsEl = document.getElementById(`prog-cards`);
+      const dotCards = document.getElementById(`dot-m1-cards`);
+      if (cardsEl) cardsEl.textContent = flippedCount + `/7`;
+      if (dotCards) dotCards.classList.toggle(`is-done`, flippedCount === 7);
+
+      const structEl = document.getElementById(`prog-struct`);
+      const dotStruct = document.getElementById(`dot-m1-struct`);
+      let structAllCorrect = false;
+      if (appState.structureChecked) {
+        structAllCorrect = PARAGRAPHS_DATA.every(function(p) {
+          return appState.structureAnswers[p.num] === p.partCode;
+        });
+      }
+      if (structEl) structEl.textContent = structAllCorrect ? `已通關` : (appState.structureChecked ? `再檢查` : `未完成`);
+      if (dotStruct) dotStruct.classList.toggle(`is-done`, structAllCorrect);
+
+      const answeredCount = Object.keys(appState.quizAnswers || {}).length;
+      const quizEl = document.getElementById(`prog-quiz`);
+      const dotQuiz = document.getElementById(`dot-m2-quiz`);
+      if (quizEl) quizEl.textContent = answeredCount + `/16`;
+      if (dotQuiz) dotQuiz.classList.toggle(`is-done`, answeredCount === 16);
+    }
+
+    // =========================================================================
+    // MODULE 1: PARAGRAPH CARDS & STRUCTURE MATCHING
+    // =========================================================================
+    function renderParagraphCards() {
+      const container = document.getElementById(`para-cards-container`);
+      if (!container) return;
+
+      let html = ``;
+      PARAGRAPHS_DATA.forEach(function(p) {
+        const isFlipped = appState.flippedCards.indexOf(p.num) !== -1;
+        html += `
+          <button type="button" class="para-card ${isFlipped ? `is-flipped` : ``}" id="para-card-${p.num}" onclick="toggleParaCard(${p.num})" aria-expanded="${isFlipped ? `true` : `false`}">
+            <div>
+              <div class="para-card-top">
+                <span class="para-badge">🧱 第 ${p.num} 自然段</span>
+                <span class="para-spot-tag">${p.spot}</span>
+              </div>
+              <blockquote class="para-quote" style="margin-top: var(--space-md);">「${p.quote}」</blockquote>
+            </div>
+
+            <div class="para-front-hint">
+              <div class="para-front-prompt">
+                <span>🔍 這一段主要寫什麼？點卡片翻看大意</span>
+                <span>▶</span>
+              </div>
+            </div>
+
+            <div class="para-back-content">
+              <div>
+                <span class="para-gist-label">📌 段落大意</span>
+                <p class="para-gist-text">${p.gist}</p>
+              </div>
+              <p class="para-notes"><strong>寫作筆記：</strong>${p.notes}</p>
+              <span class="para-part-pill">所屬意義段：${p.part}</span>
+            </div>
+          </button>
+        `;
+      });
+      container.innerHTML = html;
+    }
+
+    function toggleParaCard(num) {
+      const idx = appState.flippedCards.indexOf(num);
+      if (idx === -1) {
+        appState.flippedCards.push(num);
+      } else {
+        appState.flippedCards.splice(idx, 1);
+      }
+      const card = document.getElementById(`para-card-` + num);
+      if (card) {
+        const isFlipped = appState.flippedCards.indexOf(num) !== -1;
+        card.classList.toggle(`is-flipped`, isFlipped);
+        card.setAttribute(`aria-expanded`, isFlipped ? `true` : `false`);
+      }
+      updateAllProgressIndicators();
+      saveState();
+    }
+
+    function flipAllCards(expand) {
+      if (expand) {
+        appState.flippedCards = PARAGRAPHS_DATA.map(function(p) { return p.num; });
+      } else {
+        appState.flippedCards = [];
+      }
+      renderParagraphCards();
+      updateAllProgressIndicators();
+      saveState();
+    }
+
+    function renderStructureMatch() {
+      const list = document.getElementById(`structure-match-list`);
+      if (!list) return;
+
+      let html = ``;
+      PARAGRAPHS_DATA.forEach(function(p) {
+        const chosen = appState.structureAnswers[p.num] || ``;
+        let rowStateClass = ``;
+        let feedbackText = ``;
+        if (appState.structureChecked) {
+          if (chosen === p.partCode) {
+            rowStateClass = `is-correct`;
+            feedbackText = `✅ 答對了！第 ${p.num} 自然段屬於「${p.part}」。`;
+          } else {
+            rowStateClass = `is-wrong`;
+            const hint = p.num === 1
+              ? `提示：這一段交代了時間、地點與出發心情喔！`
+              : (p.num === 7 ? `提示：這一段寫回程時的心得與再訪願望！` : `提示：這一段描寫進入園區後的參觀經歷！`);
+            feedbackText = `❌ 還差一點！正確答案應為「${p.part}」。${hint}`;
+          }
+        }
+        html += `
+          <div class="match-row ${rowStateClass}" id="match-row-${p.num}">
+            <div class="match-info">
+              <strong>第 ${p.num} 自然段｜${p.spot}</strong>
+              <p>${p.gist}</p>
+            </div>
+            <div class="select-group">
+              <label class="select-label" for="select-part-${p.num}">選擇所屬意義段：</label>
+              <select class="brick-select" id="select-part-${p.num}" onchange="onSelectPart(${p.num}, this.value)">
+                <option value="" ${chosen === `` ? `selected` : ``}>-- 請選擇意義段 --</option>
+                <option value="bg" ${chosen === `bg` ? `selected` : ``}>旅遊背景（起因）</option>
+                <option value="process" ${chosen === `process` ? `selected` : ``}>旅遊過程（經過）</option>
+                <option value="reflection" ${chosen === `reflection` ? `selected` : ``}>旅遊感想（結果）</option>
+              </select>
+            </div>
+            <div class="match-feedback">${feedbackText}</div>
+          </div>
+        `;
+      });
+      list.innerHTML = html;
+      updateStructureBanner();
+    }
+
+    function onSelectPart(num, val) {
+      appState.structureAnswers[num] = val;
+      appState.structureChecked = false;
+      const row = document.getElementById(`match-row-` + num);
+      if (row) {
+        row.classList.remove(`is-correct`, `is-wrong`);
+      }
+      const banner = document.getElementById(`structure-result-banner`);
+      if (banner) banner.classList.remove(`is-visible`);
+      updateAllProgressIndicators();
+      saveState();
+    }
+
+    function checkStructureMatch() {
+      const unanswered = PARAGRAPHS_DATA.filter(function(p) {
+        return !appState.structureAnswers[p.num];
+      });
+      const banner = document.getElementById(`structure-result-banner`);
+      if (unanswered.length > 0 && banner) {
+        banner.textContent = `⚠️ 還有 ${unanswered.length} 個自然段尚未選擇喔！請全部選完再檢查。`;
+        banner.classList.add(`is-visible`);
+        return;
+      }
+      appState.structureChecked = true;
+      renderStructureMatch();
+      updateAllProgressIndicators();
+      saveState();
+    }
+
+    function updateStructureBanner() {
+      const banner = document.getElementById(`structure-result-banner`);
+      if (!banner) return;
+      if (!appState.structureChecked) {
+        banner.classList.remove(`is-visible`);
+        return;
+      }
+      let correct = 0;
+      PARAGRAPHS_DATA.forEach(function(p) {
+        if (appState.structureAnswers[p.num] === p.partCode) correct++;
+      });
+      if (correct === 7) {
+        banner.innerHTML = `🎉 太棒了！7 段全部配對正確！<br>這篇遊記的結構非常清楚：<strong>第 1 段（旅遊背景・起因）→ 第 2～6 段（空間移動式的旅遊過程・經過）→ 第 7 段（前後呼應的旅遊感想・結果）</strong>。`;
+      } else {
+        banner.innerHTML = `👍 目前答對 ${correct} / 7 段！請看看上方紅色標示的提示，再調整一下下拉選單並重新檢查喔！`;
+      }
+      banner.classList.add(`is-visible`);
+    }
+
+    function resetStructureMatch() {
+      appState.structureAnswers = {};
+      appState.structureChecked = false;
+      renderStructureMatch();
+      updateAllProgressIndicators();
+      saveState();
+    }
+
+    // =========================================================================
+    // MODULE 2: PIRLS 4-LEVEL QUIZ (16 QUESTIONS)
+    // =========================================================================
+    function renderQuizQuestions() {
+      const listEl = document.getElementById(`quiz-questions-list`);
+      if (!listEl) return;
+
+      const letters = [`A`, `B`, `C`, `D`];
+      let html = ``;
+
+      PIRLS_QUESTIONS.forEach(function(q) {
+        const userChoice = appState.quizAnswers[q.id];
+        const hasAnswered = (userChoice !== undefined && userChoice !== null);
+        const isCorrect = hasAnswered && (userChoice === q.answerIndex);
+        const hiddenClass = (appState.activeQuizFilter !== `all` && appState.activeQuizFilter !== q.level) ? `is-hidden` : ``;
+
+        let optionsHtml = ``;
+        q.options.forEach(function(optText, idx) {
+          let optClass = ``;
+          if (hasAnswered) {
+            if (idx === q.answerIndex) {
+              optClass = `is-correct`;
+            } else if (idx === userChoice && idx !== q.answerIndex) {
+              optClass = `is-wrong`;
+            }
+          }
+          optionsHtml += `
+            <button type="button" class="option-btn ${optClass}" ${hasAnswered ? `disabled` : ``} onclick="answerQuestion(${q.id}, ${idx})">
+              <span class="option-letter">${letters[idx]}</span>
+              <span>${optText}</span>
+            </button>
+          `;
+        });
+
+        let expHtml = ``;
+        if (hasAnswered) {
+          const statusLabel = isCorrect
+            ? `✅ 答對了！（正解：${letters[q.answerIndex]}）`
+            : `❌ 答錯了！正確答案是（${letters[q.answerIndex]}）`;
+          expHtml = `
+            <div class="quiz-explanation is-visible ${isCorrect ? `` : `is-wrong-exp`}">
+              <div class="exp-status">
+                <span>${statusLabel}</span>
+                <span class="exp-source-badge">📍 出處：${q.sourcePara}</span>
+              </div>
+              <p style="margin: 4px 0 0 0; font-size: 0.96rem;">${q.explanation}</p>
+            </div>
+          `;
+        } else {
+          expHtml = `<div class="quiz-explanation"></div>`;
+        }
+
+        html += `
+          <article class="quiz-card ${hiddenClass}" id="quiz-card-${q.id}">
+            <div class="quiz-q-head">
+              <span class="quiz-num-badge">第 ${q.id} 題</span>
+              <span class="pirls-level-tag ${q.levelClass}">PIRLS：${q.level}</span>
+            </div>
+            <p class="quiz-q-text">${q.question}</p>
+            <div class="options-grid">
+              ${optionsHtml}
+            </div>
+            ${expHtml}
+          </article>
+        `;
+      });
+
+      listEl.innerHTML = html;
+      updateQuizScoreUI();
+    }
+
+    function answerQuestion(qId, optionIdx) {
+      if (appState.quizAnswers[qId] !== undefined) return;
+      appState.quizAnswers[qId] = optionIdx;
+      renderQuizQuestions();
+      updateAllProgressIndicators();
+      saveState();
+    }
+
+    function filterQuizLevel(level, btnEl) {
+      appState.activeQuizFilter = level;
+      const chips = document.querySelectorAll(`.filter-chip`);
+      chips.forEach(function(c) {
+        c.classList.toggle(`is-active`, c.getAttribute(`data-level`) === level);
+      });
+      renderQuizQuestions();
+      saveState();
+    }
+
+    function updateQuizScoreUI() {
+      const answeredCount = Object.keys(appState.quizAnswers).length;
+      let correctCount = 0;
+      const levelCorrect = {
+        '提取訊息': 0,
+        '推論訊息': 0,
+        '詮釋整合': 0,
+        '比較評估': 0
+      };
+
+      PIRLS_QUESTIONS.forEach(function(q) {
+        if (appState.quizAnswers[q.id] === q.answerIndex) {
+          correctCount++;
+          levelCorrect[q.level]++;
+        }
+      });
+
+      const score100 = Math.round((correctCount / 16) * 100);
+
+      const ansEl = document.getElementById(`quiz-answered-count`);
+      const liveScoreEl = document.getElementById(`quiz-live-score`);
+      const fillEl = document.getElementById(`quiz-progress-fill`);
+      const finalScoreEl = document.getElementById(`final-score-num`);
+      const rankBadgeEl = document.getElementById(`quiz-rank-badge`);
+      const finalMsgEl = document.getElementById(`final-score-msg`);
+
+      if (ansEl) ansEl.textContent = String(answeredCount);
+      if (liveScoreEl) liveScoreEl.textContent = String(score100);
+      if (fillEl) fillEl.style.width = Math.round((answeredCount / 16) * 100) + `%`;
+      if (finalScoreEl) finalScoreEl.textContent = String(score100);
+
+      const bd1 = document.getElementById(`bd-l1`);
+      const bd2 = document.getElementById(`bd-l2`);
+      const bd3 = document.getElementById(`bd-l3`);
+      const bd4 = document.getElementById(`bd-l4`);
+      if (bd1) bd1.textContent = String(levelCorrect[`提取訊息`]);
+      if (bd2) bd2.textContent = String(levelCorrect[`推論訊息`]);
+      if (bd3) bd3.textContent = String(levelCorrect[`詮釋整合`]);
+      if (bd4) bd4.textContent = String(levelCorrect[`比較評估`]);
+
+      let rankText = `🧱 樂高積木見習旅人`;
+      let msgText = `還有 ${16 - answeredCount} 題未作答，繼續加油完成全部挑戰吧！`;
+
+      if (answeredCount === 16) {
+        if (score100 === 100) {
+          rankText = `🏆 傳藝金磚特級觀察家`;
+          msgText = `太厲害了！你拿到滿分 100 分！對第七課《到此「藝」遊》的細節、推論與寫作手法掌握得無懈可擊！`;
+        } else if (score100 >= 80) {
+          rankText = `🌟 魯班街小小藝文偵探`;
+          msgText = `表現超棒！總共答對 ${correctCount} 題（${score100} 分），你已經非常熟悉這課的空間順序與感官摹寫囉！`;
+        } else if (score100 >= 60) {
+          rankText = `🚤 月河乘風探索家`;
+          msgText = `不錯喔！總共答對 ${correctCount} 題（${score100} 分），建議回「模組一」複習一下答錯段落的筆記，下次一定更高分！`;
+        } else {
+          rankText = `🧱 樂高積木見習旅人`;
+          msgText = `總共答對 ${correctCount} 題（${score100} 分），別氣餒！先到「模組一」和「模組三」熟悉課文後，按「重新測驗」再挑戰一次！`;
+        }
+      } else if (answeredCount > 0) {
+        rankText = `🧭 闖關中（已完成 ${answeredCount}/16 題）`;
+      }
+
+      if (rankBadgeEl) rankBadgeEl.textContent = rankText;
+      if (finalMsgEl) finalMsgEl.textContent = msgText;
+    }
+
+    function calculateAndScrollSummary() {
+      updateQuizScoreUI();
+      const panel = document.getElementById(`quiz-summary-panel`);
+      if (panel) {
+        panel.scrollIntoView({ behavior: `smooth`, block: `center` });
+      }
+    }
+
+    function resetQuiz() {
+      appState.quizAnswers = {};
+      appState.activeQuizFilter = `all`;
+      const chips = document.querySelectorAll(`.filter-chip`);
+      chips.forEach(function(c) {
+        c.classList.toggle(`is-active`, c.getAttribute(`data-level`) === `all`);
+      });
+      renderQuizQuestions();
+      updateAllProgressIndicators();
+      saveState();
+      const panel = document.getElementById(`panel-mod-2`);
+      if (panel) panel.scrollIntoView({ behavior: `smooth`, block: `start` });
+    }
+
+    // =========================================================================
+    // MODULE 3: ROUTE STAIRCASE, TECHNIQUES & DEEP THINKING
+    // =========================================================================
+    function renderRouteStaircase() {
+      const listEl = document.getElementById(`route-staircase-list`);
+      const detailEl = document.getElementById(`route-detail-panel`);
+      if (!listEl || !detailEl) return;
+
+      let html = ``;
+      ROUTE_STOPS.forEach(function(stop, idx) {
+        const isActive = (idx === appState.activeRouteIndex);
+        html += `
+          <button type="button" class="route-step ${isActive ? `is-active` : ``}" onclick="selectRouteStop(${idx})">
+            <span class="route-step-num">${stop.step}</span>
+            <strong style="font-size: 1.08rem;">${stop.icon} ${stop.name}</strong>
+            <span style="font-size: 0.88rem; color: var(--on-surface-variant);">${stop.senses}</span>
+          </button>
+        `;
+      });
+      listEl.innerHTML = html;
+
+      const cur = ROUTE_STOPS[appState.activeRouteIndex] || ROUTE_STOPS[0];
+      detailEl.innerHTML = `
+        <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-sm); margin-bottom: var(--space-sm);">
+          <h3 style="margin: 0; font-size: 1.3rem; color: var(--brick-red-deep);">${cur.icon} ${cur.name}（${cur.step}）</h3>
+          <span class="para-part-pill">運用感官／手法：${cur.senses}</span>
+        </div>
+        <p style="margin: 6px 0;"><strong>👀 觀察到的事物：</strong>${cur.items}</p>
+        <p style="margin: 6px 0;"><strong>💛 作者反應與詞語：</strong>${cur.mood}</p>
+        <p style="margin: 8px 0 0 0; color: var(--on-surface-variant);"><strong>📚 補充賞析：</strong>${cur.detail}</p>
+      `;
+    }
+
+    function selectRouteStop(idx) {
+      appState.activeRouteIndex = idx;
+      renderRouteStaircase();
+      saveState();
+    }
+
+    function renderTechniqueDetail() {
+      const box = document.getElementById(`tech-detail-box`);
+      if (!box) return;
+      const tech = TECHNIQUES_DATA[appState.activeTechKey] || TECHNIQUES_DATA.contrast;
+
+      let exHtml = ``;
+      tech.examples.forEach(function(ex) {
+        exHtml += `
+          <div style="background: var(--surface-container-low); border-left: 4px solid var(--primary); padding: var(--space-md); border-radius: 0 var(--rounded) var(--rounded) 0; margin-top: var(--space-md);">
+            <strong style="color: var(--primary-deep); display: block; margin-bottom: 4px;">${ex.label}</strong>
+            <p style="margin: 0 0 6px 0; font-weight: 800; color: var(--on-surface);">${ex.quote}</p>
+            <p style="margin: 0; font-size: 0.95rem; color: var(--on-surface-variant);">${ex.explain}</p>
+          </div>
+        `;
+      });
+
+      box.innerHTML = `
+        <h3 style="margin: 0 0 6px 0; font-size: 1.25rem; color: var(--tertiary-deep);">${tech.title}</h3>
+        <p style="margin: 0; color: var(--on-surface-variant); font-weight: 700;">${tech.summary}</p>
+        ${exHtml}
+      `;
+    }
+
+    function selectTechnique(key, btnEl) {
+      appState.activeTechKey = key;
+      const btns = document.querySelectorAll(`.tech-tab-btn`);
+      btns.forEach(function(b) { b.classList.remove(`is-active`); });
+      if (btnEl) btnEl.classList.add(`is-active`);
+      renderTechniqueDetail();
+      saveState();
+    }
+
+    function renderDeepThinkList() {
+      const container = document.getElementById(`deep-think-list`);
+      if (!container) return;
+
+      let html = ``;
+      DEEP_THINK_PROMPTS.forEach(function(item) {
+        const isOpen = appState.openDeepThinks.indexOf(item.id) !== -1;
+        html += `
+          <div class="think-card">
+            <strong style="font-size: 1.06rem; color: var(--on-surface);">${item.question}</strong>
+            <div>
+              <button type="button" class="btn-3d secondary" onclick="toggleDeepThink('${item.id}')" aria-expanded="${isOpen ? `true` : `false`}">
+                ${isOpen ? `🔽 收合參考思辨解析` : `💡 展開參考思辨解析`}
+              </button>
+            </div>
+            <div class="think-answer ${isOpen ? `is-open` : ``}">
+              <strong>參考解析：</strong>${item.answer}
+            </div>
+          </div>
+        `;
+      });
+      container.innerHTML = html;
+    }
+
+    function toggleDeepThink(id) {
+      const idx = appState.openDeepThinks.indexOf(id);
+      if (idx === -1) {
+        appState.openDeepThinks.push(id);
+      } else {
+        appState.openDeepThinks.splice(idx, 1);
+      }
+      renderDeepThinkList();
+      saveState();
+    }
+
+    // Boot application
+    document.addEventListener(`DOMContentLoaded`, initApp);
+  </script>
+</body>
+</html>
